@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <script>(function(){try{var t=localStorage.getItem("theme")||"light";document.documentElement.dataset.theme=t;var r=localStorage.getItem("reading");if(r)document.documentElement.dataset.reading=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0a0b0e":"#fbfaf7");}catch(e){}})();</script>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7VKNXKJJ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-K7VKNXKJJ7");
+    </script>
+
+    <title>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰 — Woojae Joo</title>
+    <meta name="post-slug" content="lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰" />
+    <meta name="description" content="서론 Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해" />
+    <link rel="canonical" href="https://ursonice.github.io/posts/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Woojae Joo — Developer Note" href="/feed.xml" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Woojae Joo — Developer Note" />
+    <meta property="og:title" content="Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰" />
+    <meta property="og:description" content="서론 Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해" />
+    <meta property="og:url" content="https://ursonice.github.io/posts/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
+    <meta property="og:image" content="https://ursonice--8ca24676580f11f18cd8ee650bb23af1.web.val.run/?title=Lepard%3A%20Learning%20partial%20point%20cloud%20matching%20in%20rigid%20and%20deformable%20scenes%20%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0&amp;cat=AI%2F%20Deep%20Learning" />
+    <meta property="article:published_time" content="2026-12-08T03:21:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-23T03:49:00.000Z" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰" />
+    <meta name="twitter:description" content="서론 Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해" />
+    <meta name="twitter:image" content="https://ursonice--8ca24676580f11f18cd8ee650bb23af1.web.val.run/?title=Lepard%3A%20Learning%20partial%20point%20cloud%20matching%20in%20rigid%20and%20deformable%20scenes%20%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0&amp;cat=AI%2F%20Deep%20Learning" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰","description":"서론 Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해","image":"https://ursonice--8ca24676580f11f18cd8ee650bb23af1.web.val.run/?title=Lepard%3A%20Learning%20partial%20point%20cloud%20matching%20in%20rigid%20and%20deformable%20scenes%20%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0&cat=AI%2F%20Deep%20Learning","datePublished":"2026-12-08T03:21:00.000Z","dateModified":"2026-12-23T03:49:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰","item":"https://ursonice.github.io/posts/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">본문으로 이동</a>
+    <div class="read-progress" data-read-progress></div>
+    <header class="site-header" data-header>
+      <a class="brand" href="/" aria-label="Woojae Joo home">
+        <span class="brand-mark"><img src="/assets/images/favicon.svg" alt="" /></span>
+        <span class="brand-text">
+          <span class="brand-name">Woojae Joo</span>
+          <span class="brand-sub">ursonice</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/#posts">Writing</a>
+        <a href="/#topics">Topics</a>
+        <a href="/cv.html">CV</a>
+        <a href="/archive.html">Archive</a>
+        <a href="https://github.com/ursonice" data-profile-link="github" rel="me" target="_blank">GitHub</a>
+      </nav>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="테마 전환">
+        <span aria-hidden="true" data-theme-icon>◐</span>
+      </button>
+    </header>
+
+    <main class="article-shell" id="content">
+      <article class="article" data-article data-prerendered>
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="/">홈</a>
+      <span class="bc-sep" aria-hidden="true">›</span>
+      <a href="/topics/ai-deep-learning/">AI/ Deep Learning</a>
+    </nav>
+    <h1>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰</h1>
+    <div class="article-meta">
+      
+      
+      <span>작성 2026년 12월 8일</span><span class="dot"></span><span>수정 2026년 12월 23일</span>
+      <span class="reading-size" role="group" aria-label="글자 크기">
+        <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
+        <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
+        <button type="button" data-reading-size="lg" aria-label="크게" title="크게">가</button>
+      </span>
+    </div>
+    <hr class="article-divider" />
+    <div class="article-content"><h2 id="block-438b12c0115c80d197c4d58853923c47">서론</h2>
+<p>Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 <strong>비강체 변형(Deformable Scenes)</strong> 문제를 동시에 해결하기 위해 제안된 딥러닝 기반 대응점 탐색 프레임워크이다.</p>
+<p>기존의 점군 정합 방법론들은 물체의 형태가 변하지 않는 강체(Rigid) 변환만을 가정하거나, 두 점군의 일부 영역만 겹칠 때 겹치지 않는 외곽 영역(Outlier)의 점들까지 억지로 짝지으려다 정합 정확도가 크게 떨어지는 한계를 보였다. 또한, 점 주변의 국소적인 형상 특징만 추출하는 기존 방식은 형상은 유사하지만 공간적 위치가 다른 대칭 구조를 명확히 구분하기 어렵다.</p>
+<p>이를 극복하기 위해 Lepard는 각 점의 3차원 좌표로부터 회전 행렬을 생성해 특징 벡터에 결합하는 3D RoPE(Rotary Positional Encoding)를 도입하여, 내적 연산 시 두 점 사이의 상대적 위치 관계가 자연스럽게 반영되도록 설계했다. 이어서 양방향 <strong>Cross-Attention</strong>과 <strong>Dual-Softmax</strong>를 통해 두 점군이 서로의 기하학적 맥락을 교환하고 양쪽 모두에서 높은 신뢰도를 얻은 쌍만 필터링함으로써, 부분 겹침으로 인한 외곽 이상치를 효과적으로 제거한다. 마지막으로 초기 정렬 오차가 커서 상대 위치 정보가 왜곡되는 문제를 해결하기 위해, 1차로 추정한 변환을 통해 Source 점군을 Target 근처로 이동시킨 뒤 매칭을 재수행하는 <strong>Repositioning</strong> 과정을 거쳐 강체 및 비강체 장면 모두에서 정밀한 대응점을 도출한다.</p>
+<p><a href="https://arxiv.org/pdf/2111.12591" target="_blank" rel="noreferrer">https://arxiv.org/pdf/2111.12591</a></p>
+<h2 id="block-430b12c0115c800bb0e2e22b1dcfd12d">Lepard 전체 구조</h2>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/430b12c0-115c-800b-89ec-e87e6b3a7bfc.png" alt="" loading="lazy" width="750" height="1270" /></figure>
+<h2 id="block-430b12c0115c8070b608e998263ced77"><strong>1. 모델의 입력(Input) 및 출력(Output)</strong></h2>
+<h3 id="block-433b12c0115c80b5a837eb4ec9b1c2cc">모델의 입력 (Input)</h3>
+<p>두 개의 3차원 점군을 입력으로 받는다.</p>
+<ul><li><strong>Source Point Cloud:</strong> 이동 및 변형시킬 대상 점군<ul><li>\(S=\{s_1,s_2,\dots,s_N\}\in\mathbb R^{N\times3}\)</li></ul></li><li><strong>Target Point Cloud:</strong> 정합의 기준이 되는 고정 점군<ul><li>\(T=\{t_1,t_2,\dots,t_M\}\in\mathbb R^{M\times3}\)</li></ul></li></ul>
+<h3 id="block-430b12c0115c80529436f41d2ad11f24">모델의 출력(output)</h3>
+<p>두 점군 사이에서 기하학적으로 일치하는 최종 대응점 집합(Correspondence Set) \(\mathcal{K} = \{(\hat{s}_i, \hat{t}_j)\}\) 을 출력하며, 이후 RANSAC + ICP(강체 정합) 또는 Non-rigid ICP(비강체 정합) 등의 후처리 알고리즘과 연결되어 최종 정합을 한다.</p>
+<h2 id="block-433b12c0115c8087b1c3fbf3323760da">2. 전체 데이터 흐름 (실행 시퀀스 요약)</h2>
+<ul><li><strong>Step 1 (KPFCN Backbone):</strong> 점군을 다운샘플링하여 대표점 좌표(\(\hat{S}, \hat{T}\))와 기하학적 특징 행렬(\(X^{\hat{S}}, X^{\hat{T}}\))을 추출한다.</li><li><strong>Step 2 (3D Rotary Positional Encoding):</strong> 각 점의 3D 좌표로 회전 행렬 \(\Theta\)를 생성한다. (※ 이 행렬은 Step 3~5의 어텐션 및 매칭 내적 순간에 Query와 Key에 곱해진다.)</li><li><strong>Step 3 (Self-Attention):</strong> 각 점군 내부에서 \(Q, K\)에 \(\Theta\)를 결합해 내적한 뒤, 순수 \(V\)와 가중합하여 전역적 구조 문맥을 파악한다.</li><li><strong>Step 4 (Cross-Attention):</strong> Source와 Target이 양방향으로 서로의 정보를 교환하며 특징 공간을 공통 기준으로 정렬한다.</li><li><strong>Step 5 (Position-Aware Feature Matching):</strong> 최종 특징 행렬끼리 \(\Theta\)를 결합해 내적(점수 행렬 \(S\))하고, Dual-Softmax로 신뢰도 행렬 \(C\)를 도출한다.</li><li><strong>Step 6 (Repositioning &amp; 2차 TMP Layer):</strong> 신뢰도 행렬 \(C\)로 Source 좌표를 Target 근처로 1차 이동(\(\hat{S}'\))시킨 뒤, Step 3 \(\rightarrow\) Step 4 \(\rightarrow\) Step 5를 한 번 더 반복하여 정밀한 최종 대응점을 확정한다.</li></ul>
+<h2 id="block-433b12c0115c800eaa99c1f490b8edb0">3. 단계별 이론 및 수식 유도</h2>
+<h3 id="block-430b12c0115c80179e7ae53310934748"><strong>Step 1. KPFCN을 통한 국소 기하학적 특징 추출</strong></h3>
+<p>입력된 Source와 Target 점군에 대해 동일한 특징 추출 네트워크 KPFCN(Kernel Point Fully Convolutional Network)을 적용한다.</p>
+<ul><li>\((\hat S,x^{\hat S})=\Phi(S)\)</li><li>\((\hat T,x^{\hat T})=\Phi(T)\)</li></ul>
+<p>예를 들어 \(S\) 점군 100개가 입력되면 다운샘플링을 통해 10개의 대표점으로 구성된 점군 \(\hat S\) 를 추출한다고 가정하자.</p>
+<ul><li>대표점 3D 좌표 행렬: \(\hat{S} \in \mathbb{R}^{10 \times 3}\) (10개 점 \(\times\) XYZ 좌표)</li><li>국소 기하학적 특징 행렬: \(X^{\hat{S}} \in \mathbb{R}^{10 \times 528}\) (10개 점 \(\times\) 528차원 특징 벡터)</li></ul>
+<p>따라서 다운샘플링된 Source의 \(i\)번째 점은 다음 두 가지 정보를 가진다.   </p>
+<ul><li>\(\hat{s}_i \in \mathbb{R}^3\): 해당 점의 3차원 위치 좌표</li><li>\(x_i^{\hat{S}} \in \mathbb{R}^{528}\): 해당 점 주변이 평평한 면인지, 곡면인지, 모서리인지 등을 표현하는 국소 기하학적 특징 벡터</li></ul>
+<h3 id="block-430b12c0115c807797c2ef5e82fc1384"><strong>Step 2. 3D Rotary Positional Encoding (3차원 위치 정보 인코딩)</strong></h3>
+<p>국소적인 형상 특징만 사용하면 서로 다른 위치에 존재하는 대칭적인 구조를 구분하기 어렵다. </p>
+<p>예를 들어 안경의 왼쪽 모서리(\(\hat{s}_1\))와 오른쪽 모서리(\(\hat{s}_2\))는 기하학적 특징은 유사하지만 실제 위치는 다르다.</p>
+<div class="math-block">\[x_1^{\hat{S}} \approx x_2^{\hat{S}}, \qquad \hat{s}_1 \neq \hat{s}_2\]</div>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/430b12c0-115c-8077-9e19-d9695108b984.png" alt="" loading="lazy" width="1168" height="859" /></figure>
+<h4 id="block-433b12c0115c80fca644c821b05b9214"><strong>2-1. 위치 인코딩 행렬 생성 및 적용</strong></h4>
+<p>Source와 Target의 각 점에 대해 3D 좌표를 기반으로 \(528 \times 528\) 크기의 회전 행렬을 생성하고, 기존 특징 벡터에 곱해 차원을 유지하면서 위치 정보를 반영한다.</p>
+<div class="math-block">\[\text{Source: } \underbrace{\Theta(\hat{s}_i)}_{528 \times 528} \cdot \underbrace{x_i^{\hat{S}}}_{528 \times 1}, \qquad \text{Target: } \underbrace{\Theta(\hat{t}_j)}_{528 \times 528} \cdot \underbrace{x_j^{\hat{T}}}_{528 \times 1}\]</div>
+<p>회전 행렬 \(\Theta(\cdot)\)는 직교행렬로 설정한다.</p>
+<p>직교행렬로 두는 이유는 선형변환되는 벡터의 방향만 바뀌고 크기는 유지되기 때문이다.</p>
+<div class="math-block">\[
+\begin{aligned}
+\|\Theta f\|^2
+&amp;=(\Theta f)^T(\Theta f)\\
+&amp;=f^T\Theta^T\Theta f\\
+&amp;=f^Tf\\
+&amp;=\|f\|^2
+\end{aligned}
+\]</div>
+<ul><li>\(
+\Theta^T\Theta=I
+\)</li></ul>
+<p>회전행렬 구성은 528차원 특징 벡터를 6차원씩 88개로 나누고, 각 6차원에 3D 좌표 \(x,y,z\)를 이용한 회전행렬을 적용하는 방식이다.</p>
+<p>임의의 점 \(p=(x,y,z)\)에 대하여, 528차원의 특징 벡터를 6차원씩 분할하고 각 그룹에 서로 다른 주파수 \(\theta_k\)를 부여한다.</p>
+<p>논문에서 주파수는 다음과 같이 정의한다.</p>
+<div class="math-block">\[\theta_k=\frac{1}{10000^{6(k-1)/d}},
+\qquad k=1,2,\dots,\frac{d}{6}\]</div>
+<p>\(d=528\)이므로 총 88개의 주파수가 생성된다.</p>
+<p>각 주파수에 점의 좌표 \(x,y,z\)를 곱하여 회전각을 결정한다.</p>
+<div class="math-block">\[
+\alpha_x=x\theta_k,\quad
+\alpha_y=y\theta_k,\quad
+\alpha_z=z\theta_k
+\]</div>
+<p>를 이용하여 다음과 같은 \(6\times6\) 회전행렬 \(M_k\)를 구성한다.</p>
+<div class="math-block">\[
+\begin{aligned}
+M_k=
+\begin{bmatrix}
+\cos(x\theta_k)&amp;-\sin(x\theta_k)&amp;0&amp;0&amp;0&amp;0\\
+\sin(x\theta_k)&amp;\cos(x\theta_k)&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;\cos(y\theta_k)&amp;-\sin(y\theta_k)&amp;0&amp;0\\
+0&amp;0&amp;\sin(y\theta_k)&amp;\cos(y\theta_k)&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;\cos(z\theta_k)&amp;-\sin(z\theta_k)\\
+0&amp;0&amp;0&amp;0&amp;\sin(z\theta_k)&amp;\cos(z\theta_k)
+\end{bmatrix}
+\end{aligned}\]</div>
+<div class="table-wrap"><table><tr><th>특징 벡터 성분</th><th>반영하는 좌표</th><th>회전각</th></tr><tr><td>\(f_1,f_2\)</td><td>\(x\)</td><td>\(x\theta_1\)</td></tr><tr><td>\(f_3,f_4\)</td><td>\(y\)</td><td>\(y\theta_1\)</td></tr><tr><td>\(f_5,f_6\)</td><td>\(z\)</td><td>\(z\theta_1\)</td></tr><tr><td>\(f_7,f_8\)</td><td>\(x\)</td><td>\(x\theta_2\)</td></tr><tr><td>\(f_9,f_{10}\)</td><td>\(y\)</td><td>\(y\theta_2\)</td></tr><tr><td>\(f_{11},f_{12}\)</td><td>\(z\)</td><td>\(z\theta_2\)</td></tr><tr><td>\(\vdots\)</td><td>\(\vdots\)</td><td>\(\vdots\)</td></tr><tr><td>\(f_{527},f_{528}\)</td><td>\(z\)</td><td>\(z\theta_{88}\)</td></tr></table></div>
+<p>최종적으로 88개의 \(6\times6\)회전행렬을 대각선 방향으로 배치하여 \(528\times528\) 블록 대각행렬을 생성한다.</p>
+<details class="toggle"><summary><strong>Example</strong></summary><div class="toggle-body"><p>회전행렬 생성 예시</p>
+<p>임의의 대표점의 3D 좌표가 다음과 같다고 가정한다.</p>
+<div class="math-block">\[
+p=(x,y,z)=(1.2,\;0.5,\;2.3)
+\]</div>
+<p>해당 대표점이 KPFCN을 통해 추출한 528차원의 기하학적 특징 벡터를 다음과 같이 가정한다.</p>
+<div class="math-block">\[
+f=
+\underbrace{
+\begin{bmatrix}
+1\\
+2\\
+3\\
+4\\
+5\\
+6\\
+7\\
+8\\
+\vdots\\
+f_{528}
+\end{bmatrix}
+}_{528\times1}
+\]</div>
+<p>이때 3D 좌표는 회전행렬을 생성하는 데 사용되며, 특징 벡터는 해당 회전행렬을 통해 변환되는 대상이다.</p>
+<p>논문에서 정의한 주파수는 다음과 같다.</p>
+<div class="math-block">\[
+\theta_k=\frac{1}{10000^{6(k-1)/528}}
+\]</div>
+<p>528차원의 특징 벡터를 6차원씩 총 88개의 그룹으로 분할하고, 각 그룹에 서로 다른 주파수를 부여한다.</p>
+<div class="math-block">\[
+f=
+\begin{bmatrix}
+\underbrace{f_1,\dots,f_6}_{\theta_1},
+\underbrace{f_7,\dots,f_{12}}_{\theta_2},
+\dots,
+\underbrace{f_{523},\dots,f_{528}}_{\theta_{88}}
+\end{bmatrix}^T
+\]</div>
+<p>각 그룹에서 3D 좌표값에 해당 주파수를 곱한 결과를 라디안 단위의 회전각으로 사용한다.</p>
+<div class="math-block">\[\alpha_x=x\theta_k \\
+\alpha_y=y\theta_k \\
+\alpha_z=z\theta_k\]</div>
+<p>첫 번째 블록은 \(k=1\)이므로 \(\theta_1=1\)이다.</p>
+<div class="math-block">\[
+\theta_1=\frac{1}{10000^0}=1
+\]</div>
+<p>각 좌표값에 주파수를 곱한 결과를 라디안 단위의 회전각으로 사용한다.</p>
+<div class="table-wrap"><table><tr><th>좌표</th><th>주파수</th><th>회전각(rad)</th><th>회전각(°)</th><th>회전 대상</th></tr><tr><td>\(x=1.2\)</td><td>1</td><td>1.2</td><td>68.75°</td><td>\(f_1,f_2\)</td></tr><tr><td>\(y=0.5\)</td><td>1</td><td>0.5</td><td>28.65°</td><td>\(f_3,f_4\)</td></tr><tr><td>\(z=2.3\)</td><td>1</td><td>2.3</td><td>131.78°</td><td>\(f_5,f_6\)</td></tr></table></div>
+<p>각 좌표로부터 계산된 회전각을 이용하여 세 개의 \(2\times2\)회전행렬을 생성하고, 이를 블록 대각행렬 형태로 배치한다.</p>
+<div class="math-block">\[
+M_k=
+\begin{bmatrix}
+R(x\theta_k)&amp;0&amp;0\\
+0&amp;R(y\theta_k)&amp;0\\
+0&amp;0&amp;R(z\theta_k)
+\end{bmatrix}
+\]</div>
+<p>첫 번째 그룹에 대해 계산하면</p>
+<div class="math-block">\[
+M_1=
+\begin{bmatrix}
+\cos1.2&amp;-\sin1.2&amp;0&amp;0&amp;0&amp;0\\
+\sin1.2&amp;\cos1.2&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;\cos0.5&amp;-\sin0.5&amp;0&amp;0\\
+0&amp;0&amp;\sin0.5&amp;\cos0.5&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;\cos2.3&amp;-\sin2.3\\
+0&amp;0&amp;0&amp;0&amp;\sin2.3&amp;\cos2.3
+\end{bmatrix}
+\]</div>
+<p>실제 삼각함수 값을 대입하면</p>
+<div class="math-block">\[
+M_1\approx
+\begin{bmatrix}
+0.362&amp;-0.932&amp;0&amp;0&amp;0&amp;0\\
+0.932&amp;0.362&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0.878&amp;-0.479&amp;0&amp;0\\
+0&amp;0&amp;0.479&amp;0.878&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;-0.666&amp;-0.746\\
+0&amp;0&amp;0&amp;0&amp;0.746&amp;-0.666
+\end{bmatrix}
+\]</div>
+<p>528차원 특징 벡터에서 첫 번째 그룹에 해당하는 6개의 특징 성분을 가져온다.</p>
+<div class="math-block">\[
+f^{(1)}=
+\begin{bmatrix}
+f_1\\f_2\\f_3\\f_4\\f_5\\f_6
+\end{bmatrix}
+=
+\begin{bmatrix}
+1\\2\\3\\4\\5\\6
+\end{bmatrix}
+\]</div>
+<p>앞서 생성한 회전행렬 \(M_1\)을 해당 특징 벡터에 곱한다.</p>
+<div class="math-block">\[
+\tilde f^{(1)}=M_1f^{(1)}
+\]</div>
+<div class="math-block">\[
+\underbrace{
+\begin{bmatrix}
+0.362&amp;-0.932&amp;0&amp;0&amp;0&amp;0\\
+0.932&amp;0.362&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0.878&amp;-0.479&amp;0&amp;0\\
+0&amp;0&amp;0.479&amp;0.878&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;-0.666&amp;-0.746\\
+0&amp;0&amp;0&amp;0&amp;0.746&amp;-0.666
+\end{bmatrix}
+}_{\text{좌표 기반 회전행렬 }(6\times6)}
+\underbrace{
+\begin{bmatrix}
+1\\2\\3\\4\\5\\6
+\end{bmatrix}
+}_{\text{기존 특징 벡터}}
+\]</div>
+<p>따라서 첫 번째 그룹의 최종 특징 벡터는 다음과 같이 변환된다.</p>
+<div class="math-block">\[\underbrace{
+\begin{bmatrix}
+1\\2\\3\\4\\5\\6
+\end{bmatrix}
+}{\text{기존 기하학적 특징}}
+\xrightarrow{\quad M_1\quad}
+\underbrace{
+\begin{bmatrix}
+-1.502\\
+1.657\\
+0.715\\
+4.949\\
+-7.806\\
+-0.269
+\end{bmatrix}
+}{\text{위치 정보가 반영된 특징}}\]</div></div></details>
+<h4 id="block-433b12c0115c8019b7abd831360f9913"><strong>2-2. 상대적인 위치 정보를 반영한 특징 벡터 내적</strong></h4>
+<p>회전 행렬 \(\Theta(\cdot)\)는 직교 행렬이므로 다음 두 가지 성질을 갖는다.</p>
+<ul><li>\(\Theta(s)^T = \Theta(-s)\)</li><li>\(\Theta(a)\Theta(b) = \Theta(a+b)\)</li></ul>
+<p>이 성질을 이용해 위치 정보가 반영된 두 특징 벡터를 내적하면 다음과 같이 정리된다</p>
+<div class="math-block">\[\begin{aligned} \big[\Theta(\hat{s}_i)x_i^{\hat{S}}\big]^T \big[\Theta(\hat{t}_j)x_j^{\hat{T}}\big] &amp;= (x_i^{\hat{S}})^T \Theta(\hat{s}_i)^T \Theta(\hat{t}_j) x_j^{\hat{T}} \\ &amp;= (x_i^{\hat{S}})^T \Theta(-\hat{s}_i) \Theta(\hat{t}_j) x_j^{\hat{T}} \\ &amp;= \underbrace{(x_i^{\hat{S}})^T}_{\text{Source 특징}} \underbrace{\Theta(\hat{t}_j - \hat{s}_i)}_{\text{상대 위치 정보}} \underbrace{x_j^{\hat{T}}}_{\text{Target 특징}} \end{aligned}\]</div>
+<p>두 점의 상대 위치 벡터 \((\hat{t}_j - \hat{s}_i)\)에 따라 회전 변환 후 내적을 계산하므로, 거리가 가까우면 회전이 거의 없어 높은 유사도를 가지며 거리가 멀면 벡터 방향이 돌아가 낮은 유사도를 갖게 된다.</p>
+<p>단, 초기 두 점군의 위치·방향 차이가 너무 크면 실제 대응점이라도 상대 위치 오차 때문에 유사도가 깎일 수 있으므로, 이를 완화하기 위해 뒤이어 <strong>Repositioning</strong>을 수행한다.</p>
+<h3 id="block-433b12c0115c80039fc0d7bd71522502"><strong>Step 3. Self-Attention을 통한 각 점군 내부 구조 파악</strong></h3>
+<p>KPFCN의 528차원 특징은 Linear Projection을 거쳐 어텐션 차원(\(d\))으로 투영된 뒤 Transformer 블록에 입력된다. </p>
+<p>먼저 각 점군 내부(Source는 Source끼리, Target은 Target끼리)에서 Self-Attention을 수행하여 전역적 문맥(Global Context)을 학습한다.</p>
+<ul><li>\(W_Q\) (Query): 내가 어떤 정보를 참고해야 하는지 기준을 만드는 학습 행렬</li><li>\(W_K\) (Key): 자신이 어떤 정보를 가지고 있는지 표현하는 학습 행렬</li><li>\(W_V\) (Value): 상대방에게 실제로 전달할 알짜 특징 정보를 추출하는 학습 행렬</li></ul>
+<p>어텐션 스코어 \(A_{ij}\)는 Query와 Key에 상대 위치 \(\Theta(\hat{s}_j - \hat{s}_i)\)를 결합해 내적하고 \(\sqrt{d}\)로 나누어 계산한다.  </p>
+<div class="math-block">\[A_{ij} = \frac{1}{\sqrt{d}} \underbrace{(W_Q x_i^{\hat{S}})^T}_{i\text{번째 점 특징}}\cdot \underbrace{\Theta(\hat{s}_j - \hat{s}_i)}_{\text{상대 위치 정보}} \cdot\underbrace{(W_K x_j^{\hat{S}})}_{j\text{번째 점 특징}}\]</div>
+<p>여기에 Softmax를 적용해 가중치 \(a_{ij}\)를 구한 뒤, 회전행렬이 적용되지 않는 Value(\(W_V x_j^{\hat{S}}\))와 가중합하고 Residual Connection 및 MLP를 거쳐 특징을 업데이트한다. </p>
+<div class="math-block">\[a_{ij} = \frac{\exp(A_{ij})}{\sum_{k=1}^{10} \exp(A_{ik})}, \qquad x_i^{\hat{S}} \leftarrow x_i^{\hat{S}} + \text{MLP}\left( \sum_{j=1}^{10} a_{ij} W_V x_j^{\hat{S}} \right)\]</div>
+<p>Target 점군 내부에서도 동일한 방식으로 업데이트된다</p>
+<div class="math-block">\[x_j^{\hat{T}} \leftarrow x_j^{\hat{T}} + \text{MLP}\left( \sum_{k=1}^{10} b_{jk} W_V x_k^{\hat{T}} \right)\]</div>
+<h3 id="block-433b12c0115c80019085c2f02bcf3927"><strong>Step 4. Cross-Attention을 통한 서로 다른 점군 간의 정보 교환</strong></h3>
+<p>Self-Attention만으로는 상대 점군의 형상을 알 수 없으므로, Source와 Target이 서로의 특징 정보를 참조하여 특징 공간을 공통 기준으로 정렬한다.</p>
+<ul><li>Source 특징 업데이트 (Query: Source / Key, Value: Target):</li></ul>
+<div class="math-block">\[\begin{aligned}
+A_{ij} = \frac{1}{\sqrt{d}} (W_Q x_i^{\hat{S}})^T \Theta(\hat{t}_j - \hat{s}_i) (W_K x_j^{\hat{T}}), \qquad x_i^{\hat{S}} \leftarrow x_i^{\hat{S}} + \text{MLP}\left(\sum_{j=1}^{10} a_{ij} W_V x_j^{\hat{T}}\right)
+\end{aligned}\]</div>
+<ul><li>Target 특징 업데이트 (Query: Target / Key, Value: Source):</li></ul>
+<div class="math-block">\[\begin{aligned}
+B_{ji} = \frac{1}{\sqrt{d}} (W_Q x_j^{\hat{T}})^T \Theta(\hat{s}_i - \hat{t}_j) (W_K x_i^{\hat{S}}), \qquad x_j^{\hat{T}} \leftarrow x_j^{\hat{T}} + \text{MLP}\left(\sum_{i=1}^{10} b_{ji} W_V x_i^{\hat{S}}\right)
+\end{aligned}\]</div>
+<p>상대방 정보를 MLP에 태운 뒤 원래 내 특징(\(x_j^{\hat{T}}\))에 더해(Residual Connection) 업데이트한다.</p>
+<p>이를 통해 \(x_j^{\hat{T}}\)는 단순히 Target만의 특징이 아니라, &quot;Source의 기하학적 구조와 겹치는 맥락까지 파악한 상태&quot;의 특징 벡터이다. (마찬가지로 반대 방향 연산을 통해 \(x_i^{\hat{S}}\)도 업데이트 됨.)</p>
+<p><strong>양방향 Cross-Attention을 사용하는 이유:</strong></p>
+<ol><li><strong>특징 공간의 상호 정렬:</strong> 두 점군이 서로의 기하학적 맥락을 반영해 특징을 조율함으로써, 최종 내적 비교가 가능한 공통된 표현 공간(Shared Feature Space)으로 정렬한다.</li><li><strong>부분 겹침(Partial Overlap) 상호 인식:</strong> Source와 Target 양쪽 모두 겹치는 영역과 겹치지 않는 영역을 스스로 구분하여 오매칭을 줄인다.</li></ol>
+<h3 id="block-433b12c0115c8082afeed2d90b6c16ce"><strong>Step 5. Position-Aware Feature Matching을 통한 대응점 탐색</strong></h3>
+<p>Transformer 블록을 모두 통과해 최종적으로 \(x_i^{\hat{S}}\)와 \(x_j^{\hat{T}}\)가 나오면, 이제 정보를 주고받는 단계는 끝내고 1:1 매칭 점수표(\(S\))를 만든다.</p>
+<p>앞선 어텐션 파트에서도 회전행렬을 곱했었지만, 이때의 \(\Theta\)는 두 점의 상대적 거리를 반영한 내적을(스칼라 숫자 \(a_{ij}\), \(b_{ji}\))계산하는 용도로만 쓰이고 역할을 다한다.</p>
+<p>실제 특징 업데이트 과정에서 더해지는 Value(\(W_V x\)) 자체에는 \(\Theta\)가 곱해져 있지 않으므로, 업데이트가 끝난 \(x_i^{\hat{S}}, x_j^{\hat{T}}\)는 여전히 원래 좌표계의 특징 공간에 남아 있다.</p>
+<p>따라서 최종 대응점 판별 시에도 두 점 사이의 3D 상대 위치 관계를 명시적으로 반영하기 위해, 업데이트된 특징 벡터에 매칭 전용 선형 투영 행렬(\(W_S, W_T\))을 곱한 뒤 3D RoPE 회전 행렬 \(\Theta(\hat{t}_j - \hat{s}_i)\)를 다시 결합하여 최종 매칭 점수 행렬 \(S \in \mathbb{R}^{10 \times 10}\)을 계산한다.</p>
+<div class="math-block">\[S_{ij} = \frac{1}{\sqrt d} \underbrace{(W_S x_i^{\hat S})^T}_{\text{Source 특징}}\;\; \underbrace{\Theta(\hat t_j-\hat s_i)}_{\text{상대 위치 정보}}\;\; \underbrace{(W_T x_j^{\hat T})}_{\text{Target 특징}}\]</div>
+<p>\(W_S, W_T\)를 곱해주는 이유는 범용적으로 정제된 특징 \(x\)에서 오직 '대응점 판별(Matching)'에 필요한 핵심 성분만 추출하여 전용 매칭 공간(Matching Subspace)으로 투영하기 위함이다.</p>
+<h4 id="block-433b12c0115c808bb1dac50513c1eae7">Dual-Softmax를 통한 신뢰도 행렬(\(C_{ij}\)) 산출</h4>
+<p>행(Source 기준)과 열(Target 기준) 양방향 모두 Softmax를 적용해 곱함하여 양쪽 모두에서 서로에 대한 대응점을 확신한 경우만 큰 값을 가져 살아남도록 만든다</p>
+<div class="math-block">\[C_{ij} = \text{Softmax}(S_{i, \cdot})_j \cdot \text{Softmax}(S_{\cdot, j})_i\]</div>
+<p>최종적으로 임계값(\(\tau\))보다 큰 값을 가지는 점 쌍을 유효한 대응점 집합 \(\mathcal{C}\)로 추출한다.</p>
+<details class="toggle"><summary><strong>Example</strong></summary><div class="toggle-body"><p>Step 5에서 내적으로 계산된 초기 매칭 점수가 다음과 같다고 가정.</p>
+<ul><li>\((s_1, t_1)\)과 \((s_2, t_2)\)는 실제로 겹치는 진짜 대응점.</li><li>\(s_3\)는 겹치지 않는 영역(Outlier)에 혼자 떨어진 점이라 짝이 없음.</li><li>\(t_3\) 역시 겹치지 않는 영역에 떨어진 점입니다.</li></ul>
+<h4 id="block-433b12c0115c80ee9935e84c1fce1ed3">1단계: 매칭 점수 행렬 \(S\) (\(3 \times 3\))</h4>
+<div class="table-wrap"><table><tr><th><strong>Source \ Target</strong></th><th><strong>t1</strong></th><th><strong>t2</strong></th><th><strong>t3</strong></th></tr><tr><td>\(s_1\)</td><td>4.0</td><td>1.0</td><td>0.5</td></tr><tr><td>\(s_2\)</td><td>1.0</td><td>4.0</td><td>0.5</td></tr><tr><td>\(s_3\)(짝없음)</td><td>2.0</td><td>1.0</td><td>0.5</td></tr></table></div>
+<p><strong>주목할 점 (</strong>\(s_3\)<strong> 행): </strong>\(s_3\)<strong>는 원래 짝이 없는 점이지만, 후보 중에서는 그나마 </strong>\(t_1\)<strong>과 제일 비슷해 보여서 </strong>\(t_1\)<strong>에 2.0이라는 가장 높은 점수를 줬다. (단방향으로만 보면 </strong>\(s_3 \rightarrow t_1\)<strong> 오매칭 위험이 발생한다.)??</strong></p>
+<h4 id="block-433b12c0115c80f9b8a4c6f7ac89460c">2단계: 행 기준(source) Softmax</h4>
+<p>가로 방향(행 기준) Softmax — &quot;Source 입장에서의 확률&quot;각 가로줄마다 \(\text{Softmax}\)를 취해 합이 1이 되도록 만든다.(\(e^x / \sum e^x\))</p>
+<ul><li>\(s_1\) 행: \([4.0, 1.0, 0.5] \rightarrow \mathbf{[0.92, 0.05, 0.03]}\) (\(s_1\)은 92% 확률로 \(t_1\)을 선택)</li><li>\(s_2\) 행: \([1.0, 4.0, 0.5] \rightarrow \mathbf{[0.05, 0.92, 0.03]}\) (\(s_2\)는 92% 확률로 \(t_2\)를 선택)</li><li>\(s_3\) 행: \([2.0, 1.0, 0.5] \rightarrow \mathbf{[0.63, 0.23, 0.14]}\) (\(s_3\)는  \(t_1\)을 63% 확률로 지목)</li></ul>
+<h4 id="block-433b12c0115c80e99436c78b3bcd36d6">3단계: 열 기준(target) softmax</h4>
+<p>이번엔 원본 점수 행렬 \(S\)에서 각 세로줄마다 \(\text{Softmax}\)를 취한다.</p>
+<ul><li>\(t_1\) 열: \(\begin{bmatrix} 4.0 \\ 1.0 \\ 2.0 \end{bmatrix} \rightarrow \begin{bmatrix} \mathbf{0.84} \\ 0.04 \\ \mathbf{0.12} \end{bmatrix}\) (\(t_1\)는 84% 확률로 \(s_1\)선택)</li><li>\(t_2\) 열: \(\begin{bmatrix} 1.0 \\ 4.0 \\ 1.0 \end{bmatrix} \rightarrow \begin{bmatrix} 0.05 \\ \mathbf{0.90} \\ 0.05 \end{bmatrix}\) (\(t_2\)는 90% 확률로 \(s_2\)를 선택)</li><li>\(t_3\) 열: \(\begin{bmatrix} 0.5 \\ 0.5 \\ 0.5 \end{bmatrix} \rightarrow \begin{bmatrix} 0.33 \\ 0.33 \\ 0.33 \end{bmatrix}\) (\(t_3\)는 짝이 없어 세 점 모두에게 애매한 점수 부여)</li></ul>
+<h4 id="block-433b12c0115c80de8b8fea87ee24de37">4단계: 두 행렬을 원소별로 곱하기 (\(C_{ij}\))</h4>
+<p>2단계(행 확률)와 3단계(열 확률)의 같은 위치 숫자를 서로 곱한다.</p>
+<p>\(C = \begin{bmatrix} 0.92 &amp; 0.05 &amp; 0.03 \\ 0.05 &amp; 0.92 &amp; 0.03 \\ 0.63 &amp; 0.23 &amp; 0.14 \end{bmatrix} \odot \begin{bmatrix} 0.84 &amp; 0.05 &amp; 0.33 \\ 0.04 &amp; 0.90 &amp; 0.33 \\ 0.12 &amp; 0.05 &amp; 0.33 \end{bmatrix} = \begin{bmatrix} \mathbf{0.773} &amp; 0.003 &amp; 0.010 \\ 0.002 &amp; \mathbf{0.828} &amp; 0.010 \\ \mathbf{0.076} &amp; 0.012 &amp; 0.046 \end{bmatrix}\)</p>
+<h4 id="block-433b12c0115c807aaf99cc7d104bd0a0">5단계: 임계값(\(\tau = 0.2\)) 필터링 결과</h4>
+<div class="table-wrap"><table><tr><th>행 \ 열</th><th>t1 열</th><th>t2 열</th><th>t3 열</th></tr><tr><td>\(s_1\) 행</td><td>\((s_1, t_1): \mathbf{0.773}\)</td><td>\((s_1, t_2): 0.003\)</td><td>\((s_1, t_3): 0.010\)</td></tr><tr><td>\(s_2\) 행</td><td>\((s_2, t_1): 0.002\)</td><td>\((s_2, t_2): \mathbf{0.828}\)</td><td>\((s_2, t_3): 0.010\)</td></tr><tr><td>\(s_3\) 행</td><td>\((s_3, t_1): 0.076\)</td><td>\((s_3, t_2): 0.012\)</td><td>\((s_3, t_3): 0.046\)</td></tr></table></div>
+<p>최종 신뢰도 행렬 \(C\)에서 \(\tau = 0.2\)보다 큰 값만 유효 대응점 집합 \(\mathcal{C}\)로 추출한다.</p>
+<ul><li>\((s_1, t_1) = 0.773 &gt; 0.2\) \(\rightarrow\) 채택 (서로 1순위로 지목한 쌍방 매칭)</li><li>\((s_2, t_2) = 0.828 &gt; 0.2\) \(\rightarrow\) 채택 (서로 1순위로 지목한 쌍방 매칭)</li><li>\((s_3, t_1) = 0.076 &lt; 0.2\) \(\rightarrow\) 탈락 <ul><li>(\(s_3\)는 0.63으로 \(t_1\)이 대응점이라 생각함 그러나 \(t_1\)이 0.12로 나타나 점수가 급락)</li></ul></li><li>\((s_3, t_3) = 0.046 &lt; 0.2\) \(\rightarrow\) 탈락 <ul><li>(양쪽 \(0.14 \times 0.33 = 0.046\)으로 탈락)</li></ul></li></ul>
+<p>결과적으로 겹치지 않는 외곽 점(\(s_3, t_3\))들은 제거되고, 실제 대응점인 \((s_1, t_1)\)과 \((s_2, t_2)\)만 살아남게 된다.</p></div></details>
+<h3 id="block-433b12c0115c80afa3ece502a6d2ce6a"><strong>Step 6. Repositioning(위치 재조정) 및 반복 정제</strong></h3>
+<p>초기 회전·이동 차이가 큰 경우 상대 위치 벡터(\(\hat{t}_j - \hat{s}_i\))의 오차를 줄이기 위해 Source 좌표를 Target 근처로 미리 이동시킨 뒤 매칭을 한 번 더 수행한다.</p>
+<h4 id="block-433b12c0115c80da9abed0ec4af314a1">1. 점별 신뢰도 가중치(\(w_i\)) 및 가상 대응점(\(\tilde{t}_i\)) 생성:</h4>
+<p>신뢰도 행렬 \(C_{ij}\)의 행 합을 점별 신뢰도 가중치 \(w_i\)로 두고, 행 정규화된 확률 \(\tilde{C}_{ij} = C_{ij} / w_i\)를 이용해 Target 실제 좌표들의 가중합으로 목표 위치 \(\tilde{t}_i\)를 계산한다.</p>
+<div class="math-block">\[w_i = \sum_{j=1}^{10} C_{ij}, \qquad \tilde{t}_i = \sum_{j=1}^{10} \tilde{C}_{ij} \hat{t}_j\]</div>
+<details class="toggle"><summary><strong>Example</strong></summary><div class="toggle-body"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/433b12c0-115c-80c6-8dd0-e6c16fa93e49.png" alt="" loading="lazy" width="1660" height="990" /></figure>
+<ul><li><strong>신뢰도 행렬 </strong>\(C\)</li></ul>
+<div class="math-block">\[C = \begin{bmatrix} 0.773 &amp; 0.003 &amp; 0.010 \\ 0.002 &amp; 0.828 &amp; 0.010 \\ 0.076 &amp; 0.012 &amp; 0.046 \end{bmatrix}\]</div>
+<div class="table-wrap"><table><tr><th>행 \ 열</th><th>t1 열</th><th>t2 열</th><th>t3 열</th></tr><tr><td>\(s_1\) 행</td><td>\((s_1, t_1): \mathbf{0.773}\)</td><td>\((s_1, t_2): 0.003\)</td><td>\((s_1, t_3): 0.010\)</td></tr><tr><td>\(s_2\) 행</td><td>\((s_2, t_1): 0.002\)</td><td>\((s_2, t_2): \mathbf{0.828}\)</td><td>\((s_2, t_3): 0.010\)</td></tr><tr><td>\(s_3\) 행</td><td>\((s_3, t_1): 0.076\)</td><td>\((s_3, t_2): 0.012\)</td><td>\((s_3, t_3): 0.046\)</td></tr></table></div>
+<ul><li><strong>실제 3D 좌표 설정 (Target이 Source보다 </strong>\(x\)<strong>축으로 </strong>\(+10\)<strong>만큼 이동해 있는 상황):</strong><ul><li>Source 좌표 (\(\hat{s}_i\)): \(\hat{s}_1 = (0, 0, 0)\), \(\hat{s}_2 = (2, 0, 0)\), \(\hat{s}_3 = (0, 5, 0)\) (외곽 점)</li><li>Target 좌표 (\(\hat{t}_j\)): \(\hat{t}_1 = (10, 0, 0)\), \(\hat{t}_2 = (12, 0, 0)\), \(\hat{t}_3 = (5, 8, 0)\) (외곽 점)</li></ul></li></ul>
+<h4 id="block-433b12c0115c803489e2d159911cc5b3">1단계: 점별 신뢰도 가중치(\(w_i\)) 및 가상 대응점(\(\tilde{t}_i\)) 생성</h4>
+<p>각 Source 점(\(i\))에 대해 행(가로줄) 값을 모두 더해 가중치 \(w_i\)를 구하고, 이를 다시 각 원소로 나누어 정규화된 확률 \(\tilde{C}_{ij}\)를 만든다.</p>
+<ul><li>\(w_1 = 0.773 + 0.003 + 0.010 = \mathbf{0.786}\) (높음: \(s_1\)은 확실한 짝이 있음)</li><li>\(w_2 = 0.002 + 0.828 + 0.010 = \mathbf{0.840}\) (높음: \(s_2\)는 확실한 짝이 있음)</li><li>\(w_3 = 0.076 + 0.012 + 0.046 = \mathbf{0.134}\) (낮음: \(s_3\)는 짝이 없는 외곽 점)</li></ul>
+<ul><li>\(s_1\) 행: \([0.773, 0.003, 0.010] / 0.786 = \mathbf{[0.983, 0.004, 0.013]}\)</li><li>\(s_2\) 행: \([0.002, 0.828, 0.010] / 0.840 = \mathbf{[0.002, 0.986, 0.012]}\)</li><li>\(s_3\) 행: \([0.076, 0.012, 0.046] / 0.134 = \mathbf{[0.567, 0.090, 0.343]}\)</li></ul>
+<div class="math-block">\[\tilde{C} = \begin{bmatrix} 0.983 &amp; 0.004 &amp; 0.013 \\ 0.002 &amp; 0.986 &amp; 0.012 \\ 0.567 &amp; 0.090 &amp; 0.343 \end{bmatrix}\]</div>
+<p>이 행렬값은 source점이 target점군과 실제 짝이 있던 없던 가장 그럴듯한 목표좌표 \(\tilde{t}_i\)를 계산하는데 사용된다.</p>
+<p>그러나 행 정규화를 수행한 순간, <strong>각 Source 점이 가지고 있던 전체적인 매칭 신뢰도의 차이가 사라진다.</strong></p>
+<div class="table-wrap"><table><tr><th>구분</th><th>\(s_1\)</th><th>\(s_2\)</th><th>\(s_3\)</th></tr><tr><td>정규화 이전 행의 합</td><td>0.786</td><td>0.840</td><td>0.134</td></tr><tr><td>정규화 이후 행의 합</td><td>1.000</td><td>1.000</td><td>1.000</td></tr><tr><td>대응 신뢰도</td><td>높음</td><td>높음</td><td>낮음</td></tr></table></div>
+<p>아래 <strong>가상 대응점 계산</strong>된 것처럼 행 정규화를 수행하면 실제 대응점이 존재하지 않는 \(s_3\)에 대해서도 \((8.47, 2.74, 0)\)이라는 목표 좌표가 생성된다.</p>
+<p>문제는 이렇게 계산된 모든 대응점 쌍을 동일한 비중으로 사용하여 회전행렬 \(R\)과 이동벡터 \(t\)를 추정할 경우, 신뢰도가 낮은 \(s_3\)의 잘못된 대응 관계까지 정합 과정에 반영되어 전체 정합 결과가 왜곡될 수 있다.</p>
+<p><strong>이를 해결하기 위해 행 정규화 이전의 매칭 행렬 </strong>\(C\)<strong>에서 각 행의 합을 별도로 보존하여 매칭 신뢰도 가중치 </strong>\(w_i\)<strong>로 사용한다.</strong></p>
+<div class="math-block">\[
+w_i = \sum_{j=1}^{M} C_{ij}
+\]</div>
+<p>Target의 실제 좌표(\(\hat{t}\))들에 위 확률을 가중치로 곱해 목표 위치 \(\tilde{t}_i\)를 구한다.</p>
+<ul><li>\(\tilde{t}_1\): \(0.983(10,0,0) + 0.004(12,0,0) + 0.013(5,8,0) = \mathbf{(9.94, 0.10, 0)}\)<ul><li>의미: &quot;\(s_1\)이 이동해야 할 목표 지점은 98.3% 확률로 \(\hat{t}_1\)이고, 0.4% 확률로 \(\hat{t}_2\), 1.3% 확률로 \(\hat{t}_3\)이니까, 다 합치면 \((9.94, 0.10, 0)\) 위치로 이동하면 되겠구나!</li></ul></li><li>\(\tilde{t}_2\): \(0.002(10,0,0) + 0.986(12,0,0) + 0.012(5,8,0) = \mathbf{(11.91, 0.10, 0)}\)<ul><li>의미: &quot;\(s_2\)가 이동해야 할 목표 지점은 0.2% 확률로 \(\hat{t}_1\)이고, 98.6% 확률로 \(\hat{t}_2\), 1.2% 확률로 \(\hat{t}_3\)이니까, 다 합치면 \((11.91, 0.10, 0)\) 위치로 이동하면 되겠구나!&quot;</li></ul></li><li>\(\tilde{t}_3\): \(0.567(10,0,0) + 0.090(12,0,0) + 0.343(5,8,0) = \mathbf{(8.47, 2.74, 0)}\)<ul><li>의미: &quot;짝이 없는 외곽 점 \(s_3\)는 56.7% 확률의 \(\hat{t}_1\), 9.0%의 \(\hat{t}_2\), 34.3%의 \(\hat{t}_3\)이 섞여 \((8.47, 2.74, 0)\)이라는 목표 위치가 계산된다.</li></ul></li></ul>
+<p>이렇게 가중치를 곱하는(soft-assignment) 이유는 가장 확률이 큰 점을 1개만 고르는 argmax연산은 계단함수처럼 불연속 적이라 미분이 불가능하여 학습이 불가능하기 때문이다.</p>
+<p>Source와 Target의 점 샘플링 위치가 물리적으로 완벽히 일치하지 않고 어긋나 있기 때문에, 확률이 가장 높은 단일 점으로 극단적으로 이동시키기보다 주변 후보 점들의 좌표를 확률 가중 평균으로 함께 고려해 이동시키는 것이 샘플링 오차를 줄여 더 정확하고, 초기 매칭 노이즈에 덜 흔들려 더 안정적이다.</p></div></details>
+<h4 id="block-433b12c0115c8092b912e28e837da090"><strong>2. 가중 SVD 수행 및 1차 정렬:</strong></h4>
+<p>신뢰도 \(w_i\)가 높은 대응점 쌍 \((\hat{s}_i, \tilde{t}_i)\)의 거리 오차를 최소화하는 초기 강체 변환 \((R_0, t_0)\)를 구해 Source 좌표를 1차 정렬한다.</p>
+<div class="math-block">\[(R_0, t_0) = \arg\min_{R, t} \sum_{i=1}^{10} w_i \Vert{} R \hat{s}_i + t - \tilde{t}_i \Vert{}_2^2, \qquad \hat{s}_i' = R_0 \hat{s}_i + t_0\]</div>
+<details class="toggle"><summary>How to get \(R_0\)</summary><div class="toggle-body"><p>앞서 1단계에서 구한 3개 점의 입력 좌표(\(\hat{s}_i\)), 목표 가상 좌표(\(\tilde{t}_i\)), 그리고 신뢰도 가중치(\(w_i\))를 표로 정리하면 다음과 같다.</p>
+<div class="table-wrap"><table><tr><th><strong>Source 좌표 (</strong>\(\hat{s}_i\)<strong>)</strong></th><th>이동하고싶은 목표위치 (\(\tilde{t}_i\))</th><th><strong>해당 이동 신뢰도(</strong>\(w_i\)<strong>)</strong></th></tr><tr><td>\(\hat s_1\) \((0, 0, 0)\)</td><td>\((9.94, 0.10, 0)\)</td><td>\(\mathbf{0.786}\)</td></tr><tr><td>\(\hat s_2\) \((2, 0, 0)\)</td><td>\((11.91, 0.10, 0)\)</td><td>\(\mathbf{0.840}\)</td></tr><tr><td>\(\hat s_3\) \((0, 5, 0)\)</td><td>\((8.47, 2.74, 0)\)</td><td>\(\mathbf{0.134}\)</td></tr></table></div>
+<ul><li>(전체 가중치 합: \(W = w_1 + w_2 + w_3 = 0.786 + 0.840 + 0.134 = \mathbf{1.760}\))</li></ul>
+<p>이 단계는 강체 정합(Rigid Registration)이므로, 점 사이의 거리와 전체 형상을 유지하기 위해 각 점을 독립적으로 이동시킬 수 없다. 따라서 모든 Source 점에 공통으로 적용할 단일 회전행렬 \(R\)과 평행이동 벡터 \(t\)를 구해야 한다.</p>
+<p>이때 각 점이 전체 변환 \((R, t)\) 결정에 미치는 영향력은 이동 신뢰도 가중치(\(w_i\))에 의해 결정된다.</p>
+<p>\(w_i\)는 Source 점 \(s_i\)가 모든 후보 Target 점(\(t_1, t_2, t_3\))과 맺는 매칭 신뢰도의 합으로, 계산된 가상 목표 위치 \(\tilde{t}_i\)가 얼마나 믿을 만한 결과인지 나타내는 중요도이다.</p>
+<div class="table-wrap"><table><tr><th>행 \ 열</th><th>t1 열</th><th>t2 열</th><th>t3 열</th><th>계</th></tr><tr><td>\(s_1\) 행</td><td>\((s_1, t_1): \mathbf{0.773}\)</td><td>\((s_1, t_2): 0.003\)</td><td>\((s_1, t_3): 0.010\)</td><td>0.786</td></tr><tr><td>\(s_2\) 행</td><td>\((s_2, t_1): 0.002\)</td><td>\((s_2, t_2): \mathbf{0.828}\)</td><td>\((s_2, t_3): 0.010\)</td><td>0.840</td></tr><tr><td>\(s_3\) 행</td><td>\((s_3, t_1): 0.076\)</td><td>\((s_3, t_2): 0.012\)</td><td>\((s_3, t_3): 0.046\)</td><td>0.134</td></tr></table></div>
+<ul><li>핵심 대응점 (\(s_1, s_2\)): 후보 점들과의 신뢰도 합이 각각 \(w_1 = \mathbf{0.786}\), \(w_2 = \mathbf{0.840}\)으로 높다.
+도출된 목표 위치 \(\tilde{t}_1, \tilde{t}_2\)는 신뢰할 수 있는 기준으로 취급되어 전체 정렬을 주도한다.</li><li>외곽 점 (\(s_3\)): 신뢰도 합이 \(w_3 = \mathbf{0.134}\)로 낮아 목표 위치 \(\tilde{t}_3\)는 불확실한 추정치로 간주되며, 이후 무게중심 및 회전 계산 과정에서 영향력이 억제된다.</li></ul>
+<p>먼저 신뢰도 \(w_i\)가 높은 점들에 더 큰 비중을 두어 Source의 무게중심(\(\bar{s}\))과 목표 좌표들의 무게중심(\(\bar{t}\))을 각각 구한다.</p>
+<p><strong>Source 가중 무게중심 (</strong>\(\bar{s}\)<strong>):</strong></p>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-8041-bf33-ef05b861d2bf.png" alt="" loading="lazy" width="1180" height="1044" /></figure>
+<div class="math-block">\[\begin{aligned} \bar{s} &amp;= \frac{w_1 \hat{s}_1 + w_2 \hat{s}_2 + w_3 \hat{s}_3}{W} \\ &amp;= \frac{0.786(0, 0, 0) + 0.840(2, 0, 0) + 0.134(0, 5, 0)}{1.760} \\ &amp;= \frac{(1.680, \; 0.670, \; 0)}{1.760} \approx \mathbf{(0.955, \; 0.381, \; 0)} \end{aligned}\]</div>
+<ul><li>\(w_1=0.786\): \(\hat s_1\)의 목표 위치 \(\tilde t_1\)를 신뢰할 수 있으므로, \(\hat s_1\)의 현재 위치도 정렬 기준점 계산에 크게 반영한다.</li><li>\(w_3=0.134\): \(\hat s_3\)의 목표 위치 \(\tilde t_3\)가 불확실하므로, \(\hat s_3\)의 현재 위치를 정렬 기준점 계산에 적게 반영한다.</li></ul>
+<details class="toggle"><summary>무게중심</summary><div class="toggle-body"><ol><li>일반 무게중심
+모든 점의 중요도가 동일하므로 단순히 좌표를 평균 낸다.<div class="math-block">\[\bar s=\frac{\hat s_1+\hat s_2+\hat s_3}{3}\]</div></li><li>가중 무게중심<div class="math-block">\[
+
+\bar s=\frac{\sum_{i=1}^{3}w_i\hat s_i}
+{\sum_{i=1}^{3}w_i}
+
+\]</div></li></ol></div></details>
+<p><strong>목표점 가중 무게중심 (</strong>\(\bar{t}\)<strong>):</strong></p>
+<div class="math-block">\[\begin{aligned} \bar{t} &amp;= \frac{w_1 \tilde{t}_1 + w_2 \tilde{t}_2 + w_3 \tilde{t}_3}{W} \\ &amp;= \frac{0.786(9.94, 0.10, 0) + 0.840(11.91, 0.10, 0) + 0.134(8.47, 2.74, 0)}{1.760} \\ &amp;= \frac{(7.813, 0.079, 0) + (10.004, 0.084, 0) + (1.135, 0.367, 0)}{1.760} \\ &amp;= \frac{(18.952, \; 0.530, \; 0)}{1.760} \approx \mathbf{(10.768, \; 0.301, \; 0)} \end{aligned}\]</div>
+<ul><li>\(w_1=0.786\): \(\tilde{t}_1\)은 확실한 매칭으로 도출된 목표 위치이므로, 도착 기준점 계산에 크게 반영한다.</li><li>\(w_3=0.134\): \(\tilde{t}_3\)는 외곽 점(\(s_3\))으로부터 추정된 불확실한 목표 위치이므로, 도착 기준점이 엉뚱한 곳으로 끌려가지 않도록 적게 반영한다.</li></ul>
+<p>강체 정합의 평행이동은 <strong>출발 기준점(</strong>\(\bar{s}\)<strong>)을 도착 기준점(</strong>\(\bar{t}\)<strong>)으로 옮기는 작업</strong>이다. 만약 가중치 없이 단순 평균을 내면 외곽 점의 왜곡된 목표 좌표 \(\tilde{t}_3(8.47, 2.74, 0)\) 때문에 도착 기준점 \(\bar{t}\)가 위쪽으로 치우쳐 전체 점군이 잘못된 위치로 이동하게 된다.</p>
+<p>동일한 가중치 \(w_i\)를 곱함으로써 &quot;믿을 수 있는 출발점(\(\bar{s}\))을 믿을 수 있는 목표점(\(\bar{t}\))에 정확히 포개는&quot; 기준 좌표를 확보한다.</p>
+<p><a href="https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/07f5f84a-a85b-4353-823e-8cce26fdf4f0/weighted_alignment_comparison.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4666W7YZC6Z%2F20261223%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261223T053307Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEHUaCXVzLXdlc3QtMiJIMEYCIQDuaXI0IVKTvU3s71UEU%2B59%2B4dMDTH1jfPgpYkV8JB7ZAIhAJXVphGNZAcsLYEQ3eHtkjjljmVEsNwDXtk6XqI03GERKo4ECD0QABoMNjM3NDIzMTgzODA1IgwzjtD2rwZELaG0JEEq6wOblrl45EBuAcRRHBh8nkAihrmqPvEbfIypuMHrqLmkqnfmaSOEqxMFt%2FOgRGA%2FRKApsgE0HIDAqgyB0BtSzBjSD55cfWeU1IRvJ17pbdGRLqYhIgFjZDBdil8pe3DQNvQ8oroxquasKijS6xaiWmhOX83vpD5XUJ6Huemj%2BbxAkGVGYw2SUCkLq0i%2Bsve5uFFuEwTTp0ZcZIyXPBhQWXqxJdxqtP3qGP78tluSSXULmdpBWX%2F3nIJpDDXbTF5PxXDdvcY8bk9PwnBUwOZh5L7q685f7MYPZQ2IOIkaJemdWPxA%2F4XcKMgRlGUs2bMpAbjgwb38ugBQ0CWOkoUSMOEEc0RY1S5KaTweSH0KTNo52wYoeckM6pIfgi%2F6X8UdI1YLp5JOUNktBDnbGbcXdn9lQ1QO4l%2Bdd7DFJCmX947KbtevCxLFCHisq4VofAB3vJ48i9iYNRSl7LlbI%2Fc7Kx2w5dnK5zON6eWRL3%2F15SA7UKLgqQqtGHMob4okCfzvUclfHmGiFEiQ%2BnaHY1vWyqzyApILOdDVAssTFuSXAVagT0P9hcvhZ4jsivKVXjMwjESzRfO%2BCPYbwzGmR9myBwOeuMj7MkP%2B25MxMjUsR3CsKqIRtwc6Y53UG1gCLc8uaWb0%2BlZdAV4%2FyWfj3DDdo63ZBjqVAdK1zIwTBrDcKR1yAPE3M2h3AiK72%2FxMDT1qCPpDNRQsIyCIszR7LMV6WDz8SOvuRppGkgHSGstQBZJKmqfTaTY0ZxSvfAKHinYl2kE2%2FqGqxmmymDidXsJelNAYD4wRVRSk5MEMA8VwgohDAwnNvyOU2clObERRyMG62GHl3WEDG%2BE6ghv7Ka09xFbFqee0J9%2B2qMeI&amp;X-Amz-Signature=5874792abf955a9154fa995f6939196cc95bcb46715f4951ab64a6d7b3260aef&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject&amp;x-notion-signing-id=38e6a406a4494f0c&amp;x-notion-source=api" target="_blank" rel="noreferrer">https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/07f5f84a-a85b-4353-823e-8cce26fdf4f0/weighted_alignment_comparison.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4666W7YZC6Z%2F20261223%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261223T053307Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEHUaCXVzLXdlc3QtMiJIMEYCIQDuaXI0IVKTvU3s71UEU%2B59%2B4dMDTH1jfPgpYkV8JB7ZAIhAJXVphGNZAcsLYEQ3eHtkjjljmVEsNwDXtk6XqI03GERKo4ECD0QABoMNjM3NDIzMTgzODA1IgwzjtD2rwZELaG0JEEq6wOblrl45EBuAcRRHBh8nkAihrmqPvEbfIypuMHrqLmkqnfmaSOEqxMFt%2FOgRGA%2FRKApsgE0HIDAqgyB0BtSzBjSD55cfWeU1IRvJ17pbdGRLqYhIgFjZDBdil8pe3DQNvQ8oroxquasKijS6xaiWmhOX83vpD5XUJ6Huemj%2BbxAkGVGYw2SUCkLq0i%2Bsve5uFFuEwTTp0ZcZIyXPBhQWXqxJdxqtP3qGP78tluSSXULmdpBWX%2F3nIJpDDXbTF5PxXDdvcY8bk9PwnBUwOZh5L7q685f7MYPZQ2IOIkaJemdWPxA%2F4XcKMgRlGUs2bMpAbjgwb38ugBQ0CWOkoUSMOEEc0RY1S5KaTweSH0KTNo52wYoeckM6pIfgi%2F6X8UdI1YLp5JOUNktBDnbGbcXdn9lQ1QO4l%2Bdd7DFJCmX947KbtevCxLFCHisq4VofAB3vJ48i9iYNRSl7LlbI%2Fc7Kx2w5dnK5zON6eWRL3%2F15SA7UKLgqQqtGHMob4okCfzvUclfHmGiFEiQ%2BnaHY1vWyqzyApILOdDVAssTFuSXAVagT0P9hcvhZ4jsivKVXjMwjESzRfO%2BCPYbwzGmR9myBwOeuMj7MkP%2B25MxMjUsR3CsKqIRtwc6Y53UG1gCLc8uaWb0%2BlZdAV4%2FyWfj3DDdo63ZBjqVAdK1zIwTBrDcKR1yAPE3M2h3AiK72%2FxMDT1qCPpDNRQsIyCIszR7LMV6WDz8SOvuRppGkgHSGstQBZJKmqfTaTY0ZxSvfAKHinYl2kE2%2FqGqxmmymDidXsJelNAYD4wRVRSk5MEMA8VwgohDAwnNvyOU2clObERRyMG62GHl3WEDG%2BE6ghv7Ka09xFbFqee0J9%2B2qMeI&amp;X-Amz-Signature=5874792abf955a9154fa995f6939196cc95bcb46715f4951ab64a6d7b3260aef&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject&amp;x-notion-signing-id=38e6a406a4494f0c&amp;x-notion-source=api</a></p>
+<p>Centering (\(\Delta \hat{s}_i, \Delta \tilde{t}_i\))을 하는 이유는 평행이동 성분을 제거해 순수한 화전 변환(\(R)\)만 계산하기 위해서다.  각 점의 좌표에서 앞서 구한 가중 무게중심(\(\bar{s}, \bar{t}\))을 빼면 두 점군의 중심이 원점 \((0,0,0)\)에 일치하게 되고 이때 원점을 기준으로 한 각 점의 상대 위치 벡터(\(\Delta \hat{s}_i, \Delta \tilde{t}_i\))를 얻는다.</p>
+<p><strong>Source 중심화 벡터 (</strong>\(\Delta \hat{s}_i\)<strong>):</strong></p>
+<ul><li>\(\Delta \hat{s}_1 = (0, 0, 0) - (0.955, 0.381, 0) = (-0.955, -0.381, 0)\)</li><li>\(\Delta \hat{s}_2 = (2, 0, 0) - (0.955, 0.381, 0) = (+1.045, -0.381, 0)\)</li><li>\(\Delta \hat{s}_3 = (0, 5, 0) - (0.955, 0.381, 0) = (-0.955, +4.619, 0)\)</li></ul>
+<p><strong>Target(목표) 중심화 벡터 (</strong>\(\Delta \tilde{t}_i\)<strong>):</strong></p>
+<ul><li>\(\Delta \tilde{t}_1 = (9.94, 0.10, 0) - (10.768, 0.301, 0) = (-0.828, -0.201, 0)\)</li><li>\(\Delta \tilde{t}_2 = (11.91, 0.10, 0) - (10.768, 0.301, 0) = (+1.142, -0.201, 0)\)</li><li>\(\Delta \tilde{t}_3 = (8.47, 2.74, 0) - (10.768, 0.301, 0) = (-2.298, +2.439, 0)\)</li></ul>
+<p><a href="https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/fdcc1bd9-80b1-45cf-b11e-3ce146924d5b/centering_step_visualization.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4666W7YZC6Z%2F20261223%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261223T053307Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEHUaCXVzLXdlc3QtMiJIMEYCIQDuaXI0IVKTvU3s71UEU%2B59%2B4dMDTH1jfPgpYkV8JB7ZAIhAJXVphGNZAcsLYEQ3eHtkjjljmVEsNwDXtk6XqI03GERKo4ECD0QABoMNjM3NDIzMTgzODA1IgwzjtD2rwZELaG0JEEq6wOblrl45EBuAcRRHBh8nkAihrmqPvEbfIypuMHrqLmkqnfmaSOEqxMFt%2FOgRGA%2FRKApsgE0HIDAqgyB0BtSzBjSD55cfWeU1IRvJ17pbdGRLqYhIgFjZDBdil8pe3DQNvQ8oroxquasKijS6xaiWmhOX83vpD5XUJ6Huemj%2BbxAkGVGYw2SUCkLq0i%2Bsve5uFFuEwTTp0ZcZIyXPBhQWXqxJdxqtP3qGP78tluSSXULmdpBWX%2F3nIJpDDXbTF5PxXDdvcY8bk9PwnBUwOZh5L7q685f7MYPZQ2IOIkaJemdWPxA%2F4XcKMgRlGUs2bMpAbjgwb38ugBQ0CWOkoUSMOEEc0RY1S5KaTweSH0KTNo52wYoeckM6pIfgi%2F6X8UdI1YLp5JOUNktBDnbGbcXdn9lQ1QO4l%2Bdd7DFJCmX947KbtevCxLFCHisq4VofAB3vJ48i9iYNRSl7LlbI%2Fc7Kx2w5dnK5zON6eWRL3%2F15SA7UKLgqQqtGHMob4okCfzvUclfHmGiFEiQ%2BnaHY1vWyqzyApILOdDVAssTFuSXAVagT0P9hcvhZ4jsivKVXjMwjESzRfO%2BCPYbwzGmR9myBwOeuMj7MkP%2B25MxMjUsR3CsKqIRtwc6Y53UG1gCLc8uaWb0%2BlZdAV4%2FyWfj3DDdo63ZBjqVAdK1zIwTBrDcKR1yAPE3M2h3AiK72%2FxMDT1qCPpDNRQsIyCIszR7LMV6WDz8SOvuRppGkgHSGstQBZJKmqfTaTY0ZxSvfAKHinYl2kE2%2FqGqxmmymDidXsJelNAYD4wRVRSk5MEMA8VwgohDAwnNvyOU2clObERRyMG62GHl3WEDG%2BE6ghv7Ka09xFbFqee0J9%2B2qMeI&amp;X-Amz-Signature=951b1d6548b6b7851bc04451a0acccb123a2d61c4a22a01b8b8bcec5f78ad3d9&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject&amp;x-notion-signing-id=72b40984a5703d5c&amp;x-notion-source=api" target="_blank" rel="noreferrer">https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/fdcc1bd9-80b1-45cf-b11e-3ce146924d5b/centering_step_visualization.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4666W7YZC6Z%2F20261223%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261223T053307Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEHUaCXVzLXdlc3QtMiJIMEYCIQDuaXI0IVKTvU3s71UEU%2B59%2B4dMDTH1jfPgpYkV8JB7ZAIhAJXVphGNZAcsLYEQ3eHtkjjljmVEsNwDXtk6XqI03GERKo4ECD0QABoMNjM3NDIzMTgzODA1IgwzjtD2rwZELaG0JEEq6wOblrl45EBuAcRRHBh8nkAihrmqPvEbfIypuMHrqLmkqnfmaSOEqxMFt%2FOgRGA%2FRKApsgE0HIDAqgyB0BtSzBjSD55cfWeU1IRvJ17pbdGRLqYhIgFjZDBdil8pe3DQNvQ8oroxquasKijS6xaiWmhOX83vpD5XUJ6Huemj%2BbxAkGVGYw2SUCkLq0i%2Bsve5uFFuEwTTp0ZcZIyXPBhQWXqxJdxqtP3qGP78tluSSXULmdpBWX%2F3nIJpDDXbTF5PxXDdvcY8bk9PwnBUwOZh5L7q685f7MYPZQ2IOIkaJemdWPxA%2F4XcKMgRlGUs2bMpAbjgwb38ugBQ0CWOkoUSMOEEc0RY1S5KaTweSH0KTNo52wYoeckM6pIfgi%2F6X8UdI1YLp5JOUNktBDnbGbcXdn9lQ1QO4l%2Bdd7DFJCmX947KbtevCxLFCHisq4VofAB3vJ48i9iYNRSl7LlbI%2Fc7Kx2w5dnK5zON6eWRL3%2F15SA7UKLgqQqtGHMob4okCfzvUclfHmGiFEiQ%2BnaHY1vWyqzyApILOdDVAssTFuSXAVagT0P9hcvhZ4jsivKVXjMwjESzRfO%2BCPYbwzGmR9myBwOeuMj7MkP%2B25MxMjUsR3CsKqIRtwc6Y53UG1gCLc8uaWb0%2BlZdAV4%2FyWfj3DDdo63ZBjqVAdK1zIwTBrDcKR1yAPE3M2h3AiK72%2FxMDT1qCPpDNRQsIyCIszR7LMV6WDz8SOvuRppGkgHSGstQBZJKmqfTaTY0ZxSvfAKHinYl2kE2%2FqGqxmmymDidXsJelNAYD4wRVRSk5MEMA8VwgohDAwnNvyOU2clObERRyMG62GHl3WEDG%2BE6ghv7Ka09xFbFqee0J9%2B2qMeI&amp;X-Amz-Signature=951b1d6548b6b7851bc04451a0acccb123a2d61c4a22a01b8b8bcec5f78ad3d9&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject&amp;x-notion-signing-id=72b40984a5703d5c&amp;x-notion-source=api</a></p>
+<p>가중무게중심을 구하고, 이를 0점좌표로 맞춘다.</p>
+<h4 id="block-433b12c0115c801ab50cfb589719fece"><strong>3. 가중 공분산 행렬 (</strong>\(H \in \mathbb{R}^{3 \times 3}\)<strong>) 생성</strong></h4>
+<p>이제 원점 \((0,0,0)\)으로 중심이 정렬된 상태에서, 우리의 목표는 Source 점(\(\Delta \hat{s}_i\))을 회전(\(R\))시켰을 때 목표 점(\(\Delta \tilde{t}_i\))과의 거리 제곱 오차가 최소가 되는 최적의 회전 행렬 \(R\)을 찾는 것이다.</p>
+<div class="math-block">\[\min_{R \in SO(3)} \sum_{i=1}^{3} w_i \, \Vert{}\Delta \tilde{t}_i - R \Delta \hat{s}_i\Vert{}^2\]</div>
+<ul><li>\(
+SO(3)=
+\left\{
+R\in\mathbb R^{3\times3}
+\;\middle|\;
+\underbrace{R^TR=I}_{\text{크기와 각도 유지}},
+\quad
+\underbrace{\det(R)=1}_{\text{반사 방지}}
+\right\}
+\)</li></ul>
+<div class="table-wrap"><table><tr><th>조건</th><th>의미</th></tr><tr><td>\(R\in\mathbb R^{3\times3}\)</td><td>3차원 공간에서의 변환</td></tr><tr><td>\(R^TR=I\)</td><td>물체의 길이와 각도를 유지</td></tr><tr><td>\(\det(R)=1\)</td><td>반사(거울 대칭)를 허용하지 않음</td></tr></table></div>
+<details class="toggle"><summary><strong>why?</strong></summary><div class="toggle-body"><p>\(SO= \text{Special Orthogonal}\)(특수 직교)</p>
+<p>\(O(\text{Orthogonal, 직교) }\)\(R^TR=I\)</p>
+<ul><li>행렬의 각 열(축)이 서로 직각을 이루며 길이가 \(1\)이므로 물체를 돌릴 때 길이나 각도가 찌그러지지 않고 원래 모양 그대로 보존한다.</li></ul>
+<p>어떤 3차원 벡터 \(\mathbf{x}\)가 있다고 가정하자.</p>
+<p>회전하기 전 벡터의 크기는 다음과 같다: \(
+\|\mathbf{x}\|^2=\mathbf{x}^T\mathbf{x}
+\)</p>
+<p>이 벡터에 회전행렬 \(R\)을 곱하면 변환된 벡터는 다음과 같다: \(
+\mathbf{x}'=R\mathbf{x}
+\)</p>
+<p>변환된 벡터의 크기 제곱을 계산하면,</p>
+<div class="math-block">\[
+\begin{aligned}
+\|\mathbf{x}'\|^2
+&amp;=(R\mathbf{x})^T(R\mathbf{x})\\
+&amp;=\mathbf{x}^TR^TR\mathbf{x}\\
+&amp;=\mathbf{x}^T\underbrace{I}_{R^TR=I}\mathbf{x}\\
+&amp;=\mathbf{x}^T\mathbf{x}\\
+&amp;=\|\mathbf{x}\|^2
+\end{aligned}
+\]</div>
+<p>따라서, \(\|R\mathbf{x}\|=\|\mathbf{x}\|\) 라는 조건이 있으면 어떤 벡터에 \(R\)을 곱하더라도 기존 벡터의 크기가 유지된다.</p>
+<p>\(S(\text{Special, 특수) }\)\(\det(R)=1\)</p>
+<ol><li>행렬 곱의 행렬식은 각각의 행렬식을 곱한 것과 같다: \(\det(AB)=\det(A)\det(B)\)</li><li>전치행렬의 행렬식은 기존 행렬의 행렬식과 같다: \(
+\det(R^T)=\det(R)
+\)</li><li>단위행렬의 행렬식은 항상 1이다.</li></ol>
+<p>기존 직교행렬 조건 \(R^TR=I\)에 양변에 행렬식을 취한다 ⇒ \(
+\det(R^TR)=\det(I)
+\)</p>
+<p>식을 정리하면</p>
+<div class="math-block">\[
+\underbrace{\det(R^T)\det(R)}_{\text{성질 1}}
+=\underbrace{1}_{\text{성질 3}}
+\]</div>
+<div class="math-block">\[\underbrace{\det(R)}_{\det(R^T)=\det(R)}
+\cdot\det(R)=1\]</div>
+<p>따라서, \(
+\det(R)^2=1
+\) 어떤 숫자를 제곱했을 때 1이 되려면 +1 또는 -1이여야 한다.</p>
+<div class="math-block">\[
+\det(R)=\pm1
+\]</div>
+<p>\(R^TR=I\) 라는 조건만 부여하면 다음 두 가지 경우가 모두 허용된다.</p>
+<div class="table-wrap"><table><tr><th>행렬식</th><th>벡터의 크기·각도</th><th>변환</th></tr><tr><td>\(\det(R)=+1\)</td><td>유지</td><td>순수 회전</td></tr><tr><td>\(\det(R)=-1\)</td><td>유지</td><td>반사를 포함한 변환</td></tr></table></div>
+<p>따라서 우리가 원하는 것은 순수한 회전이므로, \(\det(R)=1\)이라는 조건을 추가하여 반사를 허용하지 않는 것이다.</p></div></details>
+<p>오차 항인 거리 제곱식 \(\left\Vert{}\Delta \tilde{t}_i - R \Delta \hat{s}_i\right\Vert{}^2\)을 전개하면 세 개의 항으로 분리된다.</p>
+<div class="math-block">\[\begin{aligned}
+\left\|\Delta \tilde{t}_i - R \Delta \hat{s}_i\right\|^2
+&amp;= (\Delta \tilde{t}_i - R \Delta \hat{s}_i)^T
+(\Delta \tilde{t}_i - R \Delta \hat{s}_i) \\[6pt]
+&amp;= \underbrace{\left\|\Delta \tilde{t}_i\right\|^2}_{\text{① 고정된 숫자}}
++ \underbrace{\left\|R \Delta \hat{s}_i\right\|^2}_{\text{② 고정된 숫자}}
+- \underbrace{2\,(\Delta \tilde{t}_i)^T R \Delta \hat{s}_i}_{\text{③ 유일한 변수 항}}
+\end{aligned}\]</div>
+<p>각 항을 자세히 보면</p>
+<p><strong>1. 첫 번째 항 (</strong>\(\Vert{}\Delta \tilde{t}_i\Vert{}^2\)<strong>): </strong></p>
+<ul><li>Target 점의 원점으로부터 거리 제곱. 이미 측정된 고정 좌표이므로 우리가 회전 행렬 \(R\)을 아무리 바꿔도 절대 변하지 않는 상수(고정된 숫자).</li></ul>
+<p><strong>2. 두 번째 항 (</strong>\(\Vert{}R \Delta \hat{s}_i\Vert{}^2 = \Vert{}\Delta \hat{s}_i\Vert{}^2\)<strong>):</strong></p>
+<ul><li>벡터를 원점 기준으로 돌리기만 하면 벡터 크기자체는 늘어나거나 줄어들지 않는다. 따라서 이 항 역시 \(R\)과 무관한 고정된 상수.</li></ul>
+<p><strong>3. 세 번째 항 (</strong>\(-2 \, (\Delta \tilde{t}_i)^T R \Delta \hat{s}_i\)<strong>):</strong></p>
+<ul><li>오직 이 항만이 회전 \(R\)에 따라 값이 바뀐다. 따라서 전체 식 \([\text{상수} - 2 \times (\text{내적 값})]\)을 가장 작게(최소화) 만들려면, 빼주는 값인 \([\text{내적 값 } (\Delta \tilde{t}_i)^T R \Delta \hat{s}_i]\)을 가장 크게(최대화) 만들어야 한다. </li></ul>
+<blockquote><p>\((\Delta \tilde{t}_i)^T R \Delta \hat{s}_i\)가 내적(\(\mathbf{a}^T \mathbf{b} \))인가?</p>
+<p>첫 번째 벡터 (\(\mathbf{a}\)): 목표(Target) 중심화 벡터 \(\Delta \tilde{t}_i\) (\(3 \times 1\) 열벡터)</p>
+<p>두 번째 벡터 (\(\mathbf{b}\)): 회전된 Source 벡터 \(R \Delta \hat{s}_i\) (\(3 \times 3\) 행렬과 \(3 \times 1\) 벡터를 곱했으므로 결과는 새로운 \(3 \times 1\) 열벡터)</p>
+<p>내적의 식은 (\((\Delta \tilde{t}_i)^T R \Delta \hat{s}_i = \Vert{}\Delta \tilde{t}_i\Vert{} \Vert{}\Delta \hat{s}_i\Vert{} \cos\theta\) 이므로 각도 \(\theta = 0^\circ\)일 때 \(\cos 0^\circ = 1\)이 되어 내적 값이 최대가 되고, 이때 두 끝점 사이의 거리는 최소가 된다.</p></blockquote>
+<p>정리하면 점들을 원점 기준으로 회전시킬 때 각 점의 거리(길이)는 변하지 않으므로, 두 점의 끝점 거리를 최소화(\(\min\))하는 것은 곧 회전된 벡터(\(R\Delta \hat{s}_i\))와 목표 화살표(\(\Delta \tilde{t}_i\))가 같은 방향을 바라보도록 내적(\((\Delta \tilde{t}_i)^T R \Delta \hat{s}_i\))을 최대화하는 것과 수학적으로 완전히 같다.</p>
+<p>위 최대화 식에서는 우리가 구하려는 회전 행렬 \(R\)이 모든 대응쌍(\(i=1,2,3\))의 벡터 사이에 끼어 있어 \(R\)에 대해 직접 풀기가 어렵다.</p>
+<p>이때 선형대수학의 대각합(Trace) 순환 성질(\(\text{Tr}(ABC) = \text{Tr}(BCA)\))을 적용해 \(R\)을 시그마(\(\sum\)) 바깥으로 묶어내면, 모든 대응쌍의 회전 정렬 정보를 하나로 압축한 \(3 \times 3\) 행렬 \(H\)가 도출된다.</p>
+<p>(가중 공분산 행렬 \(H\)에서 신뢰도가 높은 대응쌍의 회전 방향 정보를 우선적으로 반영하기 위해, 각 외적 행렬 \(\Delta \hat{s}_i (\Delta \tilde{t}_i)^T\)에 매칭 신뢰도 \(w_i\)를 곱하여 가중 합산한다.)</p>
+<div class="math-block">\[\begin{aligned}
+&amp;\sum_{i=1}^{3} w_i (\Delta \tilde{t}_i)^T R \Delta \hat{s}_i \\[18pt]
+&amp;= \sum_{i=1}^{3} w_i \operatorname{Tr}\left(
+\underbrace{(\Delta \tilde{t}_i)^T}_{A \in \mathbb{R}^{1 \times 3}}
+\underbrace{R}_{B \in \mathbb{R}^{3 \times 3}}
+\underbrace{\Delta \hat{s}_i}_{C \in \mathbb{R}^{3 \times 1}}
+\right) \\[22pt]
+&amp;= \sum_{i=1}^{3} w_i \operatorname{Tr}\left(
+\underbrace{R}_{B \in \mathbb{R}^{3 \times 3}}
+\underbrace{\Delta \hat{s}_i}_{C \in \mathbb{R}^{3 \times 1}}
+\underbrace{(\Delta \tilde{t}_i)^T}_{A \in \mathbb{R}^{1 \times 3}}
+\right) \\[22pt]
+&amp;= \operatorname{Tr}\left(
+R \underbrace{
+\sum_{i=1}^{3} w_i \Delta \hat{s}_i (\Delta \tilde{t}_i)^T
+}_{H \in \mathbb{R}^{3 \times 3}}
+\right) \\[20pt]
+&amp;= \operatorname{Tr}(RH)
+\end{aligned}\]</div>
+<details class="toggle"><summary><strong>why?</strong></summary><div class="toggle-body"><div class="math-block">\[\underbrace{(\Delta \tilde{t}_i)^T}_{1 \times 3}\cdot \underbrace{R}_{3 \times 3} \cdot\underbrace{\Delta \hat{s}_i}_{3 \times 1} = \text{크기 } (1 \times 1) \text{ 인 행렬}\]</div>
+<p>\(\text{Tr}(c) = c\) 성질에 의해, 양변에 Tr을 씌워도 같다.</p></div></details>
+<p>Source 벡터(\(\Delta \hat{s}_i\))와 Target 벡터의 전치(\((\Delta \tilde{t}_i)^T\))가 만나 외적(Outer Product)의 가중 합 형태인 가중 공분산 행렬 \(H\)가 만들어진다.
+결과적으로 전체 정합 문제는 \(\text{Tr}(RH)\)를 최대로 만드는 회전 행렬 \(R\)을 찾는 문제로 바뀐다.</p>
+<div class="math-block">\[
+\max_{R}\operatorname{Tr}(RH)
+\]</div>
+<details class="toggle"><summary><strong>행렬의 이해</strong></summary><div class="toggle-body"><h4 id="block-436b12c0115c807a897ff88c204dc1a2">1. 행렬의 기하학적 의미</h4>
+<p>2차원 공간의 임의의 벡터 \(\mathbf{s}\)는 X축과 Y축의 기저 벡터를 이용하여 표현할 수 있다.</p>
+<div class="math-block">\[
+\mathbf{s}=
+\begin{bmatrix}x\\y\end{bmatrix}
+=
+x\underbrace{\begin{bmatrix}1\\0\end{bmatrix}}_{\text{X축 기저 벡터}}
++
+y\underbrace{\begin{bmatrix}0\\1\end{bmatrix}}_{\text{Y축 기저 벡터}}
+\]</div>
+<p>공간에 선형변환(회전, 크기 변환 등)을 적용하면 각 기저 벡터는 새로운 방향과 크기를 갖게 된다.</p>
+<div class="columns"><div class="column"><ul><li>X축 기저 벡터: \(\begin{bmatrix}1\\0\end{bmatrix}\rightarrow\begin{bmatrix}a\\c\end{bmatrix}\)</li><li>Y축 기저 벡터: \(\begin{bmatrix}0\\1\end{bmatrix}\rightarrow\begin{bmatrix}b\\d\end{bmatrix}\)</li></ul></div><div class="column"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-80a9-a3ef-cc296d8ab84b.svg" alt="" loading="lazy" /></figure></div></div>
+<p>이렇게 변환된 X축 기저 벡터를 1열에, 변환된 Y축 기저 벡터를 2열에 배치한 것이 변환행렬 \(R\) 이다.</p>
+<div class="math-block">\[
+R=
+\begin{bmatrix}
+\color{#21966b}{a}&amp;\color{#397bd1}{b}\\
+\color{#21966b}{c}&amp;\color{#397bd1}{d}
+\end{bmatrix}
+\]</div>
+<p>기존 벡터에 변환행렬을 곱하면,</p>
+<div class="math-block">\[\begin{aligned}
+\mathbf{t}=R\mathbf{s}
+&amp;=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}
+\begin{bmatrix}x\\y\end{bmatrix}
+&amp;=x\begin{bmatrix}a\\c\end{bmatrix}
++y\begin{bmatrix}b\\d\end{bmatrix}=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}
+\end{aligned}\]</div>
+<p>행렬과 벡터의 곱셈은 변환된 기저 벡터들을 기존 좌표값만큼 가중합하여 새로운 좌표를 계산하는 과정이다.</p>
+<blockquote>행렬 \(R\)은 &quot;원래 \(x, y, z\)축을 새로운 방향으로 옮겨주는 변환장치.(입력 \(\mathbf{s}\)를 넣으면 출력 \(\mathbf{t} = R\mathbf{s}\)가 나온다.)</blockquote>
+<h4 id="block-436b12c0115c8058a1aac3ccf24e65b9">2. 회전 행렬 \(R\) 구성</h4>
+<p>2차원 공간을 반시계 방향으로 90° 회전시키면 각 기저 벡터는 다음과 같이 변환된다.</p>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-8055-ba46-ccd33420f4aa.svg" alt="회전 전" loading="lazy" /><figcaption>회전 전</figcaption></figure></div><div class="column"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-802d-88ab-d593e4642f4a.svg" alt="회전 후" loading="lazy" /><figcaption>회전 후</figcaption></figure></div></div>
+<div class="table-wrap"><table><tr><th>구분</th><th>회전 이전</th><th>회전 이후</th><th>행렬 구성</th></tr><tr><td>X축 기저 벡터</td><td>(1, 0)</td><td>(0, 1)</td><td>1열</td></tr><tr><td>Y축 기저 벡터</td><td>(0, 1)</td><td>(-1, 0)</td><td>2열</td></tr></table></div>
+<p>90° 회전행렬은 다음과 같다: \(
+
+
+R=
+\begin{bmatrix}
+\color{#21966b}{0}&amp;\color{#397bd1}{-1}\\
+\color{#21966b}{1}&amp;\color{#397bd1}{0}
+\end{bmatrix}
+\)</p>
+<p>Source 벡터 \(\mathbf{s}=(1,0)\)에 회전행렬을 곱하면, \(\left(
+\mathbf{s}=
+\underbrace{1}_{x}
+\begin{bmatrix}1\\0\end{bmatrix}
++
+\underbrace{0}_{y}
+\begin{bmatrix}0\\1\end{bmatrix}
+\right)\)</p>
+<div class="math-block">\[
+\begin{aligned}
+\mathbf{t}=R\mathbf{s}
+&amp;=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}
+\begin{bmatrix}1\\0\end{bmatrix}=1\begin{bmatrix}0\\1\end{bmatrix}
++0\begin{bmatrix}-1\\0\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}
+\end{aligned}
+\]</div>
+<p>현재 Source 벡터에는 Y축 성분이 없으므로 계산 결과에 영향을 주지 않는다.</p>
+<p><strong>변환 전 (표준 기저 공간):</strong></p>
+<ul><li>2차원 공간의 표준 기저 벡터 \(\hat{i} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}\) (\(x\)축)와 \(\hat{j} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}\) (\(y\)축)에 각각 스칼라 배율 \(x, y\)를 곱해 더함으로써 한 점의 위치 \(\mathbf{s} = x\hat{i} + y\hat{j}\)가 결정된다. 여기서 \((x, y)\)는 각 기저 벡터 방향으로 몇 칸씩 이동할지를 나타내는 비율 역할을 한다.</li></ul>
+<p><strong>선형변환(행렬곱) 적용 후:</strong></p>
+<ul><li>행렬곱을 통해 공간 전체를 반시계 방향으로 \(90^\circ\) 회전시키면, 기존 \(x\)축 기저 벡터 \((1, 0)\)은 \((0, 1)\)로, 기존 \(y\)축 기저 벡터 \((0, 1)\)은 \((-1, 0)\)으로 이동한다. 이때 원래 벡터가 가지고 있던 배율(\(x, y\))은 변하지 않지만, 기준이 되던 격자(기저 벡터) 자체가 회전했기 때문에 최종적으로 벡터의 방향과 위치가 새로운 좌표로 옮겨지게 된다.
+\(R\mathbf{s} = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = x\begin{bmatrix} 0 \\ 1 \end{bmatrix} + y\begin{bmatrix} -1 \\ 0 \end{bmatrix}\)</li></ul>
+<p>이때 배율(계수)은 그대로 고정되어 있더라도, 선형변환 행렬에 의해 기저 벡터 자체의 크기가 변하면 최종 벡터의 크기도 그에 비례해서 달라진다.</p>
+<p>점 \(\mathbf{s} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}\) (정확히 \(+x\)축 끝점)을 반시계 방향으로 \(90^\circ\) 회전시켜 \(\mathbf{t} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}\) (\(+y\)축 끝점)으로 보내고 싶다고 해보자.</p>
+<ul><li>원래 \(x\)축 \(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)은 \(90^\circ\) 돌아가서 \(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\)이 된다. \(\rightarrow\) 행렬의 1열에 적음.</li><li>원래 \(y\)축 \(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\)은 \(90^\circ\) 돌아가서 \(\begin{bmatrix} -1 \\ 0 \end{bmatrix}\)이 됩니다. \(\rightarrow\) 행렬의 2열에 적습니다.</li></ul>
+<p>따라서 \(\mathbf{s}\)를 \(\mathbf{t}\)로 변환하는 진짜 회전 행렬 \(R\)은 다음과 같습니다.\(R = \begin{bmatrix} 0 &amp; -1 \\ \mathbf{1} &amp; 0 \end{bmatrix}\)</p></div></details>
+<details class="toggle"><summary><strong>외적(Outer Product) </strong> \(\mathbf{a}\mathbf{b}^T\)</summary><div class="toggle-body"><h4 id="block-436b12c0115c80f482f7daabe2930dc5"><strong>외적(Outer Product) </strong> \(\mathbf{a}\mathbf{b}^T\) <strong>의 정의</strong></h4>
+<p>두 벡터를 다음과 같이 설정하자.</p>
+<div class="math-block">\[\mathbf{s}=\begin{bmatrix}2\\3\end{bmatrix},
+\qquad
+\mathbf{t}=\begin{bmatrix}4\\5\end{bmatrix}\]</div>
+<p>외적은 첫 번째 벡터의 각 성분에 두 번째 벡터의 모든 성분을 곱하는 연산이다.</p>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-80c9-9628-ebf74e33a6a5.svg" alt="" loading="lazy" /></figure></div><div class="column"><div class="math-block">\[
+\begin{aligned}
+H=\mathbf{s}\mathbf{t}^{T}
+&amp;=\begin{bmatrix}2\\3\end{bmatrix}
+\begin{bmatrix}4&amp;5\end{bmatrix}\\[6pt]
+&amp;=\begin{bmatrix}
+2\times4&amp;2\times5\\
+3\times4&amp;3\times5
+\end{bmatrix}\\[6pt]
+&amp;=\begin{bmatrix}8&amp;10\\12&amp;15\end{bmatrix}
+\end{aligned}
+\]</div></div></div>
+<h4 id="block-436b12c0115c808baec4e1cd6ef0ac00"><strong>외적을 선형변환 관점에서 이해하기</strong></h4>
+<p>앞서 행렬의 각 열은 기저 벡터가 변환된 결과라고 배웠다.</p>
+<p>외적도 동일한 관점에서 바라볼 수 있다.</p>
+<div class="math-block">\[H=\mathbf{s}\mathbf{t}^T
+=\begin{bmatrix}2\\3\end{bmatrix}
+\begin{bmatrix}4&amp;5\end{bmatrix}\]</div>
+<p>이 식을 열 단위로 분리하면,</p>
+<p>가 된다. </p>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-80ab-8f01-fed0651a28f7.svg" alt="" loading="lazy" /></figure></div><div class="column"><div class="math-block">\[
+H=
+\begin{bmatrix}
+\underbrace{4\mathbf{s}}_{\text{1열}}&amp;
+\underbrace{5\mathbf{s}}_{\text{2열}}
+\end{bmatrix}
+\]</div></div></div>
+<p>외적 행렬의 1열과 2열은 모두 \(\mathbf{s}\)벡터와 동일한 방향을 가지며, 크기만 다르다.</p>
+<p><strong>하나의 외적 행렬은 모든 열이 동일한 벡터 방향을 가지므로, 독립적인 두 방향의 정보를 갖지 못한다.</strong> 이를 Rank 1 행렬이라고 한다. (두 벡터가 모두 영벡터가 아닌 경우)</p>
+<h4 id="block-436b12c0115c80f1bce1f3a79f9080c9"><strong>외적 행렬을 실제 선형변환으로 사용하면?</strong></h4>
+<p>임의의 입력 벡터를 \(\mathbf v\)라고 하자 \(H\mathbf v=(\mathbf s\mathbf t^T)\mathbf v\).</p>
+<p>행렬 곱셈의 결합법칙을 적용하면, \(H\mathbf v=\mathbf s(\mathbf t^T\mathbf v)\).</p>
+<p>이 수식의 의미는</p>
+<ol><li>\(\mathbf t^T\mathbf v\): 어떤 입력 벡터\(\mathbf{v}\)가 들어오든 오직 \(\mathbf t\)와 같은 방향 성분만 추출한다.(내적)</li><li>\(\mathbf s(\mathbf t^T\mathbf v)\): 계산한 스칼라 값만큼 \(\mathbf s\)벡터를 확대하거나 축소한다.</li></ol>
+<p>두 벡터를 다음과 같이 설정하자. (각 x축 방향, y축 방향)</p>
+<div class="math-block">\[\mathbf{s}=\begin{bmatrix}1\\0\end{bmatrix},
+\qquad
+\mathbf{t}=\begin{bmatrix}0\\1\end{bmatrix}\]</div>
+<p>두 벡터의 외적을 계산하면 외적행렬은</p>
+<div class="math-block">\[H=\mathbf{s}\mathbf{t}^T
+=\begin{bmatrix}1\\0\end{bmatrix}
+\begin{bmatrix}0&amp;1\end{bmatrix}
+=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\]</div>
+<p>임의의 입력 벡터를 다음과 같이 설정하자: \(
+\mathbf v=\begin{bmatrix}2\\3\end{bmatrix}
+\).</p>
+<p><strong>입력 벡터에서 </strong>\(\mathbf t\)<strong>방향의 성분을 추출한다.</strong></p>
+<div class="math-block">\[
+\mathbf t^T\mathbf v
+=\begin{bmatrix}0&amp;1\end{bmatrix}
+\begin{bmatrix}2\\3\end{bmatrix}
+=3
+\]</div>
+<p><strong>추출한 성분만큼 </strong>\(\mathbf s\)<strong>벡터를 확대한다.</strong></p>
+<div class="math-block">\[
+\mathbf s(\mathbf t^T\mathbf v)
+=3\begin{bmatrix}1\\0\end{bmatrix}
+=\begin{bmatrix}3\\0\end{bmatrix}
+\]</div>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-80ed-8c29-ff62279b2798.png" alt="" loading="lazy" width="1180" height="628" /></figure>
+<p>외적 행렬은 입력 벡터에서 특정 방향의 성분을 추출한 뒤, 그 성분을 다른 방향으로 전달하는 역할을 한다.</p></div></details>
+<p><strong>공분산 행렬</strong></p>
+<p>통계학에서 두 변수 \(X, Y\)의 공분산(Covariance)은 각 데이터에서 평균을 뺀 편차들을 곱해 평균을 낸 값으로 정의된다.</p>
+<div class="math-block">\[
+\operatorname{Cov}(X,Y)
+=
+\underbrace{\frac{1}{N}}_{\text{③ 평균}}
+\sum_{i=1}^{N}
+\underbrace{(x_i-\bar x)}_{\text{① 평균을 뺀 편차}} \cdot
+\underbrace{(y_i-\bar y)}_{\text{② 평균 뺀 편차}}
+\]</div>
+<p><strong>가중 공분산 행렬</strong></p>
+<div class="math-block">\[
+\operatorname{Cov}_w(X,Y)
+=
+\frac{1}{\sum_{i=1}^{N}w_i}
+\sum_{i=1}^{N}
+w_i(x_i-\bar{x}_w)(y_i-\bar{y}_w)
+\]</div>
+<p>데이터마다 서로 다른 비중을 부여하므로 전체 가중치의 합으로 나눈다. 평균 역시 가중평균을 사용한다.</p>
+<div class="math-block">\[
+\bar{x}_w=
+\frac{\sum_{i=1}^{N}w_ix_i}{\sum_{i=1}^{N}w_i}
+\]</div>
+<details class="toggle"><summary><strong>산술평균 = 무게중심</strong></summary><div class="toggle-body"><p><strong>산술평균 = 일반 무게중심 (모든 데이터의 비중이 동일할 때)</strong></p>
+<div class="table-wrap"><table><tr><th><strong>구분</strong></th><th><strong>각 과목에서 받은 점수</strong></th><th>각 점의 y좌표 위치</th></tr><tr><td>데이터 \(x_i\)</td><td>0점, 0점, 6점</td><td>(0, 0, 6)</td></tr></table></div>
+<p><strong>산술평균: </strong>과목별 시수(중요도)를 따지지 않고, 단순히 세 과목 점수를 더해서 과목 수(\(3\))로 나눈다.</p>
+<div class="math-block">\[\text{산술평균} = \frac{0\text{점} + 0\text{점} + 6\text{점}}{3\text{과목}} = \mathbf{2\text{점}}\]</div>
+<p><strong>일반 무게중심:</strong> 점마다 신뢰도(\(w_i\))를 따지지 않고, 세 점의 \(y\)좌표를 단순히 더해서 점 개수(\(3\))로 나눈다.</p>
+<div class="math-block">\[\text{일반 무게중심}(y) = \frac{0 + 0 + 6}{3\text{개}} = \mathbf{2}\]</div></div></details>
+<details class="toggle"><summary><strong>가중평균 = 가중 무게중심</strong></summary><div class="toggle-body"><p><strong>가중평균 = 가중 무게중심 (데이터마다 비중/신뢰도가 다를 때)</strong></p>
+<div class="table-wrap"><table><tr><th><strong>구분</strong></th><th><strong>각 과목의 이수 학점(시수)</strong></th><th>각 점의 매칭 신뢰도</th></tr><tr><td>비중, 중요도 \(w_i\)</td><td>4학점, 4학점, 1학점</td><td>\(w_1=4, w_2=4, w_3=1\)</td></tr></table></div>
+<p><strong>1. 가중평균</strong></p>
+<ul><li>전공 필수 A (\(4\)학점): \(0\)점</li><li>전공 필수 B (\(4\)학점): \(0\)점</li><li>교양 선택 C (\(1\)학점): \(6\)점</li></ul>
+<div class="math-block">\[\begin{aligned}
+\text{가중평균(평점)}
+&amp;= \frac{(4\text{학점}\times0\text{점})+(4\text{학점}\times0\text{점})+(1\text{학점}\times6\text{점})}{(4+4+1)\text{학점}} \\[12pt]
+&amp;= \frac{6}{9} \\[8pt]
+&amp;\approx \mathbf{0.67\text{점}}
+\end{aligned}\]</div>
+<p><strong>2. 가중 무게중심</strong></p>
+<ul><li>정상 매칭점 1 (\(w_1=4\)): \(y_1 = 0\)</li><li>정상 매칭점 2 (\(w_2=4\)): \(y_2 = 0\)</li><li>이상치 매칭점 3 (\(w_3=1\)): \(y_3 = 6\)</li></ul>
+<div class="math-block">\[\text{가중 무게중심}(y) = \frac{(4 \times 0) + (4 \times 0) + (1 \times 6)}{4 + 4 + 1} = \frac{6}{9} \approx \mathbf{0.67}\]</div></div></details>
+<p>가중 무게중심은 가중평균과 수학적으로 일치하므로 이를 공분산 공식에 대입하면 다음과 같다.</p>
+<ul><li>평균을 뺀 편차 \((x_i - \bar{x})\) \(\longleftrightarrow\) 가중 무게중심을 뺀 source의 중심화 좌표 \(\Delta \hat{s}_i = \hat{s}_i - \bar{s}\)</li><li>평균을 뺀 편차 \((y_i - \bar{y})\) \(\longleftrightarrow\) 가중 무게중심을 뺀 Target의 중심화 좌표 \(\Delta \tilde{t}_i = \tilde{t}_i - \bar{t}\)</li><li>평균 연산 \(\frac{1}{N}\sum\) \(\longleftrightarrow\) 신뢰도 가중 합 \(\sum w_i\)</li></ul>
+<p><strong>상관관계 행렬(가중 공분산 행렬)</strong></p>
+<div class="math-block">\[\begin{aligned}
+H = \sum_{i=1}^{3} w_i \begin{bmatrix} x_{s,i} \\ y_{s,i} \\ z_{s,i} \end{bmatrix} \begin{bmatrix} x_{t,i} &amp; y_{t,i} &amp; z_{t,i} \end{bmatrix} = \begin{bmatrix} \sum w_i x_{s,i} x_{t,i} &amp; \sum w_i x_{s,i} y_{t,i} &amp; \sum w_i x_{s,i} z_{t,i} \\ \sum w_i y_{s,i} x_{t,i} &amp; \sum w_i y_{s,i} y_{t,i} &amp; \sum w_i y_{s,i} z_{t,i} \\ \sum w_i z_{s,i} x_{t,i} &amp; \sum w_i z_{s,i} y_{t,i} &amp; \sum w_i z_{s,i} z_{t,i} \end{bmatrix}
+\end{aligned}\]</div>
+<p>이 \(3 \times 3\) 표의 각 칸은 &quot;Source의 어느 축(\(x_s, y_s, z_s\)) 성분이 Target의 어느 축(\(x_t, y_t, z_t\)) 성분과 어떻게 함께 움직이는가(상관관계)&quot;를 나타낸다.</p>
+<p>\(H\)를 계산할 때 가중치 \(w_i\)만 곱하고 분모에 가중치 총합(\(\sum w_i\))으로 나누어 주지 않는 이유는 우리의 목표가 정확한 공분산 값 자체가 아니라 \(\operatorname{Tr}(RH)\)를 최대로 만드는 회전 행렬 \(R\)을 찾는 것이기 때문이다.</p>
+<p>최적화 과정에서 \(H\)는 \(R\)에 대한 상수이다. 예를들어 함수 \(y = 5x\)에서 상수 배율에 따라 최댓값(\(y\))의 크기는 달라져도 최댓값을 달성하는 입력(\(x\), 즉 \(R_0\))은 변하지 않는 것과 마찬가지로 분모 정규화를 생략해도 최적의 회전 행렬은 동일하게 도출된다.</p>
+<details class="toggle"><summary>Example</summary><div class="toggle-body"><p>\(x\)의 범위가 (\(-1 \le x \le 1\))와 같을 때</p>
+<p>나누지 않은 경우 (\(H = 5\)):</p>
+<ul><li>\(y = 5x \quad \Longrightarrow \quad \text{최댓값은 } \mathbf{5}, \quad \text{그때의 정답 } x_0 = \mathbf{1}\)</li></ul>
+<p>분모 \(1.42\)로 나눈 경우 (\(H_{\text{avg}} = \frac{5}{1.42} \approx 3.52\)):</p>
+<ul><li>\(y = 3.52x \quad \Longrightarrow \quad \text{최댓값은 } \mathbf{3.52}, \quad \text{그때의 정답 } x_0 = \mathbf{1}\)</li></ul></div></details>
+<p>앞선 단계에서 구한 중심화 벡터(\(\Delta \hat{s}_i, \Delta \tilde{t}_i\))와 각 점의 매칭 신뢰도 가중치(\(w_1 = 0.72, \; w_2 = 0.65, \; w_3 = 0.05\))를 대입하여 실제 \(H\) 행렬을 계산한다.</p>
+<div class="math-block">\[H = \sum_{i=1}^{3} \underbrace{w_i \, \Delta \hat{s}_i (\Delta \tilde{t}_i)^T}_{H_i} = H_1 + H_2 + H_3\]</div>
+<p>\(i = 1\) (높은 신뢰도, \(w_1 = 0.72\)):</p>
+<div class="math-block">\[H_1 = \underbrace{0.72}_{w_1} \underbrace{\begin{bmatrix} -0.955 \\ -0.381 \\ 0 \end{bmatrix}}_{\Delta \hat{s}_1} \underbrace{\begin{bmatrix} -0.828 &amp; -0.201 &amp; 0 \end{bmatrix}}_{(\Delta \tilde{t}_1)^T} \approx \begin{bmatrix} 0.569 &amp; 0.138 &amp; 0 \\ 0.227 &amp; 0.055 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\]</div>
+<p>\(i = 2\) (높은 신뢰도, \(w_2 = 0.65\)):</p>
+<div class="math-block">\[H_2 = \underbrace{0.65}_{w_2} \underbrace{\begin{bmatrix} +1.045 \\ -0.381 \\ 0 \end{bmatrix}}_{\Delta \hat{s}_2} \underbrace{\begin{bmatrix} +1.142 &amp; -0.201 &amp; 0 \end{bmatrix}}_{(\Delta \tilde{t}_2)^T} \approx \begin{bmatrix} 0.776 &amp; -0.137 &amp; 0 \\ -0.283 &amp; 0.050 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\]</div>
+<p>\(i = 3\) (이상치 / 매우 낮은 신뢰도, \(w_3 = 0.05\)):</p>
+<div class="math-block">\[H_3 = \underbrace{0.05}_{w_3} \underbrace{\begin{bmatrix} -0.955 \\ +4.619 \\ 0 \end{bmatrix}}_{\Delta \hat{s}_3} \underbrace{\begin{bmatrix} -2.298 &amp; +2.439 &amp; 0 \end{bmatrix}}_{(\Delta \tilde{t}_3)^T} \approx \begin{bmatrix} 0.110 &amp; -0.116 &amp; 0 \\ -0.531 &amp; 0.563 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\]</div>
+<p>최종 가중 합산 (\(H = H_1 + H_2 + H_3\)):</p>
+<div class="math-block">\[\begin{aligned}
+H = \underbrace{\begin{bmatrix} 0.569 &amp; 0.138 &amp; 0 \\ 0.227 &amp; 0.055 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}}_{H_1} + \underbrace{\begin{bmatrix} 0.776 &amp; -0.137 &amp; 0 \\ -0.283 &amp; 0.050 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}}_{H_2} + \underbrace{\begin{bmatrix} 0.110 &amp; -0.116 &amp; 0 \\ -0.531 &amp; 0.563 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}}_{H_3} \approx \underbrace{\begin{bmatrix} 1.455 &amp; -0.115 &amp; 0 \\ -0.587 &amp; 0.668 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}}_{\text{최종 가중 공분산 행렬 } H} \end{aligned}\]</div>
+<h4 id="block-436b12c0115c80b5a0c2c235c588ba3f">4. SVD(특이값 분해)를 통한 최적 회전 행렬 (\(R_0\)) 추출</h4>
+<p>우리가 풀어야 할 최종 목적함수는 다음과 같다.</p>
+<div class="math-block">\[R_0 = \arg\max_{R \in SO(3)} \operatorname{Tr}(RH)\]</div>
+<p>\(3 \times 3\) 가중 공분산 행렬 \(H\)에 대해 특이값 분해(Singular Value Decomposition, SVD)를 수행하면 다음과 같이 세 행렬의 곱으로 분해된다.</p>
+<div class="math-block">\[H = U \Sigma V^T\]</div>
+<ul><li>\(U, V \in \mathbb{R}^{3 \times 3}\): 각 열이 서로 직교하고 길이가 \(1\)인 직교 행렬 (\(U^T U = I, \; V^T V = I\))</li><li>\(\Sigma = \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3)\): 특이값(\(\sigma_1 \ge \sigma_2 \ge \sigma_3 \ge 0\))이 대각선에 나열된 대각행렬</li></ul>
+<p>이를 목적함수 \(\operatorname{Tr}(RH)\)에 대입하고, 다시 한번 대각합 순환 성질(\(
+\operatorname{Tr}(ABC)
+=\operatorname{Tr}(BCA)
+=\operatorname{Tr}(CAB)
+\))을 적용한다.</p>
+<div class="math-block">\[
+\begin{aligned}
+\operatorname{Tr}(RH)
+&amp;=\operatorname{Tr}(RU\Sigma V^T)\\[8pt]
+&amp;=\operatorname{Tr}\left(
+\underbrace{RU}_{A}
+\underbrace{\Sigma}_{B}
+\underbrace{V^T}_{C}
+\right)\\[12pt]
+&amp;=\operatorname{Tr}\left(
+\underbrace{V^T}_{C}
+\underbrace{RU}_{A}
+\underbrace{\Sigma}_{B}
+\right)\\[12pt]
+&amp;=\operatorname{Tr}\left(
+\underbrace{V^TRU}_{M}\Sigma
+\right)\\[8pt]
+&amp;=\operatorname{Tr}(M\Sigma)
+\end{aligned}
+\]</div>
+<p>따라서 기존에 회전행렬 \(R\)을 구하기 위해 최대화해야 했던 목적함수는 다음과 같이 변경된다.</p>
+<div class="math-block">\[
+
+\begin{aligned}
+\max_{R}\operatorname{Tr}(RH)
+&amp;=\max_{R}\operatorname{Tr}(RU\Sigma V^T)\\[6pt]
+&amp;=\max_{R}\operatorname{Tr}(V^TRU\Sigma)\\[6pt]
+&amp;=\max_{M}\operatorname{Tr}(M\Sigma)
+\end{aligned}
+\]</div>
+<p>\(M = V^T R U\) 역시 직교 행렬들의 곱이므로 직교 행렬(\(M^T M = I\))이며, 따라서 \(M\)의 모든 원소는 \(-1\)과 \(1\) 사이의 값을 가진다 (\(\vert{}m_{jj}\vert{} \le 1\)).</p>
+<p>즉, 직교행렬이라는 조건을 만족하는 \(M\)중에서 \(\text{Tr}\left(M\sum \right)\)을 최대화하는 \(M\)을 찾아야한다.</p>
+<details class="toggle"><summary><strong>why?</strong></summary><div class="toggle-body"><p><strong>직교행렬 성질</strong></p>
+<div class="math-block">\[Q = \begin{pmatrix} \cos 30^\circ &amp; -\sin 30^\circ \\ \sin 30^\circ &amp; \cos 30^\circ \end{pmatrix} = \begin{pmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{pmatrix}\]</div>
+<p>전치행렬과 역행렬의 일치 (\(Q^T Q = Q Q^T =I\)):</p>
+<div class="math-block">\[\begin{aligned} 
+Q^T Q = \begin{pmatrix} \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \\ -\frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{pmatrix} \begin{pmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{pmatrix} = \begin{pmatrix} \frac{3}{4}+\frac{1}{4} &amp; -\frac{\sqrt{3}}{4}+\frac{\sqrt{3}}{4} \\ -\frac{\sqrt{3}}{4}+\frac{\sqrt{3}}{4} &amp; \frac{1}{4}+\frac{3}{4} \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}
+\end{aligned}\]</div>
+<p><strong>열벡터의 단위 길이:</strong> 각 열벡터의 크기가 \(1\).</p>
+<div class="math-block">\[\left(\sqrt{\left(\frac{\sqrt{3}}{2}\right)^2 + \left(\frac{1}{2}\right)^2} = 1\right)\]</div>
+<p><strong>열벡터 간 직교:</strong> 두 열벡터의 내적이 \(0\).</p>
+<div class="math-block">\[\left(\frac{\sqrt{3}}{2} \cdot \left(-\frac{1}{2}\right) + \frac{1}{2} \cdot \frac{\sqrt{3}}{2} = 0\right)\]</div>
+<h4 id="block-437b12c0115c807aa0c5efe6c7b14f36">\(M^T M = I\)</h4>
+<p>\(
+M=V^TRU
+\) 에서 직교행렬의 정의에 따라 \(M^TM=I\)가 성립하는지 확인해 본다.</p>
+<p>\(M\)을 전치하면 행렬의 곱셈 순서가 반대로 바뀐다.</p>
+<div class="math-block">\[
+\begin{aligned}
+M^T
+&amp;=(V^TRU)^T\\
+&amp;=U^TR^T(V^T)^T\\
+&amp;=U^TR^TV
+\end{aligned}
+\]</div>
+<p>따라서</p>
+<div class="math-block">\[
+\begin{aligned}
+M^TM
+&amp;=(V^TRU)^T(V^TRU)\\[6pt]
+&amp;=U^TR^TVV^TRU\\[6pt]
+&amp;=U^TR^T\underbrace{VV^T}_{I}RU\\[6pt]
+&amp;=U^T\underbrace{R^TR}_{I}U\\[6pt]
+&amp;=\underbrace{U^TU}_{I}\\[6pt]
+&amp;=I
+\end{aligned}
+\]</div>
+<p>결과적으로: \(M^TM=I\)</p>
+<h4 id="block-437b12c0115c80199e16e13827b015b4">\(M\)의 모든 원소는 \(-1\)과 \(1\) 사이의 값을 가진다 (\(\vert{}m_{jj}\vert{} \le 1\))</h4>
+<p>\(3 \times 3\) 행렬 \(Q\)의 열벡터 \(\mathbf{q}_1, \mathbf{q}_2, \mathbf{q}_3\) 는 다음과 같다.</p>
+<div class="math-block">\[Q = \begin{pmatrix} \vert &amp; \vert &amp; \vert \\ \mathbf{q}_1 &amp; \mathbf{q}_2 &amp; \mathbf{q}_3 \\ \vert &amp; \vert &amp; \vert \end{pmatrix} = \begin{pmatrix} q_{11} &amp; q_{12} &amp; q_{13} \\ q_{21} &amp; q_{22} &amp; q_{23} \\ q_{31} &amp; q_{32} &amp; q_{33} \end{pmatrix}\]</div>
+<p>\(Q\)를 전치(\(Q^T\))하면,</p>
+<div class="math-block">\[Q^T = \begin{pmatrix} — &amp; \mathbf{q}_1^T &amp; — \\ — &amp; \mathbf{q}_2^T &amp; — \\ — &amp; \mathbf{q}_3^T &amp; — \end{pmatrix} = \begin{pmatrix} q_{11} &amp; q_{21} &amp; q_{31} \\ q_{12} &amp; q_{22} &amp; q_{32} \\ q_{13} &amp; q_{23} &amp; q_{33} \end{pmatrix}\]</div>
+<p>\(Q^T\)와 \(Q\)를 실제로 곱해보면</p>
+<div class="math-block">\[Q^T Q = \begin{pmatrix} — &amp; \mathbf{q}_1^T &amp; — \\ — &amp; \mathbf{q}_2^T &amp; — \\ — &amp; \mathbf{q}_3^T &amp; — \end{pmatrix} \begin{pmatrix} \vert &amp; \vert &amp; \vert \\ \mathbf{q}_1 &amp; \mathbf{q}_2 &amp; \mathbf{q}_3 \\ \vert &amp; \vert &amp; \vert \end{pmatrix} = \begin{pmatrix} \mathbf{q}_1^T \mathbf{q}_1 &amp; \mathbf{q}_1^T \mathbf{q}_2 &amp; \mathbf{q}_1^T \mathbf{q}_3 \\ \mathbf{q}_2^T \mathbf{q}_1 &amp; \mathbf{q}_2^T \mathbf{q}_2 &amp; \mathbf{q}_2^T \mathbf{q}_3 \\ \mathbf{q}_3^T \mathbf{q}_1 &amp; \mathbf{q}_3^T \mathbf{q}_2 &amp; \mathbf{q}_3^T \mathbf{q}_3 \end{pmatrix}\]</div>
+<p>\((2, 2)\) 대각 성분을 실제 원소로 계산해 보면 다음과 같다.</p>
+<div class="math-block">\[\mathbf{q}_2^T \mathbf{q}_2 = \begin{pmatrix} q_{12} &amp; q_{22} &amp; q_{32} \end{pmatrix} \begin{pmatrix} q_{12} \\ q_{22} \\ q_{32} \end{pmatrix} = q_{12}^2 + q_{22}^2 + q_{32}^2\]</div>
+<p>직교행렬 \(Q^T Q = I = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\)이므로, 이 \((2, 2)\) 자리의 값은 단위행렬 \(I\)의 \((2, 2)\) 성분인 \(1\)과 같아야 한다.</p>
+<div class="math-block">\[q_{12}^2 + q_{22}^2 + q_{32}^2 = 1\]</div>
+<p>이 처럼 \(Q^T\)의 \(j\)번째 행과 \(Q\)의 \(j\)번째 열은 원래 똑같은 \(\mathbf{q}_j\)에서 왔기 때문에, 둘을 곱해 대각 성분을 만들면 결국 자기 자신을 제곱해서 더한 값(\(1\))이 되야한다.</p>
+<ul><li>(식(\(q_{12}^2 + q_{22}^2 + q_{32}^2 = 1\))처럼 세 원소를 제곱해서 더한 '전체 합'만 \(1\)이 되면 되지, 개별 원소인 \(q_{12}\)나 \(q_{22}\) 자체가 \(1\)일 필요는 없다)</li></ul>
+<p>여기서 대각 성분 \(q_{22}^2\)만 좌변에 남기고 나머지를 우변으로 넘겨보면 다음과 같다.</p>
+<div class="math-block">\[q_{22}^2 = 1 - \underbrace{(q_{12}^2 + q_{32}^2)}_{\ge\, 0}\]</div>
+<p>실수(\(q_{12}, q_{32}\))는 제곱하면 항상 \(0\) 이상(\(q_{12}^2 \ge 0,\; q_{32}^2 \ge 0\))이므로, \(1\)에서 \(0\) 이상의 값을 빼면 그 결과는 절대 \(1\)보다 커질 수 없다.</p>
+<div class="math-block">\[0 \le q_{22}^2 \le 1\]</div>
+<p>양변에 제곱근을 취하면 대각 성분 \(q_{22}\)는 반드시 \(-1\)과 \(1\) 사이에 놓이게 된다.</p>
+<div class="math-block">\[-1 \le q_{22} \le 1 \quad (\text{즉, } \vert{}q_{22}\vert{} \le 1)\]</div></div></details>
+<p>대각행렬 \(\Sigma\)와의 곱의 대각합을 펼쳐보면 다음과 같다.</p>
+<div class="math-block">\[M = \begin{pmatrix} m_{11} &amp; m_{12} &amp; m_{13} \\ m_{21} &amp; m_{22} &amp; m_{23} \\ m_{31} &amp; m_{32} &amp; m_{33} \end{pmatrix}, \quad \Sigma = \begin{pmatrix} \sigma_1 &amp; 0 &amp; 0 \\ 0 &amp; \sigma_2 &amp; 0 \\ 0 &amp; 0 &amp; \sigma_3 \end{pmatrix}\]</div>
+<div class="math-block">\[\begin{aligned}M\Sigma = \begin{pmatrix} m_{11} &amp; m_{12} &amp; m_{13} \\ m_{21} &amp; m_{22} &amp; m_{23} \\ m_{31} &amp; m_{32} &amp; m_{33} \end{pmatrix} \begin{pmatrix} \sigma_1 &amp; 0 &amp; 0 \\ 0 &amp; \sigma_2 &amp; 0 \\ 0 &amp; 0 &amp; \sigma_3 \end{pmatrix} = \begin{pmatrix} \mathbf{m_{11}\sigma_1} &amp; m_{12}\sigma_2 &amp; m_{13}\sigma_3 \\ m_{21}\sigma_1 &amp; \mathbf{m_{22}\sigma_2} &amp; m_{23}\sigma_3 \\ m_{31}\sigma_1 &amp; m_{32}\sigma_2 &amp; \mathbf{m_{33}\sigma_3} \end{pmatrix}
+\end{aligned}\]</div>
+<div class="math-block">\[\operatorname{Tr}(M \Sigma) = \sigma_1 m_{11} + \sigma_2 m_{22} + \sigma_3 m_{33}\]</div>
+<p>따라서 우리가 최대화해야 하는 목적함수를 각 행렬의 원소 단위로 표현하면 다음과 같다.</p>
+<div class="math-block">\[
+
+\begin{aligned}
+\max_M\operatorname{Tr}(M\Sigma)
+=
+\max_M(
+\sigma_1m_{11}
++\sigma_2m_{22}
++\sigma_3m_{33})
+\end{aligned}
+\]</div>
+<p>이때 앞서 확인한 직교행렬의 성질과 특이값의 성질에 의해 다음 조건이 성립한다.</p>
+<div class="math-block">\[
+\begin{cases}
+-1\leq m_{11}\leq1\\
+-1\leq m_{22}\leq1\\
+-1\leq m_{33}\leq1
+\end{cases}
+\qquad
+\begin{cases}
+\sigma_1\geq0\\
+\sigma_2\geq0\\
+\sigma_3\geq0
+\end{cases}
+\]</div>
+<div class="math-block">\[
+\underbrace{
+\sigma_1m_{11}+\sigma_2m_{22}+\sigma_3m_{33}
+}_{\operatorname{Tr}(M\Sigma)}
+\leq
+\sigma_1+\sigma_2+\sigma_3
+\]</div>
+<p>특이값 \(\sigma_1, \sigma_2, \sigma_3\)는 모두 \(0\) 이상의 양수이므로, 최댓값은 \(M\)의 대각선 원소들이 모두 최댓값인 \(1\)이 되어야 한다. 직교행렬은 각 열벡터의 크기가 \(1\)이어야 하므로 나머지 비대각 성분은 모두 \(0\)이 된다.</p>
+<div class="math-block">\[
+M=
+\begin{bmatrix}
+1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;1
+\end{bmatrix}
+=I
+\]</div>
+<details class="toggle"><summary><strong>why?</strong></summary><div class="toggle-body"><p>일반 행렬: 대각선만 \(1\)이고 나머지 원소가 \(0\)이 아닌 행렬이 무수히 많음.</p>
+<p>직교행렬 \(M\): 한 열의 제곱 합이 \(1\)이라는 규칙 때문에, 대각 성분이 \(1\)을 다 차지하는 순간 나머지 원소들은 무조건 \(0\)이 될 수밖에 없어서 결국 \(M = I\)가 유일한 해가 된다.</p></div></details>
+<p><strong>즉, </strong>\(M\)<strong>이 단위행렬(</strong>\(I\)<strong>)일 때 </strong>\(\operatorname{Tr}(RH)\)<strong>가 최대가 된다.</strong></p>
+<div class="math-block">\[M = I \quad \Longleftrightarrow \quad V^T R U = I\]</div>
+<p>직교행렬의 정의에 의해 \(V V^T = I\).  등식의 양변 맨 왼쪽에 \(V\)를 곱해 준다.\(\mathbf{V} (V^T R U) = \mathbf{V} I\)</p>
+<p>행렬 곱셈은 결합법칙이 성립하므로 앞의 두 행렬을 먼저 묶어 계산하면 \(V V^T = I\)가 되어 사라진다.</p>
+<div class="math-block">\[\underbrace{(V V^T)}_{I} R U = V\]</div>
+<div class="math-block">\[I R U = V \quad \rightarrow \quad R U = V\]</div>
+<p>마찬가지로 \(U\) 역시 직교행렬이므로 \(U U^T = I\). 이번에는 \(R\)의 오른쪽에 붙어 있는 \(U\)를 지우기 위해 양변 맨 오른쪽에 \(U^T\)를 곱해 준다.</p>
+<div class="math-block">\[(R U) \mathbf{U^T} = V \mathbf{U^T}\]</div>
+<p>뒤의 두 행렬을 먼저 묶어 계산하면 \(U U^T = I\)가 되어 사라진다.</p>
+<div class="math-block">\[R \underbrace{(U U^T)}_{I} = V U^T\]</div>
+<div class="math-block">\[R I = V U^T \quad \Longrightarrow \quad \mathbf{R = V U^T}\]</div>
+<p>이렇게 구한 \(R\)을 최초의 목적함수에 대입하여 실제로 최댓값을 가지는지 확인해 보자.</p>
+<div class="math-block">\[
+\begin{aligned}
+\operatorname{Tr}(RH)
+&amp;=\operatorname{Tr}(V^TRU\Sigma)\\[6pt]
+&amp;=\operatorname{Tr}
+\left(V^T(VU^T)U\Sigma\right)\\[6pt]
+&amp;=\operatorname{Tr}
+\left(
+\underbrace{V^TV}_{I}
+\underbrace{U^TU}_{I}
+\Sigma
+\right)\\[6pt]
+&amp;=\operatorname{Tr}(\Sigma)\\[6pt]
+&amp;=\sigma_1+\sigma_2+\sigma_3
+\end{aligned}
+\]</div>
+<p>이렇게 최댓값을 가지는 것을 볼 수 있다.</p>
+<div class="math-block">\[
+
+\begin{aligned}
+&amp;\underset{R}{\operatorname{maximize}}
+&amp;&amp;\operatorname{Tr}(RH)\\
+&amp;\text{subject to}
+&amp;&amp;R^TR=I
+\end{aligned}
+\]</div>
+<p>이때 목적함수를 최대화하는 해는 다음과 같았다.</p>
+<div class="math-block">\[
+R=VU^T \\
+\max_{R^TR=I}\operatorname{Tr}(RH)
+=\sigma_1+\sigma_2+\sigma_3
+\]</div>
+<p>여기에 반사를 방지하기 위해서는 기존의 직교행렬 조건에 \(\det(R)=+1\)이라는 제약조건을 추가해야 한다.</p>
+<div class="math-block">\[
+
+\begin{aligned}
+&amp;\underset{R}{\operatorname{maximize}}
+&amp;&amp;\operatorname{Tr} (RH) \\
+
+&amp;\underset{R}{\operatorname{maximize}}
+&amp;&amp;\operatorname{Tr}(M\Sigma) \\
+&amp;\text{subject to}
+&amp;&amp;R^TR=I\\
+&amp;&amp;&amp;\det(R)=\det(M)=\det(VU^T)=+1
+\end{aligned}
+\]</div>
+<p>SVD를 통해 얻은 \(U\)와 \(V\)는 직교행렬(\(\det = \pm 1\))이므로, 둘을 곱한 \(R = V U^T\) 역시 직교행렬이다. </p>
+<details class="toggle"><summary><strong>왜 직교행렬끼리의 곱은 직교행렬?</strong></summary><div class="toggle-body"><h4 id="block-437b12c0115c805e8278d725e9b422ed">\(R=VU^T\)  직교행렬인가?</h4>
+<p>직교행렬의 정의는 다음과 같다: \(RR^T=I\)</p>
+<p>따라서 \(R=VU^T\)를 위 정의에 대입해보자.</p>
+<p>먼저 \(R\)의 전치행렬을 구하면, </p>
+<div class="math-block">\[\begin{aligned}
+R^T&amp;=(VU^T)^T\\
+&amp;=(U^T)^TV^T\\
+&amp;=UV^T
+\end{aligned}\]</div>
+<p>이제 \(RR^T\)를 계산하면,</p>
+<div class="math-block">\[\begin{aligned}
+RR^T
+&amp;=\underbrace{VU^T}_{R}
+\underbrace{UV^T}_{R^T}\\[8pt]
+&amp;=V\underbrace{U^TU}_{I}V^T\\[8pt]
+&amp;=VIV^T\\[8pt]
+&amp;=\underbrace{VV^T}_{I}\\[8pt]
+&amp;=I
+\end{aligned}\]</div>
+<p>따라서, \(RR^T=I\) 직교행렬의 정의를 만족하므로 \(R=VU^T\) 역시 직교행렬이다.</p></div></details>
+<p>직교행렬에는 두 가지 성질이 있다.</p>
+<ul><li>\(\det(R) = +1\) (순수 회전, \(SO(3)\)): 물체를 회전시키는 변환</li><li>\(\det(R) = -1\) (반사, Reflection): 물체를 좌우(또는 앞뒤)를 뒤집는 변환(반사).</li></ul>
+<p>즉, SVD를 통해 구한 \(R=VU^T\)가 점군을 선형변환해 거리 오차를 최소화하더라도, 실제 물체를 회전시키는 행렬이 아니라 거울 대칭을 만드는 행렬이 될 수도 있다.</p>
+<p>이러한 반사를 막기위해 행렬식 \(\det(R)=-1\) 이 되지 않도록 하기 위해 추가적인 보정을 한다.</p>
+<p>다음과 같은 대각행렬 \(D\)를 정의한다.</p>
+<div class="math-block">\[D=
+\begin{bmatrix}
+1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;\det(VU^T)
+\end{bmatrix}\]</div>
+<p>그리고 기존 회전행렬 계산식 중간에 넣어준다.</p>
+<div class="math-block">\[
+R^*=V\underbrace{D}_{\text{반사 보정}}U^T
+\]</div>
+<p><strong>Case 1. 기존 행렬이 순수 회전인 경우</strong></p>
+<div class="math-block">\[\det(VU^T)=+1\]</div>
+<p>이 값을 \(D\)에 대입하면,</p>
+<div class="math-block">\[D=
+\begin{bmatrix}
+1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;1
+\end{bmatrix}=I\]</div>
+<p>따라서,</p>
+<div class="math-block">\[
+R^*=V\underbrace{I}_{D}U^T=VU^T
+\]</div>
+<p><strong>Case 2. 기존 행렬이 거울 대칭인 경우</strong></p>
+<div class="math-block">\[
+\det(VU^T)=-1
+\]</div>
+<p>이 값을 \(D\)에 대입하면,</p>
+<div class="math-block">\[
+D=
+\begin{bmatrix}
+1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;\boxed{-1}
+\end{bmatrix}
+\]</div>
+<p>보정된 회전행렬의 행렬식을 계산하면,</p>
+<div class="math-block">\[
+\begin{aligned}
+\det(R^*)
+&amp;=\det(VDU^T)\\[6pt]
+&amp;=\det(V)\det(D)\det(U^T)\\[6pt]
+&amp;=\underbrace{\det(VU^T)}_{-1}
+\underbrace{\det(D)}_{-1}\\[6pt]
+&amp;=(-1)\times(-1)\\[6pt]
+&amp;=+1
+\end{aligned}
+\]</div>
+<p><strong>그런데 왜 하필 세 번째 대각 성분을 </strong>\(-1\)<strong>로 변경할까?</strong></p>
+<p>우리의 목적을 기억하자.</p>
+<ul><li>순수 회전 조건: \(\det(R^*)=+1\) 한다는 것.</li><li>정합 오차 최소화 조건: \(\operatorname{Tr}(R^*H)\) 최대화.</li></ul>
+<p>사실 첫 번째, 두 번째, 세 번째 중 어느 대각 성분을 \(-1\)로 변경하더라도 행렬식은 \(-1\)이 된다.</p>
+<div class="math-block">\[
+D_1=
+\begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}
+\\[10pt]
+D_2=
+\begin{bmatrix}1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1\end{bmatrix}
+\\[10pt]
+D_3=
+\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-1\end{bmatrix}
+\]</div>
+<p>세 행렬 모두 반사를 보정할 수 있다. 하지만 우리는 목적함수 \(\operatorname{Tr}(M\Sigma)\)를 최대화해야 한다.</p>
+<p>SVD의 특이값은 항상 다음과 같이 내림차순으로 정렬되므로, \(
+\sigma_1\geq\sigma_2\geq\sigma_3\geq0
+\)</p>
+<div class="math-block">\[
+\begin{aligned}
+\operatorname{Tr}(M\Sigma)
+&amp;=\sigma_1m_{11}+\sigma_2m_{22}+\sigma_3m_{33}\\
+&amp;=10m_{11}+5m_{22}+1m_{33}
+\end{aligned}
+\]</div>
+<p>가장 작은 특이값 \(\sigma_3\)에 대응하는 성분을 반전시키는 것이 최적이다.</p>
+<blockquote>3차원 강체(Rigid Body) 변환에서 회전 행렬 \(R\)이 직교행렬(\(R^T R = I\))이어야 하는 가장 본질적인 이유는 물체가 찌그러지거나 늘어나지 않고 원래의 크기(길이)와 모양(각도)을 그대로 보존하기 위함.</blockquote>
+<p>우리는 처음에 \(R\)을 어떻게 구해야 하는지 모르는 상태 ⇒ \(\max_R\operatorname{Tr}(RH)\)</p>
+<p>이를 풀기 위해 SVD를 적용하고 ⇒ \(\max_R\operatorname{Tr}(V^TRU\Sigma)\)</p>
+<p>복잡한 식을 간단하게 만들기 위해 \(M=V^TRU\)라고 치환한 거야. ⇒ \(\max_M\operatorname{Tr}(M\Sigma)\)</p>
+<p>그 결과 \(M=I\)일 때 최댓값을 가진다는 것을 알아냈고, 이를 역으로 풀어서 ⇒ \(V^TRU=I
+\)</p>
+<div class="math-block">\[R=VU^T\]</div>
+<p>라는 공식을 도출했다. 반사 보정까지 포함하면 \(R=VDU^T\)가 되는 것이다.</p>
+<p>3-4절에서 구한 최종 가중 공분산 행렬 \(H \approx \begin{bmatrix} 1.455 &amp; -0.115 &amp; 0 \\ -0.587 &amp; 0.668 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\)를 SVD 분해(\(H = U \Sigma V^T\))하면 다음과 같다.</p>
+<div class="math-block">\[H \approx \underbrace{\begin{bmatrix} 0.903 &amp; -0.430 &amp; 0 \\ -0.430 &amp; -0.903 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{U} \underbrace{\begin{bmatrix} 1.628 &amp; 0 &amp; 0 \\ 0 &amp; 0.556 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}}_{\Sigma} \underbrace{\begin{bmatrix} 0.961 &amp; -0.276 &amp; 0 \\ -0.276 &amp; -0.961 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{V^T}\]</div>
+<p>이제 \(\det(V U^T) = +1\)임을 확인한 뒤 \(R_0 = V U^T\)를 계산한다.</p>
+<div class="math-block">\[\begin{aligned}
+R_0 = \underbrace{\begin{bmatrix} 0.961 &amp; -0.276 &amp; 0 \\ -0.276 &amp; -0.961 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{V} \underbrace{\begin{bmatrix} 0.903 &amp; -0.430 &amp; 0 \\ -0.430 &amp; -0.903 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{U^T} \approx \underbrace{\begin{bmatrix} \mathbf{0.986} &amp; \mathbf{+0.164} &amp; 0 \\ \mathbf{-0.164} &amp; \mathbf{0.986} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{\text{최적 회전 행렬 } R_0}
+\end{aligned}\]</div>
+<details class="toggle"><summary>\(\text{case}: \det(V U^T) = -1\)</summary><div class="toggle-body"><div class="math-block">\[\begin{aligned}
+H \approx \underbrace{\begin{bmatrix} 0.903 &amp; -0.430 &amp; 0 \\ -0.430 &amp; -0.903 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{U} \underbrace{\begin{bmatrix} 1.628 &amp; 0 &amp; 0 \\ 0 &amp; 0.556 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{0} \end{bmatrix}}_{\Sigma} \underbrace{\begin{bmatrix} 0.961 &amp; -0.276 &amp; 0 \\ -0.276 &amp; -0.961 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{-1} \end{bmatrix}}_{V^T}
+\end{aligned}\]</div>
+<p>만약 보정 없이 단순 곱(\(V U^T\))을 계산하면 다음과 같이 행렬식이 \(-1\)인 반사 행렬이 도출된다.</p>
+<div class="math-block">\[\begin{aligned}V U^T = \begin{bmatrix} 0.961 &amp; -0.276 &amp; 0 \\ -0.276 &amp; -0.961 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{-1} \end{bmatrix} \begin{bmatrix} 0.903 &amp; -0.430 &amp; 0 \\ -0.430 &amp; -0.903 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \approx \begin{bmatrix} 0.986 &amp; +0.164 &amp; 0 \\ -0.164 &amp; 0.986 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{-1} \end{bmatrix}
+\end{aligned}\]</div>
+<p>이 행렬의 행렬식을 계산하면 \(\det(V U^T) = (0.986^2 + 0.164^2) \times (-1) = \mathbf{-1}\)이 되어 \(z\)축 방향으로 물체가 거울처럼 뒤집히는 변환이 발생한다.</p>
+<p>이를 교정하기 위해 중간에 \(\det(V U^T) = -1\)을 반영한 부호 보정 대각행렬을 삽입하여 최종 \(R_0\)를 계산한다.</p>
+<div class="math-block">\[\begin{aligned} R_0 &amp;= V \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \det(V U^T) \end{bmatrix} U^T \\[30pt] &amp;= \underbrace{\begin{bmatrix} 0.961 &amp; -0.276 &amp; 0 \\ -0.276 &amp; -0.961 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{-1} \end{bmatrix}}_{V} \underbrace{\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{-1} \end{bmatrix}}_{\text{부호 보정 행렬}} \underbrace{\begin{bmatrix} 0.903 &amp; -0.430 &amp; 0 \\ -0.430 &amp; -0.903 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{U^T} \\[40pt] &amp;\approx \underbrace{\begin{bmatrix} \mathbf{0.986} &amp; \mathbf{+0.164} &amp; 0 \\ \mathbf{-0.164} &amp; \mathbf{0.986} &amp; 0 \\ 0 &amp; 0 &amp; \mathbf{+1} \end{bmatrix}}_{\text{보정된 최적 회전 행렬 } R_0 \in SO(3)} \end{aligned}\]</div></div></details>
+<p>회전 각도 해석: 2차원 회전 행렬 \(\begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}\)과 비교하면 \(\cos\theta \approx 0.986, \; \sin\theta \approx -0.164\)로, 이상치(3번 점)에 휘둘리지 않고 시계 방향으로 약 \(-9.4^\circ\)(\(\approx -10^\circ\)) 회전하는 정합 행렬이 성공적으로 추출되었다.</p></div></details>
+<details class="toggle"><summary>How to get \(t_0\)</summary><div class="toggle-body"><p>최적의 회전 행렬 \(R_0\)가 구해졌으므로, 이제 앞서 1단계에서 구한 양쪽의 가중 무게중심(\(\bar{s}, \bar{t}\))을 이용해 평행이동 벡터 \(t_0\)를 구한다. </p>
+<p>여기서 \(R_0,\hat{s}_i,\tilde{t}_i,w_i\)는 모두 고정되어 있으므로 유일한 변수는 \(t\)이이므로 t에 대한 아래로 볼록한 2차함수이다.</p>
+<div class="math-block">\[
+
+t_0=\underset{t}{\arg\min}
+\sum_{i=1}^{3}w_i
+\left\|
+\underbrace{R_0\hat{s}_i+t}_{\text{변환된 Source}}
+-
+\underbrace{\tilde{t}_i}_{\text{Target}}
+\right\|_2^2
+\]</div>
+<p>원래의 최소제곱 오차 목적함수 \(\sum_{i=1}^{3} w_i \Vert R_0 \hat{s}_i + t - \tilde{t}_i \Vert_2^2\)를 변수 \(t\)에 대해 편미분하여 기울기가 \(0\)이 되는 지점을 찾으면 다음과 같다.</p>
+<div class="math-block">\[\frac{\partial}{\partial t} \sum_{i=1}^{3} w_i \Vert R_0 \hat{s}_i + t - \tilde{t}_i \Vert_2^2 = 2 \sum_{i=1}^{3} w_i (R_0 \hat{s}_i + t - \tilde{t}_i) = \mathbf{0}\]</div>
+<p>양변을 2로 나누고 가중치와 각 시그마를 분배하면</p>
+<div class="math-block">\[
+\sum_{i=1}^{3}
+\left(
+w_iR_0\hat{s}_i+w_it-w_i\tilde{t}_i
+\right)
+=\mathbf{0}
+\\[10pt]
+\Downarrow
+\\[10pt]
+\underbrace{\sum_{i=1}^{3}w_iR_0\hat{s}_i}_{\text{회전된 Source}}
++
+\underbrace{\sum_{i=1}^{3}w_it}_{\text{평행이동}}
+-
+\underbrace{\sum_{i=1}^{3}w_i\tilde{t}_i}_{\text{Target}}
+=\mathbf{0}
+\]</div>
+<p>수식을 정리하면</p>
+<div class="math-block">\[
+R_0\sum_{i=1}^{3}w_i\hat{s}_i
++
+\left(\sum_{i=1}^{3}w_i\right)t
+-
+\sum_{i=1}^{3}w_i\tilde{t}_i
+=\mathbf{0}
+\]</div>
+<p>\(t\)가 포함된 항만 좌변으로 넘기면 다음과 같다.</p>
+<div class="math-block">\[
+
+\left(\sum_{i=1}^{3}w_i\right)t
+=
+\sum_{i=1}^{3}w_i\tilde{t}_i
+-
+R_0\sum_{i=1}^{3}w_i\hat{s}_i
+\]</div>
+<p>전체 가중치의 합을 \(W\)로 정의하자.</p>
+<div class="math-block">\[W=\sum_{i=1}^{3}w_i=w_1+w_2+w_3\]</div>
+<p>이를 위 식에 대입하면,</p>
+<div class="math-block">\[
+\underbrace{\left(\sum_{i=1}^{3}w_i\right)}_{W}t
+=
+\sum_{i=1}^{3}w_i\tilde{t}_i
+-
+R_0\sum_{i=1}^{3}w_i\hat{s}_i
+\]</div>
+<p>평행이동 벡터 \(t\)만 남기기 위해 양변을 전체 가중치의 합 \(W\)로 나눈다.</p>
+<div class="math-block">\[
+\begin{aligned}
+\frac{W}{W}t
+&amp;=
+\frac{
+\displaystyle\sum_{i=1}^{3}w_i\tilde{t}_i
+-
+R_0\displaystyle\sum_{i=1}^{3}w_i\hat{s}_i
+}{W}\\[14pt]
+t
+&amp;=
+\frac{\displaystyle\sum_{i=1}^{3}w_i\tilde{t}_i}{W}
+-
+R_0\frac{\displaystyle\sum_{i=1}^{3}w_i\hat{s}_i}{W}
+\end{aligned}
+\]</div>
+<p>여기서 앞서 회전행렬을 구하는 과정에서 정의했던 Source와 Target의 가중 무게중심이 다시 등장한다.</p>
+<div class="math-block">\[
+\bar{s}
+=
+\frac{\displaystyle\sum_{i=1}^{3}w_i\hat{s}_i}{W},
+\qquad
+\bar{t}
+=
+\frac{\displaystyle\sum_{i=1}^{3}w_i\tilde{t}_i}{W}
+\]</div>
+<p>따라서 이를 대입하면 최적의 평행이동 벡터 \(t_0\)를 얻을 수 있다.</p>
+<div class="math-block">\[
+\begin{aligned}
+t_0
+&amp;=
+\underbrace{
+\frac{\displaystyle\sum_{i=1}^{3}w_i\tilde{t}_i}{W}
+}_{\bar{t}}
+-
+R_0
+\underbrace{
+\frac{\displaystyle\sum_{i=1}^{3}w_i\hat{s}_i}{W}
+}_{\bar{s}}\\[20pt]
+&amp;=\bar{t}-R_0\bar{s}
+\end{aligned}
+
+\]</div>
+<div class="math-block">\[
+t_0=\bar{t}-R_0\bar{s}\]</div>
+<p>위 식을 다시 정리하면 다음과 같다.</p>
+<div class="math-block">\[
+\underbrace{R_0\bar{s}}_{\text{회전된 Source 가중 무게중심}}
++
+\underbrace{t_0}_{\text{평행이동}}
+=
+\underbrace{\bar{t}}_{\text{Target 가중 무게중심}}
+\]</div>
+<p>Source 점군을 최적의 회전행렬 \(R_0\)로 회전시킨 후, 회전된 Source의 가중 무게중심이 Target의 가중 무게중심과 일치하도록 평행이동하면 된다.</p>
+<p>결과적으로 모든 대응점 사이의 가중 제곱 거리의 합을 최소화하는 평행이동 벡터는 두 점군의 가중 무게중심을 일치시키는 벡터와 동일하다.</p>
+<h4 id="block-437b12c0115c809aa035eef27e377b63">\(t_0\) 실제 수치 계산 및 1차 정렬(\(\hat{s}_i'\)) 적용</h4>
+<p>앞서 1단계에서 구한 양쪽의 가중 무게중심 \(\bar{s} = (0.955, \, 0.381, \, 0)\), \(\bar{t} = (10.768, \, 0.301, \, 0)\)과 
+4-3절에서 도출한 회전 행렬 \(R_0\)를 공식 \(t_0 = \bar{t} - R_0 \bar{s}\)에 대입하여 실제 평행이동 벡터 \(t_0\)를 계산한다.</p>
+<div class="math-block">\[\begin{aligned} t_0 &amp;= \underbrace{\begin{bmatrix} 10.768 \\ 0.301 \\ 0 \end{bmatrix}}_{\bar{t}} - \underbrace{\begin{bmatrix} 0.986 &amp; +0.164 &amp; 0 \\ -0.164 &amp; 0.986 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{R_0} \underbrace{\begin{bmatrix} 0.955 \\ 0.381 \\ 0 \end{bmatrix}}_{\bar{s}} \\ &amp;= \begin{bmatrix} 10.768 \\ 0.301 \\ 0 \end{bmatrix} - \begin{bmatrix} 0.986(0.955) + 0.164(0.381) \\ -0.164(0.955) + 0.986(0.381) \\ 0 \end{bmatrix} \\ &amp;= \begin{bmatrix} 10.768 \\ 0.301 \\ 0 \end{bmatrix} - \begin{bmatrix} 1.004 \\ 0.219 \\ 0 \end{bmatrix} = \underbrace{\begin{bmatrix} \mathbf{9.764} \\ \mathbf{0.082} \\ \mathbf{0} \end{bmatrix}}_{\text{평행이동 벡터 } t_0} \end{aligned}\]</div>
+<p>이제 완성된 초기 강체 변환 쌍 \((R_0, t_0)\)를 원본 Source 좌표 \(\hat{s}_i\)에 적용(\(\hat{s}_i' = R_0 \hat{s}_i + t_0\))하여 1차 정렬된 좌표를 산출한다.</p>
+<div class="math-block">\[\begin{aligned} \hat{s}_1' &amp;= \underbrace{\begin{bmatrix} 0.986 &amp; +0.164 &amp; 0 \\ -0.164 &amp; 0.986 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{R_0} \underbrace{\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}}_{\hat{s}_1} + \underbrace{\begin{bmatrix} 9.764 \\ 0.082 \\ 0 \end{bmatrix}}_{t_0} = \begin{bmatrix} \mathbf{9.764} \\ \mathbf{0.082} \\ \mathbf{0} \end{bmatrix} \quad (\leftrightarrow \tilde{t}_1 = (9.94, \; 0.10, \; 0)) \\ \hat{s}_2' &amp;= \underbrace{\begin{bmatrix} 0.986 &amp; +0.164 &amp; 0 \\ -0.164 &amp; 0.986 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{R_0} \underbrace{\begin{bmatrix} 2 \\ 0 \\ 0 \end{bmatrix}}_{\hat{s}_2} + \underbrace{\begin{bmatrix} 9.764 \\ 0.082 \\ 0 \end{bmatrix}}_{t_0} = \begin{bmatrix} 1.972 \\ -0.328 \\ 0 \end{bmatrix} + \begin{bmatrix} 9.764 \\ 0.082 \\ 0 \end{bmatrix} = \begin{bmatrix} \mathbf{11.736} \\ \mathbf{-0.246} \\ \mathbf{0} \end{bmatrix} \quad (\leftrightarrow \tilde{t}_2 = (11.91, \; 0.10, \; 0)) \\ \hat{s}_3' &amp;= \underbrace{\begin{bmatrix} 0.986 &amp; +0.164 &amp; 0 \\ -0.164 &amp; 0.986 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}}_{R_0} \underbrace{\begin{bmatrix} 0 \\ 5 \\ 0 \end{bmatrix}}_{\hat{s}_3} + \underbrace{\begin{bmatrix} 9.764 \\ 0.082 \\ 0 \end{bmatrix}}_{t_0} = \begin{bmatrix} 0.820 \\ 4.930 \\ 0 \end{bmatrix} + \begin{bmatrix} 9.764 \\ 0.082 \\ 0 \end{bmatrix} = \begin{bmatrix} \mathbf{10.584} \\ \mathbf{5.012} \\ \mathbf{0} \end{bmatrix} \quad (\leftrightarrow \tilde{t}_3 = (8.47, \; 2.74, \; 0)) \end{aligned}\]</div>
+<p>1차 정렬 결과를 확인하면, 매칭 신뢰도가 높았던 핵심 대응점 \(\hat{s}_1, \hat{s}_2\)는 각각의 목표 위치 \(\tilde{t}_1, \tilde{t}_2\) 근처로 정밀하게 이동하여 두 점군 사이의 큰 회전 및 평행이동 오차가 해소되었다. </p>
+<p>반면 왜곡된 목표 좌표 \(\tilde{t}_3 = (8.47, 2.74, 0)\)를 가졌던 외곽 이상치 점 \(\hat{s}_3\)는 낮은 신뢰도 가중치(\(w_3\))로 영향력이 억제된 덕분에 엉뚱한 곳으로 끌려가지 않고, 다른 점들과의 거리 및 강체 형상을 그대로 유지한 정상 위치 \((10.584, 5.012, 0)\)에 배치된다.</p>
+<p>이 식을 \(t\)에 대해 정리한 뒤 양변을 전체 가중치 합 \(W = \sum_{i=1}^{3} w_i\)로 나누면 최적의 평행이동 벡터 \(t_0\)가 도출된다.</p>
+<div class="math-block">\[\begin{aligned} \left(\sum_{i=1}^{3} w_i\right) t &amp;= \sum_{i=1}^{3} w_i \tilde{t}_i - R_0 \sum_{i=1}^{3} w_i \hat{s}_i \\ t_0 &amp;= \underbrace{\frac{\sum_{i=1}^{3} w_i \tilde{t}_i}{W}}_{\bar{t}} - R_0 \underbrace{\frac{\sum_{i=1}^{3} w_i \hat{s}_i}{W}}_{\bar{s}} \\ t_0 &amp;= \bar{t} - R_0 \bar{s} \end{aligned}\]</div></div></details>
+<h4 id="block-433b12c0115c80ef99f1eef77e0e0a07"><strong>3. 2차 정제(Iterative Refinement):</strong></h4>
+<p>업데이트된 좌표 \(\hat{s}_i'\)를 기준으로 3D RoPE \(\Theta(\hat{t}_j - \hat{s}_i')\)를 재계산하여 2차 Transformer 및 Matching을 수행함으로써 정합을 완료한다.</p>
+<p>1차 매칭 단계에서는 두 점군이 멀리 떨어져 있고 회전된 상태였기 때문에 3D RoPE가 인코딩하는 상대적 3D 좌표 차이(\(\hat{t}_j - \hat{s}_i\))가 컸으며, 이로 인해 특징 매칭 행렬(\(S_{ij}, C_{ij}\))에 편향과 불확실성이 남아 있었다. 그러나 1차 강체 변환(\(\hat{s}_i' = R_0 \hat{s}_i + t_0\))을 통해 Source 점군을 Target 점군 위로 대략적으로 겹쳐 놓으면 대응점 간의 상대 거리가 매우 가까워지므로, 3D RoPE의 상대 위치 정보가 훨씬 정교하게 작동한다.</p>
+<p>Lepard는 이 업데이트된 좌표 \(\hat{s}_i'\)를 새로운 Source 위치 좌표로 입력하여 상대 좌표 차이(\(\hat{t}_j - \hat{s}_i'\))에 대한 3D RoPE 회전 행렬 \(\Theta\)를 다시 계산하고, Position-Aware Cross-Attention과 Dual-Softmax를 재수행하여 더욱 정밀해진 매칭 신뢰도 행렬 \(C_{ij}^{(1)}\)과 가상 목표 좌표 \(\tilde{t}_i^{(1)}\)을 얻는다. 이후 갱신된 대응쌍에 대해 2차 Weighted SVD를 한 번 더 실행하여 잔여 미세 오차를 보정하는 변환 \((\Delta R_1, \Delta t_1)\)을 도출하며, 이를 기존의 1차 변환 \((R_0, t_0)\)과 합성하여 최종 강체 변환 \((R_{\text{final}}, t_{\text{final}})\)을 완성한다.</p>
+<div class="math-block">\[\hat{s}_i^{\text{final}} = \Delta R_1 \underbrace{(R_0 \hat{s}_i + t_0)}_{\hat{s}_i'} + \Delta t_1 = \underbrace{(\Delta R_1 R_0)}_{R_{\text{final}}} \hat{s}_i + \underbrace{(\Delta R_1 t_0 + \Delta t_1)}_{t_{\text{final}}}\\[10pt]R_{\text{final}} = \Delta R_1 R_0, \qquad t_{\text{final}} = \Delta R_1 t_0 + \Delta t_1\]</div>
+<h2 id="block-436b12c0115c80469b9cfd0c7423036f">정리</h2>
+<h3 id="block-437b12c0115c80ebb888f74b3ee3a3fa">역할분담</h3>
+<p><strong>Transformer + Dual-Softmax:</strong> 직접 점을 움직이지 않고, &quot;Source의 어떤 점이 Target의 어떤 점과 짝꿍일 확률이 높은지(매칭 신뢰도 행렬 \(C_{ij}\))&quot;와 &quot;어디쯤으로 가야 할지(가상 목표 좌표 \(\tilde{t}_i\))&quot;만 추론한다.</p>
+<p><strong>Weighted SVD</strong>: 신경망이 찾아준 짝꿍 정보와 신뢰도(\(w_i\))를 입력받아, 물체의 모양이 찌그러지지 않도록 유지하면서 실제로 점을 회전시키고 평행이동시키는 강체 변환 행렬 \((R, t)\)을 닫힌 해(Closed-form)로 단번에 계산한다.</p>
+<h3 id="block-437b12c0115c80668b4fed0416a2c650">매칭확률 오차</h3>
+<p>Lepard는 3D RoPE를 통해 두 점의 상대적인 3차원 거리와 방향(\(\hat{t}_j - \hat{s}_i\))을 어텐션과 유사도 계산에 반영한다.</p>
+<ul><li><strong>초기 상태 (멀리 떨어져 있고 회전된 상태):</strong> 두 점군이 \(10\text{m}\) 이상 떨어져 있고 각도도 틀어져 있으면, 진짜 짝꿍인 점 좌표 차이(\(\hat{t}_j - \hat{s}_i\))가 너무 커서 3D RoPE가 계산하는 내적 유사도가 깎인다.</li></ul>
+<p>즉, 공간적 거리 힌트를 제대로 못 쓰고 <strong>&quot;생김새(Feature)가 비슷한가?&quot;에만 의존</strong>해 대략적인 매칭 확률을 구하기 때문에 오차와 불확실성이 섞인다.</p>
+<ul><li><strong>1차 정렬 후 (가까이 포개진 상태):</strong> Weighted SVD로 구한 \((R_0, t_0)\)를 적용해 두 점군을 겹쳐 놓으면, 이제 진짜 짝꿍들은 코앞에 붙어 있고 가짜 점들은 멀리 떨어져 있게 된다. 이 상태에서 3D RoPE를 다시 계산하면 &quot;생김새도 같고 거리도 코앞인 진짜 짝꿍&quot;에게 압도적인 신뢰도 점수가 부여되어 매칭 확률이 훨씬 정교해진다.</li></ul>
+<h4 id="block-437b12c0115c80d1a471da73f79c9b5b"><strong>반복적 정제 (Iterative Repositioning)</strong></h4>
+<p>Lepard는 이 과정을 반복(Iteration)하면서 오차를 줄여 나간다. (논문에서는 보통 <strong>1~2회 반복</strong>만으로 수렴함.)</p>
+<p><strong>Pass 1 (거친 정렬, Coarse Alignment):</strong></p>
+<ul><li>떨어져 있는 원본 좌표 \(\hat{s}_i, \hat{t}_j\)로 Transformer &amp; Matching 수행 \(\rightarrow\) 대략적인 매칭 확률(\(C_{ij}\)) 획득 \(\rightarrow\) 1차 Weighted SVD로 큰 회전·이동 오차를 잡는 \((R_0, t_0)\)계산 \(\rightarrow\) 좌표 업데이트 (\(\hat{s}_i' = R_0\hat{s}_i + t_0\)).</li></ul>
+<p><strong>Pass 2 (정밀 정렬, Fine Refinement):</strong></p>
+<ul><li>겹쳐진 좌표 \((\hat{s}_i', \hat{t}_j)\)로 3D RoPE와 Matching만 다시 수행 (※ KPFCN 특징 추출은 재사용) \(\rightarrow\) 정밀해진 매칭 확률(\(C_{ij}^{(1)}\)) 획득 \(\rightarrow\) 2차 Weighted SVD로 잔여 미세 오차 \((\Delta R_1, \Delta t_1)\) 계산 \(\rightarrow\) 최종 변환 \((R_{\text{final}}, t_{\text{final}})\) 완성.</li></ul>
+<p>신경망이 짝을 찾고 \(\rightarrow\) SVD가 그에 맞춰 점군을 옮겨주고 \(\rightarrow\) 가까워진 위치에서 신경망이 다시 더 정밀하게 짝을 찾고 \(\rightarrow\) SVD가 미세 오차를 마저 맞추는&quot; 협력 루프가 Lepard의 핵심.</p>
+<p>(각 점마다 따로 \((R, t)\)를 구하는 것이 아니라, 점군 전체에 공통으로 적용되는 단 하나의 \((R, t)\)만 구함)</p>
+<h4 id="block-437b12c0115c8086a514ceb2691a4d44">비강체 정합</h4>
+<p>Lepard는 강체·비강체를 가리지 않고 부분 겹침(Partial Overlap) 환경에서도 정확한 대응점(\(C_{ij}\))을 찾아내는 매칭 네트워크이며, 찾아낸 대응점을 Weighted SVD에 넣으면 강체 정합이 되고 비강체 최적화기(Deformation solver)에 넣으면 비강체 정합이 된다.</p></div>
+    <div class="share-bar" data-share>
+      <span class="share-label">Share</span>
+      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
+      <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+    </div></article>
+      <aside class="article-side" data-article-side hidden></aside>
+      <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
+        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <div class="giscus" data-giscus></div>
+      </section>
+    </main>
+
+    <div class="fab-stack">
+      <button class="fab to-top" type="button" data-back-to-top aria-label="맨 위로" title="맨 위로" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <a class="fab jump-comments" href="#comments" data-jump-comments aria-label="댓글로 가기" title="댓글로 가기" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <script src="/assets/js/theme.js?v=1" defer></script>
+    <script src="/assets/js/post.js?v=14" type="module"></script>
+    <script src="/assets/js/palette.js?v=9" defer></script>
+  </body>
+</html>
