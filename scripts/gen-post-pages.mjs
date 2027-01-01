@@ -11,33 +11,11 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { SITE, esc, topicSlug, cleanSlug, fmtDateKo, THEME_BOOTSTRAP, ASSET_VER, assertPosts } from "./lib/shared.mjs";
 
-const DEFAULT_IMG = `${SITE}/assets/og/default.png`;
-
-// OG share-card image service (val.town, see scripts/og-image.ts) — generated title cards
-// for link previews. Override with the OG_IMAGE_URL env var; set it to "" to fall back to
-// the post's first image / default.png. (?? not ||, so an explicit "" is honored.)
-const OG_IMAGE_URL =
-  process.env.OG_IMAGE_URL ?? "https://ursonice--8ca24676580f11f18cd8ee650bb23af1.web.val.run/";
-const ogCard = (post) => {
-  const sep = OG_IMAGE_URL.includes("?") ? "&" : "?";
-  const title = encodeURIComponent((post.title || "Woojae Joo").slice(0, 120));
-  const cat = encodeURIComponent(post.category || "Notes");
-  return `${OG_IMAGE_URL}${sep}title=${title}&cat=${cat}`;
-};
+import { ogCard } from "./lib/og.mjs";
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
 assertPosts(posts, "gen-post-pages"); // never rmSync the live pages over empty data
-
-// First <img> in the body as an absolute URL → used as the OG/Twitter thumbnail.
-// encodeURI keeps the path scraper-safe (Korean notion folders → %xx) without double-encoding.
-const firstImage = (html = "") => {
-  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (!m) return DEFAULT_IMG;
-  const src = m[1];
-  const abs = /^https?:/i.test(src) ? src : src.startsWith("/") ? SITE + src : `${SITE}/${src.replace(/^\.?\//, "")}`;
-  return encodeURI(abs.normalize("NFC"));
-};
 
 const fmtDate = fmtDateKo;
 
@@ -100,10 +78,9 @@ const bodyInner = (postHtml.match(/<body>([\s\S]*?)<\/body>/i)?.[1] || "")
   .replace(/(src|href)="assets\//g, '$1="/assets/')
   .replace(/(src|href)="\.\//g, '$1="/');
 
-const head = (post, slug, url) => {
+const head = (post, slug, url, img) => {
   const title = esc(post.title || "Woojae Joo");
   const desc = esc((post.summary || "AI, Robotics, Systems 공부 기록").slice(0, 200));
-  const img = OG_IMAGE_URL ? ogCard(post) : firstImage(post.html);
   const card = "summary_large_image";
   const published = post.created ? new Date(post.created).toISOString() : "";
   const modified = post.updated ? new Date(post.updated).toISOString() : published;
@@ -192,16 +169,21 @@ const head = (post, slug, url) => {
 // carries the full content (post.js hydrates rather than re-rendering).
 const ARTICLE_SHELL_RE = /<article class="article" data-article>[\s\S]*?<\/article>/;
 
-rmSync("posts", { recursive: true, force: true });
-let count = 0;
+// Prepare the cards before clearing stale posts so we can reuse existing PNGs.
+const pages = [];
 for (const post of posts) {
   const slug = cleanSlug(post.slug || "");
-  if (!slug) continue;
+  if (!slug || slug === "." || slug === "..") continue;
   const url = `${SITE}/posts/${encodeURIComponent(slug)}/`;
+  pages.push({ post, slug, url, ...await ogCard(post, `posts/${slug}`, url) });
+}
+if (!pages.length) throw new Error("No valid post slugs");
+rmSync("posts", { recursive: true, force: true });
+for (const { post, slug, url, img, png } of pages) {
   const prerendered = `<article class="article" data-article data-prerendered>${articleHtml(post)}</article>`;
   const bodyForPost = bodyInner.replace(ARTICLE_SHELL_RE, prerendered);
   mkdirSync(`posts/${slug}`, { recursive: true });
-  writeFileSync(`posts/${slug}/index.html`, `${head(post, slug, url)}\n  <body>${bodyForPost}</body>\n</html>\n`);
-  count += 1;
+  writeFileSync(`posts/${slug}/og.png`, png);
+  writeFileSync(`posts/${slug}/index.html`, `${head(post, slug, url, img)}\n  <body>${bodyForPost}</body>\n</html>\n`);
 }
-console.log(`Generated ${count} static post pages under posts/`);
+console.log(`Generated ${pages.length} static post pages under posts/`);
