@@ -18,17 +18,12 @@ const topicSlug = (s) =>
 // and register https://ursonice.github.io under 플랫폼 → Web. Empty = button hidden.
 const KAKAO_KEY = "6b60f0fffaa5128881dae4b76b0a165a";
 
-// View counts: paste your val.town counter URL (see scripts/view-counter.ts) to enable
-// the "조회 N" count on posts. Empty = disabled.
-const VIEW_COUNTER_URL = "https://ursonice--635302de577811f18749ee650bb23af1.web.val.run";
-
-// OG share-card image service (val.town, see scripts/og-image.ts). Link previews use a
-// generated card with the post title. This only affects JS-running crawlers here; static
-// /posts/ pages set it at build time (scripts/gen-post-pages.mjs). Keep the two in sync.
-const OG_IMAGE_URL = "https://ursonice--8ca24676580f11f18cd8ee650bb23af1.web.val.run/";
-const ogCardUrl = (title, category) => {
-  const sep = OG_IMAGE_URL.includes("?") ? "&" : "?";
-  return `${OG_IMAGE_URL}${sep}title=${encodeURIComponent((title || "Woojae Joo").slice(0, 120))}&cat=${encodeURIComponent(category || "Notes")}`;
+// Cloudflare Workers + D1. The browser increments at most once per tab session.
+const VIEW_COUNTER_URL = "https://ursonice-blog.wjk5848.workers.dev/views";
+const shareCard = (post) => {
+  const url = postUrl(post) + "og.png";
+  const card = document.querySelector('meta[property="og:image"]')?.content;
+  return card?.startsWith(url + "?v=") ? card : url;
 };
 
 // Giscus (GitHub Discussions) comments. Each post maps to its own discussion via data-term = slug.
@@ -594,7 +589,7 @@ const initBackToTop = () => {
 const setMeta = (post) => {
   const desc = (post.summary || "AI, Robotics, Systems 공부 기록").slice(0, 200);
   const url = postUrl(post);
-  const img = OG_IMAGE_URL ? ogCardUrl(post.title, post.category) : firstImage(post);
+  const img = shareCard(post);
   const upsert = (selector, make, attr, value) => {
     let el = document.head.querySelector(selector);
     if (!el) { el = make(); document.head.appendChild(el); }
@@ -607,16 +602,6 @@ const setMeta = (post) => {
   upsert('meta[property="og:url"]', meta("og:url"), "content", url);
   upsert('meta[property="og:image"]', meta("og:image"), "content", img);
   upsert('link[rel="canonical"]', () => { const l = document.createElement("link"); l.rel = "canonical"; return l; }, "href", url);
-};
-
-// First image in the post, as an absolute URL (used for the KakaoTalk share thumbnail).
-// On prerendered pages the index post has no html — read the first article <img> instead.
-const firstImage = (post) => {
-  const m = (post.html || "").match(/<img[^>]+src=["']([^"']+)["']/i);
-  const src = m?.[1] || $(".article-content img")?.getAttribute("src");
-  if (!src) return `${location.origin}/assets/og/default.png`;
-  const abs = /^https?:/i.test(src) ? src : src.startsWith("/") ? location.origin + src : `${location.origin}/${src.replace(/^\.?\//, "")}`;
-  return encodeURI(abs.normalize("NFC"));
 };
 
 // Share bar: copy link, X, LinkedIn (URL-based) + optional KakaoTalk (needs KAKAO_KEY).
@@ -643,7 +628,7 @@ const initShare = (post) => {
       setTimeout(() => (copy.textContent = "Copy"), 1500);
     });
 
-  initKakaoShare(bar, { url, title, desc: (post.summary || "").slice(0, 100), image: firstImage(post) });
+  initKakaoShare(bar, { url, title, desc: (post.summary || "").slice(0, 100), image: shareCard(post) });
 };
 
 // "Cite" button → modal with BibTeX + APA citations for this post.
