@@ -17,7 +17,7 @@
 
     <title>Pole이 시간영역에서 미치는 영향 — Woojae Joo</title>
     <meta name="post-slug" content="pole이-시간영역에서-미치는-영향" />
-    <meta name="description" content="목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \ddot{y} + a_1 \dot{y} + a_0 y = 0 이 미분방정식은 \ddot{y},\ \dot{y" />
+    <meta name="description" content="시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지" />
     <link rel="canonical" href="https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Pole이 시간영역에서 미치는 영향" />
-    <meta property="og:description" content="목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \ddot{y} + a_1 \dot{y} + a_0 y = 0 이 미분방정식은 \ddot{y},\ \dot{y" />
+    <meta property="og:description" content="시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지" />
     <meta property="og:url" content="https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/og.png?v=16bdf85505a4bc1b" />
     <meta property="article:published_time" content="2026-07-05T06:10:00.000Z" />
     <meta property="article:modified_time" content="2026-07-12T09:43:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pole이 시간영역에서 미치는 영향" />
-    <meta name="twitter:description" content="목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \ddot{y} + a_1 \dot{y} + a_0 y = 0 이 미분방정식은 \ddot{y},\ \dot{y" />
+    <meta name="twitter:description" content="시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/og.png?v=16bdf85505a4bc1b" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Pole이 시간영역에서 미치는 영향","description":"목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \\ddot{y} + a_1 \\dot{y} + a_0 y = 0 이 미분방정식은 \\ddot{y},\\ \\dot{y","image":"https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/og.png?v=16bdf85505a4bc1b","datePublished":"2026-07-05T06:10:00.000Z","dateModified":"2026-07-12T09:43:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Pole이 시간영역에서 미치는 영향","description":"시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지","image":"https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/og.png?v=16bdf85505a4bc1b","datePublished":"2026-07-05T06:10:00.000Z","dateModified":"2026-07-12T09:43:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Robotics","item":"https://ursonice.github.io/topics/robotics/"},{"@type":"ListItem","position":3,"name":"Pole이 시간영역에서 미치는 영향","item":"https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -139,16 +139,16 @@ h(t) &amp;= e^{\sigma t}(C \cos \omega t + D \sin \omega t)
 <p>이렇게됨으로 첫번째항은 시스템의 크기를 담당하고 두번째항은 시스템의 진동을 담당하게된다.</p>
 <ul><li>\(e^{\sigma t} \): σ에 따라 시간에 따라 지수적으로 증가/감소  <ul><li>\(\sigma &lt; 0\) : 감쇠</li><li>\(\sigma &gt; 0 \) :  발산</li></ul></li><li>\(\cos(\omega t + \phi)\) 크기가 1로 고정된 채 각속도 w로 회전(진동)만 담당 </li></ul></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -167,7 +167,7 @@ h(t) &amp;= e^{\sigma t}(C \cos \omega t + D \sin \omega t)
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

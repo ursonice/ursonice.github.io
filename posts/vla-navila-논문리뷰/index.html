@@ -17,7 +17,7 @@
 
     <title>(VLA) NaVILA 논문리뷰 — Woojae Joo</title>
     <meta name="post-slug" content="vla-navila-논문리뷰" />
-    <meta name="description" content="Cite Anthony Brohan, Noah Brown, Justice Carbajal, Chelsea Finn, Sergey Levine, et al.; arXiv preprint arXiv:2307.15818 [cs.RO] https://navila-bot.github.io/static/navila" />
+    <meta name="description" content="우리는 2단계 프레임워크를 제안한다. NaVILA(VILA모델을 기존 VLM을 기반으로 하여 내부 구조를 VLN에 맞게 조정한 모델 → Navigation + VILA)는 기존의 VLA처럼 저수준 동작을 직접 예측하는 대신, “앞으로 75cm 전진”과 같은 공간 정보를 포함한 중간 수준(mid-level" />
     <link rel="canonical" href="https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="(VLA) NaVILA 논문리뷰" />
-    <meta property="og:description" content="Cite Anthony Brohan, Noah Brown, Justice Carbajal, Chelsea Finn, Sergey Levine, et al.; arXiv preprint arXiv:2307.15818 [cs.RO] https://navila-bot.github.io/static/navila" />
+    <meta property="og:description" content="우리는 2단계 프레임워크를 제안한다. NaVILA(VILA모델을 기존 VLM을 기반으로 하여 내부 구조를 VLN에 맞게 조정한 모델 → Navigation + VILA)는 기존의 VLA처럼 저수준 동작을 직접 예측하는 대신, “앞으로 75cm 전진”과 같은 공간 정보를 포함한 중간 수준(mid-level" />
     <meta property="og:url" content="https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=81089321edca6f07" />
     <meta property="article:published_time" content="2025-11-18T00:58:00.000Z" />
     <meta property="article:modified_time" content="2026-05-22T11:50:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="(VLA) NaVILA 논문리뷰" />
-    <meta name="twitter:description" content="Cite Anthony Brohan, Noah Brown, Justice Carbajal, Chelsea Finn, Sergey Levine, et al.; arXiv preprint arXiv:2307.15818 [cs.RO] https://navila-bot.github.io/static/navila" />
+    <meta name="twitter:description" content="우리는 2단계 프레임워크를 제안한다. NaVILA(VILA모델을 기존 VLM을 기반으로 하여 내부 구조를 VLN에 맞게 조정한 모델 → Navigation + VILA)는 기존의 VLA처럼 저수준 동작을 직접 예측하는 대신, “앞으로 75cm 전진”과 같은 공간 정보를 포함한 중간 수준(mid-level" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=81089321edca6f07" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"(VLA) NaVILA 논문리뷰","description":"Cite Anthony Brohan, Noah Brown, Justice Carbajal, Chelsea Finn, Sergey Levine, et al.; arXiv preprint arXiv:2307.15818 [cs.RO] https://navila-bot.github.io/static/navila","image":"https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=81089321edca6f07","datePublished":"2025-11-18T00:58:00.000Z","dateModified":"2026-05-22T11:50:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"(VLA) NaVILA 논문리뷰","description":"우리는 2단계 프레임워크를 제안한다. NaVILA(VILA모델을 기존 VLM을 기반으로 하여 내부 구조를 VLN에 맞게 조정한 모델 → Navigation + VILA)는 기존의 VLA처럼 저수준 동작을 직접 예측하는 대신, “앞으로 75cm 전진”과 같은 공간 정보를 포함한 중간 수준(mid-level","image":"https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=81089321edca6f07","datePublished":"2025-11-18T00:58:00.000Z","dateModified":"2026-05-22T11:50:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"(VLA) NaVILA 논문리뷰","item":"https://ursonice.github.io/posts/vla-navila-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -249,16 +249,16 @@ Current observation:
 <p><strong>2단계(teacher–student) 학습 패러다임</strong>을 사용하는 것과 달리, 우리는 <strong>단일 단계(single-stage)</strong> 방식으로 보행 정책(locomotion policy)을 학습한다.</p>
 <p>Isaac Lab의 ray-casting 기능 덕에 보행 정책을 강화학습하는데 <strong>RTX 4090 GPU에서 초당 60,000 프레임(FPS)</strong> 이상의 매우 높은 처리 속도를 달성한다.</p></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -277,7 +277,7 @@ Current observation:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

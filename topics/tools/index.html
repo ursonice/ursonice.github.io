@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
   </head>
   <body>
     <a class="skip-link" href="#topic">본문으로 이동</a>
@@ -47,57 +47,49 @@
       </div>
       <div class="post-grid">
           <a class="post-card" href="https://ursonice.github.io/posts/docker%EC%97%90-vnc-%EC%84%A4%EC%B9%98/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Docker에 VNC 설치</h3>
-            <p>Ubuntu Image 다운로드 및 실행 --net=host 를 옵션에 꼭 넣어줘야 외부포트 접속이 가능하다. docker run -it --net=host --name ubuntu-desktop ubuntu:22.04 /bin/bash 컨테이너 접속 명령어 만약 컨테이너에서 나왔다면 아래 명령어로 다시</p>
-            <div class="post-footer"><span>2026년 1월 19일</span></div>
+            <p>--net=host 를 옵션에 꼭 넣어줘야 외부포트 접속이 가능하다. 만약 컨테이너에서 나왔다면 아래 명령어로 다시 들어갈 수 있다. 컨테이너 안으로 들어왔다면 아래 명령어들을 터미널에 실행 및 설치해준다 Root계정으로 GUI를 사용하면 문제가 발생할 수 있으니 사용자를 만든다. 접속방법 Remmina</p>
+            <div class="post-footer"><span>2026년 1월 19일</span><span>7분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/linux-user-%EC%B6%94%EA%B0%80%ED%95%98%EA%B8%B0/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Linux User 추가하기</h3>
-            <p>서론 이 장은 리눅스에서 새로운 USER를 어떻게 만드는지 설명한다 1. User 추가하기 useradd 명령의 -m 옵션을 사용하면 홈 디렉토리도 같이 만든다. -m : /home/{USER_NAME}의 경로에 만들어 준다. -g: 리눅스의 기본 그룹인 users(100번)에 속하도록 하는 것이다. -</p>
-            <div class="post-footer"><span>2023년 11월 20일</span></div>
+            <p>이 장은 리눅스에서 새로운 USER를 어떻게 만드는지 설명한다 useradd 명령의 -m 옵션을 사용하면 홈 디렉토리도 같이 만든다. -m : /home/{USER_NAME}의 경로에 만들어 준다. -g: 리눅스의 기본 그룹인 users(100번)에 속하도록 하는 것이다. -s : 기본 쉘을 /bin/b</p>
+            <div class="post-footer"><span>2023년 11월 20일</span><span>5분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>SSH RSA를 통해 접속하는 방법</h3>
-            <p>Key 생성 아래 명령어를 통해서 private, public key를 생성한다. ssh-keygen -t rsa 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. key password 생성 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매</p>
-            <div class="post-footer"><span>2023년 10월 18일</span></div>
+            <p>아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼</p>
+            <div class="post-footer"><span>2023년 10월 18일</span><span>5분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/ubuntu-nvidia-driver-install/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Ubuntu Nvidia Driver Install</h3>
-            <p>서론 우분투 20.04 환경에서 Nvidia driver 설치 방법에 대해서 설명한다. 목차 Nvidia-driver 설치 Driver 설치 확인 Nvidia-driver 설치 아래 명령어를 입력하면 다음과 같은 화면이 뜨는데 recommended 부분을 설치하면되는데 open버전이 아닌 걸로 설치하면 </p>
-            <div class="post-footer"><span>2023년 5월 17일</span></div>
+            <p>우분투 20.04 환경에서 Nvidia driver 설치 방법에 대해서 설명한다. 아래 명령어를 입력하면 다음과 같은 화면이 뜨는데 recommended 부분을 설치하면되는데 open버전이 아닌 걸로 설치하면 된다. driver: nvidia-driver-530-open - distro non-free</p>
+            <div class="post-footer"><span>2023년 5월 17일</span><span>2분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Git 명령어</h3>
-            <p>서론 이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 목차 Repositoray 연결 사용하는 Branch 확인 Branch 생성/전환 Branch 삭제 Branch 정보확인 Branch의 차이 보여주기 Branch Merging Merge의 고찰 원격 저장소 파일 삭제 원격 저장소 파일 </p>
-            <div class="post-footer"><span>2023년 1월 5일</span></div>
+            <p>이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 현재 우리는 exp에 있다(HEAD→exp) master branch는 f1..2 메시지가 있는 곳이 최신상태의 commit이다 (master) 이 후 checkout master 를 하고 f3.txt를 만들고 그 안에 a라고 입력 후 add</p>
+            <div class="post-footer"><span>2023년 1월 5일</span><span>10분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/pickle-dataset-%ED%99%9C%EC%9A%A9%ED%95%98%EA%B8%B0/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Pickle DataSet 활용하기</h3>
-            <p>서론 이 장은 Pickle로 구현된 Dataset을 어떻게 다루고 사용하는지 설명한다. 목차 사전지식 Pickle File 전체 이미지 다루기 사전지식 1 Dimension으로 구성된 48개의 배열을 만들어주자. temp = [] for i in range(0, 48) : temp.append(i) ar</p>
-            <div class="post-footer"><span>2022년 12월 28일</span></div>
+            <p>이 장은 Pickle로 구현된 Dataset을 어떻게 다루고 사용하는지 설명한다. 1 Dimension으로 구성된 48개의 배열을 만들어주자. 그 후 (3, 4, 4) reshape을 하면 결과는 아래와 같다. 보면 먼저 3개의 차원을 만들고 각 차원 당 순서대로 element가 들어가며 4x4를 구성한</p>
+            <div class="post-footer"><span>2022년 12월 28일</span><span>5분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/ubuntu-docker-nvidia-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EB%AA%85%EB%A0%B9%EC%96%B4/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Ubuntu Docker(Nvidia)  설치 및 명령어</h3>
-            <p>서론 Ubuntu 20.04 LTS를 기준으로 Docker를 설치하는 방법과 Docker 명령어 들에 대해서 설명한다. GPU를 사용하려면 일반 Docker가 아닌 nvidia-docker를 설치해야하니 참고하자. 목차 Docker Installation Snap package 설치 Docker inst</p>
-            <div class="post-footer"><span>2022년 12월 12일</span></div>
+            <p>Ubuntu 20.04 LTS를 기준으로 Docker를 설치하는 방법과 Docker 명령어 들에 대해서 설명한다. GPU를 사용하려면 일반 Docker가 아닌 nvidia-docker를 설치해야하니 참고하자. -v : 로컬호스트와 가상 컨테이너의 볼륨의 경로를 잡아주는 옵션이다. nvidia-docker</p>
+            <div class="post-footer"><span>2022년 12월 12일</span><span>8분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/install-tensorflow-on-m1-mac/">
-            <div class="post-meta"><span class="cat">Tools</span></div>
             <h3>Install Tensorflow on M1 Mac</h3>
-            <p>서론 이 장은 M1 Mac silicon기반의 아키텍처에서 Tensorflow-gpu를 설치하는 방법을 소개한다. Python Version : 3.10 Tensorflow Version : 2.10.0 목차 1. Install Homebrew 2. Install XCode 3. Download Mini</p>
-            <div class="post-footer"><span>2022년 11월 19일</span></div>
+            <p>이 장은 M1 Mac silicon기반의 아키텍처에서 Tensorflow-gpu를 설치하는 방법을 소개한다. Python Version : 3.10 Tensorflow Version : 2.10.0 https://www.tensorflow.org/install/source#gpu Download http</p>
+            <div class="post-footer"><span>2022년 11월 19일</span><span>5분 분량</span></div>
           </a>
       </div>
     </main>
     <footer class="site-footer"><div class="footer-inner"><p>© <span data-year></span> Woojae Joo · ursonice</p><div class="footer-links"><a href="/">← Blog</a></div></div></footer>
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

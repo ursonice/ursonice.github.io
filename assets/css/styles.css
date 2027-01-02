@@ -29,8 +29,9 @@
   --surface-2: #f6f4ef;
   --ink: #15171c;
   --ink-soft: #3a3f48;
-  --muted: #6d7480;
-  --faint: #9aa0aa;
+  /* Both pass 4.5:1 on --bg and --surface-2; --faint is the lightest grey text may use. */
+  --muted: #575d67;
+  --faint: #676e79;
   --line: #e7e3da;
   --line-strong: #d8d3c7;
 
@@ -59,7 +60,8 @@
   --header-h: 82px;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  /* Newsreader has no Hangul; without a Korean face here each device picks its own (thin) one. */
+  --font-display: "Newsreader", "Noto Serif KR", "Iowan Old Style", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -109,6 +111,8 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
+  word-break: keep-all; /* wrap Korean at spaces, not in the middle of a word */
+  overflow-wrap: break-word; /* long URLs / inline code must not widen the page on phones */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -230,7 +234,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  --header-gap: 20px;
+  gap: var(--header-gap);
   width: min(100% - 40px, var(--max));
   margin-inline: auto;
   height: var(--header-h);
@@ -314,6 +319,7 @@ p {
 }
 
 .brand-name {
+  white-space: nowrap;
   font-weight: 650;
   font-size: 1.08rem;
   letter-spacing: -0.01em;
@@ -434,10 +440,27 @@ p {
   transform: translateY(-1px);
 }
 
-/* Mobile menu button (injected by palette.js) — a bottom-right FAB on mobile; hidden on
-   desktop, where the full nav shows. (.fab.nav-toggle beats .fab's own display.) */
-.fab.nav-toggle {
+/* Mobile menu button (injected by palette.js) — sits in the header next to the theme
+   toggle; hidden on desktop, where the full nav shows. */
+.icon-button.nav-toggle {
   display: none;
+  order: 1;
+}
+
+.nav-toggle svg,
+.search-open svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* palette.js adds the search button; keep its place so the nav doesn't jump when it does. */
+.site-header:not(:has(.search-open)) > [data-theme-toggle] {
+  margin-left: calc(42px + var(--header-gap));
+}
+
+.nav-toggle[aria-expanded="true"] {
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 /* ============================ Buttons ============================ */
@@ -527,7 +550,7 @@ p {
 .hero {
   position: relative;
   margin-top: calc(var(--header-h) * -1);
-  padding: calc(var(--header-h) + 64px) 0 72px;
+  padding: calc(var(--header-h) + 36px) 0 20px; /* tight, so the first posts show without scrolling */
   overflow: hidden;
   isolation: isolate;
 }
@@ -539,13 +562,9 @@ p {
   background:
     radial-gradient(50% 60% at 14% 6%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
     radial-gradient(46% 54% at 92% 0%, color-mix(in srgb, #34c0d6 12%, transparent), transparent 58%);
-}
-
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, var(--bg) 100%);
+  /* Fade out rather than paint --bg over it, which left a visible edge in dark mode. */
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
+  mask-image: linear-gradient(180deg, #000 50%, transparent);
 }
 
 /* per-element hover reactions */
@@ -622,7 +641,7 @@ p {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.3fr 0.7fr;
   align-items: center;
   gap: 40px;
 }
@@ -670,7 +689,7 @@ p {
 
 .trade-off-art {
   width: 100%;
-  max-width: 460px;
+  max-width: 360px;
   height: auto;
   color: var(--ink);
 }
@@ -689,7 +708,7 @@ p {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  opacity: 0.55;
+  opacity: 0.68;
 }
 
 /* Dark mode: brighten the chart axes and their labels toward white. */
@@ -702,6 +721,15 @@ p {
 }
 
 @media (max-width: 860px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: 8px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
   }
@@ -712,73 +740,6 @@ p {
 }
 
 /* ============================ Stat bar ============================ */
-
-.metrics {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 36px;
-  padding: 18px 26px;
-  margin-bottom: 28px;
-  border: 1px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-edge);
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.2, 0.5, 1),
-    box-shadow 0.35s ease,
-    background 0.35s ease,
-    border-color 0.35s ease;
-}
-
-/* Liquid-glass response on hover: the glass lifts and brightens (no sweep). */
-.metrics:hover {
-  transform: translateY(-2px);
-  border-color: var(--header-edge);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface) 70%, transparent),
-    color-mix(in srgb, var(--surface) 38%, transparent)
-  );
-  box-shadow:
-    var(--shadow-md),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -4px 10px rgba(255, 255, 255, 0.22);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .metrics {
-    transition: box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-  }
-  .metrics:hover {
-    transform: none;
-  }
-}
-
-.metrics div {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-}
-
-.metrics strong {
-  font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
-.metrics span {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 
 /* ============================ Sections ============================ */
 
@@ -791,11 +752,16 @@ p {
   margin-bottom: 36px;
 }
 
-.section-heading h2 {
+.section-heading :is(h1, h2) {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   line-height: 1.12;
+}
+
+/* Hangul and capitals at this size would touch the label above. */
+.section-heading h1 {
+  margin-top: 8px;
 }
 
 .section-heading p {
@@ -806,18 +772,26 @@ p {
 
 /* ============================ Toolbar / filters ============================ */
 
+#posts {
+  margin-top: 32px;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
+  gap: 14px 16px;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
+}
+
+.toolbar .section-heading {
+  margin-bottom: 0;
 }
 
 .search-box {
   position: relative;
-  flex: 1 1 260px;
+  flex: 1 1 160px; /* stays beside the "Recent" heading, even on phones */
   max-width: 340px;
 }
 
@@ -829,6 +803,8 @@ p {
   transform: translateY(-50%);
   color: var(--faint);
   font-size: 1.1rem;
+  z-index: 1; /* the input's backdrop-filter would paint over it */
+  pointer-events: none;
 }
 
 .search-box input {
@@ -847,6 +823,18 @@ p {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+.search-box input::placeholder,
+.toc-search input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+/* --faint is near white in dark mode, where a hint would pass for typed text. */
+[data-theme="dark"] .search-box input::placeholder,
+[data-theme="dark"] .toc-search input::placeholder {
+  color: #8f96a2;
+}
+
 .search-box input:focus {
   outline: none;
   border-color: var(--accent);
@@ -854,9 +842,37 @@ p {
 }
 
 .segmented {
+  position: relative; /* offsetParent for centring the chosen filter */
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* One swipeable line instead of six rows; it runs to the screen edge so the cut-off
+   button shows there is more. The block padding keeps shadows from being clipped. */
+@media (max-width: 900px) {
+  .segmented {
+    flex-wrap: nowrap;
+    margin: -8px -20px 8px; /* 20px = .shell side gap */
+    padding: 8px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-button {
+    flex: none;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .segmented {
+    scroll-behavior: smooth;
+  }
 }
 
 .filter-button {
@@ -1081,6 +1097,17 @@ p {
   letter-spacing: -0.01em;
 }
 
+/* Nothing to label when a single topic is shown (main.js, gen-tag-pages.mjs). */
+.post-meta:not(:has(*)) {
+  display: none;
+}
+
+@media (min-width: 601px) {
+  .post-card:not(:has(.post-meta > *)) {
+    min-height: 212px;
+  }
+}
+
 .post-card p {
   margin: 12px 0 0;
   color: var(--muted);
@@ -1113,52 +1140,28 @@ p {
 
 /* ============================ Topics ============================ */
 
+/* Hairline rows, like the archive. */
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  column-gap: 32px;
 }
 
 .topic-card {
-  position: relative;
-  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 20px;
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--r-md);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-edge);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
   color: var(--ink);
-  text-align: left;
   text-decoration: none;
-  cursor: pointer;
-  font: inherit;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-/* Blue top-edge gradient that fades in on hover — same as the post cards. */
-.topic-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
 .topic-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 32%, var(--glass-edge));
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-edge);
-}
-
-.topic-card:hover::before {
-  opacity: 1;
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 
 .topic-card strong {
@@ -1380,6 +1383,10 @@ p {
   color: var(--accent-ink);
 }
 
+.footer-stats strong {
+  font-weight: inherit;
+}
+
 .footer-links {
   display: flex;
   gap: 18px;
@@ -1420,7 +1427,7 @@ p {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
+  line-height: 1.2; /* Hangul fills the line box; any tighter and wrapped titles crowd */
 }
 
 .article-meta {
@@ -1673,8 +1680,13 @@ p {
   margin-top: 0;
 }
 
+/* The body's 1.95 line height would pull a two-line heading apart. */
+.article-content :is(h2, h3, h4, h5) {
+  line-height: 1.38;
+}
+
 .article-content h2 {
-  margin: 48px 0 16px;
+  margin: 56px 0 16px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 1.6em; /* em → scales with the reading font-size control */
@@ -1683,7 +1695,7 @@ p {
 }
 
 .article-content h3 {
-  margin: 36px 0 12px;
+  margin: 42px 0 12px;
   font-size: 1.2em; /* em → scales with the reading font-size control */
   font-weight: 650;
   color: var(--ink);
@@ -1692,7 +1704,7 @@ p {
 
 /* Notion heading_3 → h4 (and a deeper h5 if ever present); smaller sub-levels. */
 .article-content h4 {
-  margin: 28px 0 10px;
+  margin: 33px 0 10px;
   font-size: 1.05em;
   font-weight: 650;
   color: var(--ink);
@@ -1700,7 +1712,7 @@ p {
 }
 
 .article-content h5 {
-  margin: 22px 0 8px;
+  margin: 26px 0 8px;
   font-size: 0.95em;
   font-weight: 650;
   color: var(--ink-soft);
@@ -1798,21 +1810,68 @@ p {
   font-weight: 650;
 }
 
-/* Auto-numbered display equations: (N) down the right margin (post.js numberEquations) */
-.article-content .katex-display {
+/* KaTeX hides a MathML copy with position:absolute. Anchor it to its formula, or it
+   escapes scroll containers (tables) and widens the whole page on phones. */
+.article-content .katex {
   position: relative;
 }
 
+/* \color{blue} in a formula is pure #00f, unreadable on the dark background. */
+[data-theme="dark"] .article-content .katex :is([style*="color:blue"], [style*="color: blue"]) {
+  color: #6ea8ff !important;
+}
+
+/* Auto-numbered display equations: (N) down the right margin (post.js numberEquations).
+   When the formula leaves no room for it, the number wraps to its own line below; a
+   formula wider than the column scrolls by itself, so the number stays put. */
+.article-content .katex-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.article-content .katex-display > .katex {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-block: 4px 9px; /* the extra below keeps the scrollbar off the formula */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .article-content .katex-display > .eq-number {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  flex: none;
+  margin-left: auto;
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+  line-height: 1.4;
   pointer-events: none;
+}
+
+/* Balance the number's width so desktop formulas stay centered in the text column. */
+@media (min-width: 901px) {
+  .article-content .katex-display > .katex {
+    padding-left: 45px;
+  }
+}
+
+/* Inline formula wider than the column (post.js containWideInlineMath). */
+.article-content .katex.is-wide {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 2px 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+
+/* Headings with inline math, typeset in the table of contents too. */
+.article-side .katex,
+.toc-drawer-links .katex {
+  font-size: 1.05em;
 }
 
 .article-content .callout {
@@ -1982,12 +2041,6 @@ p {
   margin-top: 12px;
   font-weight: 650;
   color: var(--ink-soft);
-}
-
-.article-side a.toc-comment::before {
-  content: "💬";
-  margin-right: 6px;
-  font-size: 0.8em;
 }
 
 /* Reading progress bar */
@@ -2193,6 +2246,12 @@ p {
 @media (max-width: 900px) {
   .toc-fab {
     display: grid;
+  }
+  /* One floating button only, so the stack doesn't cover the text. The drawer carries
+     맨 위로 and Comment; posts without a TOC keep just the back-to-top button. */
+  .jump-comments,
+  .fab-stack.has-toc .to-top {
+    display: none;
   }
   .article-side {
     display: none;
@@ -2414,9 +2473,37 @@ p {
   overflow: hidden;
 }
 
-.cmdk-input {
-  border: 0;
+.cmdk-head {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   border-bottom: 1px solid var(--line);
+}
+
+/* For touch screens, which have no Esc key. */
+.cmdk-close {
+  display: none;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .cmdk-close {
+    display: block;
+  }
+}
+
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -2466,6 +2553,17 @@ p {
   color: var(--muted);
 }
 
+/* Near the top on phones, so the keyboard doesn't cover the results. */
+@media (max-width: 600px) {
+  .cmdk {
+    padding-top: 12px;
+  }
+
+  .cmdk-panel {
+    max-height: 52vh;
+  }
+}
+
 .cmdk-empty {
   padding: 20px;
   text-align: center;
@@ -2485,8 +2583,13 @@ p {
   margin-top: 44px;
 }
 
+#archive .section-heading {
+  margin-bottom: 24px;
+}
+
 .archive-year h2 {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   margin: 0 0 4px;
   padding-bottom: 10px;
@@ -2527,6 +2630,7 @@ p {
   transition: color 0.16s ease;
 }
 
+.archive-topic,
 .archive-date {
   flex-shrink: 0;
   font-family: var(--font-mono);
@@ -2534,17 +2638,45 @@ p {
   color: var(--faint);
 }
 
+/* Title, topic, date in columns; phones have no room for the topic. */
+.archive-post-title {
+  flex: 1;
+}
+
+.archive-topic {
+  width: 184px;
+}
+
+.archive-date {
+  width: 76px;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .archive-topic {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
-  .fab.nav-toggle {
+  .site-header {
+    --header-gap: 8px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .icon-button.nav-toggle {
     display: grid;
   }
 
-  /* Nav opens as a panel just above the bottom-right menu button. */
+  /* Nav opens as a panel just below the header's menu button. */
   .site-nav {
     display: none;
-    position: fixed;
-    right: 16px;
-    bottom: 74px;
+    position: absolute;
+    right: 0;
+    top: calc(100% - 2px);
     z-index: 45;
     flex-direction: column;
     align-items: stretch;
@@ -2557,7 +2689,7 @@ p {
     backdrop-filter: var(--blur);
     border: 1px solid var(--header-edge);
     box-shadow: var(--shadow-lg);
-    transform-origin: bottom right;
+    transform-origin: top right;
     animation: nav-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -2573,7 +2705,7 @@ p {
   @keyframes nav-pop {
     from {
       opacity: 0;
-      transform: translateY(8px) scale(0.96);
+      transform: translateY(-8px) scale(0.96);
     }
     to {
       opacity: 1;
@@ -2624,26 +2756,63 @@ p {
   }
 }
 
+/* Logo, name and three buttons on one line; the narrowest phones keep just the logo. */
+@media (max-width: 400px) {
+  .site-header {
+    --header-gap: 6px;
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 355px) {
+  .brand-text {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .section {
     margin: 72px auto;
   }
 
-  .metrics {
-    border-radius: var(--r-lg);
-    gap: 12px;
-    flex-direction: column;
+  #posts {
+    margin-top: 24px;
   }
 
   .post-grid,
-  .topic-grid,
   .about-aside {
     grid-template-columns: 1fr;
+  }
+
+  /* Alone on its row, a card has no neighbour to match in height. */
+  .post-card {
+    min-height: 0;
+  }
+
+  .related-cat {
+    display: none;
+  }
+
+  /* Room for "Reinforcement" and its count at 320px. */
+  .topic-grid {
+    column-gap: 18px;
+  }
+
+  .topic-card {
+    gap: 8px;
   }
 
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-inner p {
+    margin: 0;
   }
 }
 
@@ -2692,58 +2861,37 @@ p {
 
 .related-list {
   list-style: none;
-  margin: 0 0 36px;
+  margin: 0 0 40px;
   padding: 0;
-  display: grid;
-  gap: 10px;
+  border-top: 1px solid var(--line);
 }
 
 .related-list a {
-  position: relative;
-  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
-}
-
-.related-list a::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: color 0.16s ease;
 }
 
 .related-list a:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 32%, var(--glass-edge));
-  box-shadow: var(--shadow-md);
-}
-
-.related-list a:hover::before {
-  opacity: 1;
-}
-
-.related-cat {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-ink);
 }
 
 .related-title {
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 500;
+}
+
+.related-cat {
+  flex-shrink: 0;
+  order: 1; /* after the title */
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--faint);
 }
 
 .post-nav-links {

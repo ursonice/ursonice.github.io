@@ -63,12 +63,12 @@ const articleHtml = (post) => {
     <hr class="article-divider" />
     ${body}
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div>`;
 };
 
@@ -150,7 +150,7 @@ const head = (post, slug, url, img) => {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_VER.css}" />

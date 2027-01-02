@@ -17,7 +17,7 @@
 
     <title>FD-VLA 논문리뷰 — Woojae Joo</title>
     <meta name="post-slug" content="fd-vla-논문리뷰" />
-    <meta name="description" content="서론 1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FD" />
+    <meta name="description" content="1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을" />
     <link rel="canonical" href="https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="FD-VLA 논문리뷰" />
-    <meta property="og:description" content="서론 1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FD" />
+    <meta property="og:description" content="1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을" />
     <meta property="og:url" content="https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=4816046f5ed7a2c0" />
     <meta property="article:published_time" content="2026-10-16T12:42:00.000Z" />
     <meta property="article:modified_time" content="2026-10-19T01:00:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FD-VLA 논문리뷰" />
-    <meta name="twitter:description" content="서론 1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FD" />
+    <meta name="twitter:description" content="1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=4816046f5ed7a2c0" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FD-VLA 논문리뷰","description":"서론 1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FD","image":"https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=4816046f5ed7a2c0","datePublished":"2026-10-16T12:42:00.000Z","dateModified":"2026-10-19T01:00:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FD-VLA 논문리뷰","description":"1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을","image":"https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=4816046f5ed7a2c0","datePublished":"2026-10-16T12:42:00.000Z","dateModified":"2026-10-19T01:00:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"FD-VLA 논문리뷰","item":"https://ursonice.github.io/posts/fd-vla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -518,16 +518,16 @@ p+\underbrace{[Z_1,\ldots,Z_H]W_O}_{\Delta p_t}
 <h2 id="block-3fdb12c0115c80eaa5dbf60caf9de232">Conclusions</h2>
 <p>향후에는 본 프레임워크를 다중 로봇 협업으로 확장하고, 확장 가능하면서 범용적인 조작 시스템으로 발전시키고자 한다.</p></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -546,7 +546,7 @@ p+\underbrace{[Z_1,\ldots,Z_H]W_O}_{\Delta p_t}
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

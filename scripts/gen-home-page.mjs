@@ -10,6 +10,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { esc, topicSlug, postPath, fmtDateKo, assertPosts } from "./lib/shared.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
 
 const PAGE_SIZE = 12; // matches main.js state.pageSize
 
@@ -44,6 +45,7 @@ const postCardsHtml = sorted
           <p>${esc(post.summary || "노션에서 가져온 공부 기록입니다.")}</p>
           <div class="post-footer">
             <span>${esc(fmtDate(post.created || post.updated))}</span>
+            <span>${readingMinutes(post.html)}분 분량</span>
           </div>
         </a>`;
   })
@@ -60,7 +62,16 @@ const topicsSorted = [...topicCounts.entries()].sort((a, b) => b[1] - a[1]);
 const topicCardsHtml = topicsSorted
   .map(
     ([topic, count]) =>
-      `<a class="topic-card" href="/topics/${topicSlug(topic)}/"><strong>${esc(topic)}</strong><span>${count} notes</span></a>`,
+      `<a class="topic-card" href="/topics/${topicSlug(topic)}/"><strong>${esc(topic)}</strong><span>${count}</span></a>`,
+  )
+  .join("");
+
+// Topic filter buttons (mirrors main.js renderFilters), so the cards below don't jump
+// down when the script fills them in.
+const filtersHtml = [["all", `All ${posts.length}`], ...topicsSorted.map(([topic, count]) => [topic, `${topic} ${count}`])]
+  .map(
+    ([value, label]) =>
+      `<button class="filter-button" type="button" data-filter="${esc(value)}" aria-pressed="${value === "all"}">${esc(label)}</button>`,
   )
   .join("");
 
@@ -104,6 +115,12 @@ html = replaceBalancedDiv(
   /<div class="post-grid" data-posts[^>]*>/,
   `<div class="post-grid" data-posts aria-live="polite">${postCardsHtml}
         </div>`,
+);
+
+html = replaceBalancedDiv(
+  html,
+  /<div class="segmented" data-filters[^>]*>/,
+  `<div class="segmented" data-filters role="group" aria-label="토픽 필터">${filtersHtml}</div>`,
 );
 
 html = replaceBalancedDiv(

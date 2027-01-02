@@ -17,7 +17,7 @@
 
     <title>Gradient — Woojae Joo</title>
     <meta name="post-slug" content="gradient" />
-    <meta name="description" content="서론 이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 목차 1. Analytical Differentiation(해석적 미분) 2. Numerical Differentiation(수치 미분) 3. Symbolic differe" />
+    <meta name="description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
     <link rel="canonical" href="https://ursonice.github.io/posts/gradient/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Gradient" />
-    <meta property="og:description" content="서론 이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 목차 1. Analytical Differentiation(해석적 미분) 2. Numerical Differentiation(수치 미분) 3. Symbolic differe" />
+    <meta property="og:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
     <meta property="og:url" content="https://ursonice.github.io/posts/gradient/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c" />
     <meta property="article:published_time" content="2022-11-20T04:44:00.000Z" />
     <meta property="article:modified_time" content="2026-07-05T08:31:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Gradient" />
-    <meta name="twitter:description" content="서론 이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 목차 1. Analytical Differentiation(해석적 미분) 2. Numerical Differentiation(수치 미분) 3. Symbolic differe" />
+    <meta name="twitter:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gradient","description":"서론 이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 목차 1. Analytical Differentiation(해석적 미분) 2. Numerical Differentiation(수치 미분) 3. Symbolic differe","image":"https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c","datePublished":"2022-11-20T04:44:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/gradient/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gradient","description":"이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해","image":"https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c","datePublished":"2022-11-20T04:44:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/gradient/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Gradient","item":"https://ursonice.github.io/posts/gradient/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -224,16 +224,16 @@
 <ol><li>\(w_{12}^{(1)}\)에 대한 Loss function \(f\)의 미분</li></ol>
 <div class="math-block">\[\frac{\partial f}{\partial w_{12}^{(1)}} = \frac{\partial f}{\partial x_1^{(3)}}\frac{\partial x_1^{(3)}}{\partial s_1^{(2)}}\frac{\partial s_1^{(2)}}{\partial x_{2}^{(2)}}\frac{\partial x_{2}^{(2)}}{\partial s_{2}^{(1)}}\frac{\partial s_{2}^{(1)}}{\partial w_{12}^{(1)}} + \frac{\partial f}{\partial x_2^{(3)}}\frac{\partial x_2^{(3)}}{\partial s_2^{(2)}}\frac{\partial s_2^{(2)}}{\partial x_{2}^{(2)}}\frac{\partial x_{2}^{(2)}}{\partial s_{2}^{(1)}}\frac{\partial s_{2}^{(1)}}{\partial w_{12}^{(1)}}\]</div></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -252,7 +252,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

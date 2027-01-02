@@ -1,4 +1,4 @@
-// ⌘K / Ctrl+K command palette: quick post search + jump, on every page.
+// Post search + jump, on every page: the header's search button, ⌘K / Ctrl+K, or "/".
 // Reuses posts already loaded by main.js / post.js (window.__POSTS__), or fetches once on demand.
 (() => {
   const DATA_URL = "/data/posts-index.json";
@@ -34,7 +34,10 @@
     overlay.innerHTML = `
       <div class="cmdk-backdrop" data-cmdk-close></div>
       <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="글 검색">
-        <input class="cmdk-input" type="text" placeholder="글 제목·태그 검색…" aria-label="글 검색" autocomplete="off" />
+        <div class="cmdk-head">
+          <input class="cmdk-input" type="text" placeholder="제목·내용·태그 검색…" aria-label="글 검색" autocomplete="off" enterkeyhint="go" />
+          <button class="cmdk-close" type="button" data-cmdk-close>닫기</button>
+        </div>
         <ul class="cmdk-list" role="listbox"></ul>
         <div class="cmdk-empty" hidden>결과가 없습니다</div>
       </div>`;
@@ -42,7 +45,7 @@
     input = overlay.querySelector(".cmdk-input");
     list = overlay.querySelector(".cmdk-list");
     emptyEl = overlay.querySelector(".cmdk-empty");
-    overlay.querySelector("[data-cmdk-close]").addEventListener("click", close);
+    overlay.querySelectorAll("[data-cmdk-close]").forEach((el) => el.addEventListener("click", close));
     input.addEventListener("input", () => render(input.value));
     input.addEventListener("keydown", onKey);
     // Escape must close the palette even when focus left the input (e.g. after a
@@ -61,9 +64,13 @@
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
     input.value = "";
-    await data();
-    render("");
+    // Focus before waiting for the data: iOS only raises the keyboard during the tap itself.
     input.focus();
+    list.innerHTML = "";
+    emptyEl.textContent = "불러오는 중…";
+    emptyEl.hidden = false;
+    await data();
+    render(input.value); // may already hold what was typed while loading
   };
 
   const close = () => {
@@ -75,11 +82,15 @@
   const render = async (q) => {
     const query = q.trim().toLowerCase();
     const all = await data();
+    // Same fields as the home page's search; posts with the words in the title come first.
+    const inTitle = (p) => p.title.toLowerCase().includes(query);
     results = (
       query
-        ? all.filter((p) =>
-            [p.title, p.summary, p.category, ...(p.tags || [])].join(" ").toLowerCase().includes(query),
-          )
+        ? all
+            .filter((p) =>
+              [p.title, p.summary, p.category, ...(p.tags || []), p.plain].join(" ").toLowerCase().includes(query),
+            )
+            .sort((a, b) => inTitle(b) - inTitle(a))
         : all.slice(0, 8)
     ).slice(0, 20);
     active = 0;
@@ -89,6 +100,7 @@
           `<li class="cmdk-item${i === 0 ? " is-active" : ""}" role="option" data-i="${i}"><span class="cmdk-item-title">${esc(p.title)}</span><span class="cmdk-item-cat">${esc(p.category || "Notes")}</span></li>`,
       )
       .join("");
+    emptyEl.textContent = "결과가 없습니다";
     emptyEl.hidden = results.length > 0;
     list.querySelectorAll(".cmdk-item").forEach((li) => {
       li.addEventListener("click", () => go(Number(li.dataset.i)));
@@ -130,6 +142,21 @@
       overlay && !overlay.hidden ? close() : open();
     }
   });
+
+  // Without a button, search would be out of reach on phones and unknown to everyone else.
+  const themeToggle = document.querySelector(".site-header [data-theme-toggle]");
+  if (themeToggle) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "icon-button search-open";
+    btn.title = "글 검색 ( / )";
+    btn.setAttribute("aria-label", "글 검색");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.2 16.2 20 20M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    btn.addEventListener("click", open);
+    themeToggle.before(btn);
+  }
 })();
 
 // Prefetch post pages on hover → with View Transitions, navigation feels instant.
@@ -330,31 +357,24 @@
   });
 })();
 
-// Mobile menu: the nav is hidden on small screens (CSS), so inject a bottom-right FAB that
-// opens it. Skipped on post pages — those already have a bottom-right 목차(TOC) button, so
-// the site-nav menu only appears where there's no TOC (home, topics, CV, archive).
+// Mobile menu: the nav is hidden on small screens (CSS), so inject a header button that
+// opens it. It lives in the header on every page, which leaves the bottom-right corner to
+// the post page's 목차(TOC) button.
 (() => {
   const header = document.querySelector(".site-header");
   const nav = header?.querySelector(".site-nav");
   if (!header || !nav) return;
-  if (document.querySelector(".article-shell")) return; // post page → TOC button owns the corner
 
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "fab nav-toggle";
+  btn.className = "icon-button nav-toggle";
   btn.setAttribute("aria-label", "메뉴 열기");
   btn.setAttribute("aria-expanded", "false");
   btn.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  // Bottom-right floating button, in the FAB stack (post pages already have one; the
-  // menu then opens just above it — same corner as the post-page action buttons).
-  let stack = document.querySelector(".fab-stack");
-  if (!stack) {
-    stack = document.createElement("div");
-    stack.className = "fab-stack";
-    document.body.appendChild(stack);
-  }
-  stack.appendChild(btn);
+  // Before the nav in the DOM so Tab goes from the button into the open menu; CSS `order`
+  // places it visually at the right end, next to the theme toggle.
+  header.insertBefore(btn, nav);
 
   const setOpen = (open) => {
     header.toggleAttribute("data-nav-open", open);
@@ -371,7 +391,8 @@
     if (e.target.closest("a")) setOpen(false);
   });
   document.addEventListener("click", (e) => {
-    if (header.hasAttribute("data-nav-open") && !header.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    if (!header.hasAttribute("data-nav-open")) return;
+    if (!header.contains(e.target) || e.target.closest(".search-open")) setOpen(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && header.hasAttribute("data-nav-open")) setOpen(false);

@@ -1,5 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { summaryFromHtml } from "./lib/summary.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
 
 const NOTION_VERSION = process.env.NOTION_VERSION || "2026-03-11";
 const TOKEN = process.env.NOTION_TOKEN || process.env.NOTION_API_KEY;
@@ -168,11 +170,11 @@ const tagsFromPage = (page) => {
   return [];
 };
 
-const summaryFromPage = (page, plainText) => {
+// A summary written in Notion wins; otherwise it is derived from the post body.
+const summaryFromPage = (page, html) => {
   const prop = propertyValue(page.properties, SUMMARY_PROP);
-  if (prop?.type === "rich_text") return textFromRich(prop.rich_text);
-  if (prop?.type === "title") return textFromRich(prop.title);
-  return plainText.replace(/\s+/g, " ").slice(0, 170);
+  const written = prop?.type === "rich_text" ? textFromRich(prop.rich_text) : prop?.type === "title" ? textFromRich(prop.title) : "";
+  return written.trim() || summaryFromHtml(html);
 };
 
 // NFKC (composed) keeps Korean as whole syllables. The old NFKD form emitted
@@ -538,7 +540,9 @@ const queryDataSource = async (source, cache) => {
         const cached = cache.get(page.id);
         if (cached && !FORCE_FULL && cached.updated === page.last_edited_time) {
           stats.reused += 1;
-          posts.push(cached);
+          // The summary is cheap and derived, so recompute it: rule changes then reach
+          // already-synced posts without a full re-render.
+          posts.push({ ...cached, summary: summaryFromPage(page, cached.html) });
           continue;
         }
         stats.rendered += 1;
@@ -559,7 +563,7 @@ const queryDataSource = async (source, cache) => {
 
         const tags = tagsFromPage(page);
         const category = source.name || textFromRich(sourceMeta.title || []) || "Notes";
-        const summary = summaryFromPage(page, rendered.plainText);
+        const summary = summaryFromPage(page, rendered.html);
 
         const series = seriesFromPage(page);
         posts.push({
@@ -570,7 +574,7 @@ const queryDataSource = async (source, cache) => {
           tags,
           created: page.created_time,
           updated: page.last_edited_time,
-          readingTime: Math.max(1, Math.round(rendered.plainText.length / 600)),
+          readingTime: readingMinutes(rendered.html),
           summary,
           sourceUrl: page.url,
           html: rendered.html,

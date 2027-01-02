@@ -17,7 +17,7 @@
 
     <title>회귀모델 MSE — Woojae Joo</title>
     <meta name="post-slug" content="회귀모델-mse" />
-    <meta name="description" content="서론 머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE 한계 MSE의 한계" />
+    <meta name="description" content="머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE의 한계는 절대적인 크기만" />
     <link rel="canonical" href="https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="회귀모델 MSE" />
-    <meta property="og:description" content="서론 머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE 한계 MSE의 한계" />
+    <meta property="og:description" content="머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE의 한계는 절대적인 크기만" />
     <meta property="og:url" content="https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/og.png?v=c867cf94dfbfced7" />
     <meta property="article:published_time" content="2026-09-05T02:20:00.000Z" />
     <meta property="article:modified_time" content="2026-09-05T03:11:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="회귀모델 MSE" />
-    <meta name="twitter:description" content="서론 머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE 한계 MSE의 한계" />
+    <meta name="twitter:description" content="머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE의 한계는 절대적인 크기만" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/og.png?v=c867cf94dfbfced7" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"회귀모델 MSE","description":"서론 머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE 한계 MSE의 한계","image":"https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/og.png?v=c867cf94dfbfced7","datePublished":"2026-09-05T02:20:00.000Z","dateModified":"2026-09-05T03:11:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"회귀모델 MSE","description":"머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 '회귀(Regression)'라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE의 한계는 절대적인 크기만","image":"https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/og.png?v=c867cf94dfbfced7","datePublished":"2026-09-05T02:20:00.000Z","dateModified":"2026-09-05T03:11:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"회귀모델 MSE","item":"https://ursonice.github.io/posts/%ED%9A%8C%EA%B7%80%EB%AA%A8%EB%8D%B8-mse/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -138,16 +138,16 @@
 <div class="math-block">\[R^2 = 1 - \frac{\text{MSE}_{\text{model}}}{\text{Var}(y)}\]</div>
 <ul><li>분산 = 10, MSE = 2  → 꽤 잘 예측함, \(R^2=0.8\) </li><li>분산 = 2, MSE = 2 → 평균만 찍는 것과 동일, \(R^2=0\)</li><li>분산 = 1, MSE = 2  → 평균만 찍는 것보다 못함, \(R^2=-1\)</li></ul></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -166,7 +166,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -108,10 +108,12 @@ const renderPosts = () => {
     .map((post) => {
       const tags = (post.tags || []).slice(0, 2);
       const href = `/posts/${encodeURIComponent((post.slug || "").normalize("NFC"))}/`;
+      // With one topic chosen, every card would carry the same label.
+      const cat = state.activeTopic === "all" ? `<span class="cat">${esc(post.category || "Notes")}</span>` : "";
       return `
         <a class="post-card" href="${href}">
           <div class="post-meta">
-            <span class="cat">${esc(post.category || "Notes")}</span>
+            ${cat}
             ${tags
               .map((tag) => `<span class="badge" data-tag="${esc(tag)}" role="button" tabindex="0" title="${esc(tag)} 태그로 필터">${esc(tag)}</span>`)
               .join("")}
@@ -120,6 +122,7 @@ const renderPosts = () => {
           <p>${esc(post.summary || "노션에서 가져온 공부 기록입니다.")}</p>
           <div class="post-footer">
             <span>${formatDate(post.created || post.updated)}</span>
+            ${post.readingTime ? `<span>${post.readingTime}분 분량</span>` : ""}
           </div>
         </a>`;
     })
@@ -178,7 +181,7 @@ const renderTopics = () => {
   container.innerHTML = uniqueTopics(state.posts)
     .map(
       ([topic, count]) =>
-        `<a class="topic-card" href="/topics/${topicSlug(topic)}/"><strong>${esc(topic)}</strong><span>${count} notes</span></a>`,
+        `<a class="topic-card" href="/topics/${topicSlug(topic)}/"><strong>${esc(topic)}</strong><span>${count}</span></a>`,
     )
     .join("");
 };
@@ -202,7 +205,10 @@ const bindEvents = () => {
     if (!button) return;
     state.activeTopic = button.dataset.filter;
     state.visible = state.pageSize;
-    renderFilters();
+    // Update in place: a re-render would drop focus and rewind the one-line row on phones.
+    const row = event.currentTarget;
+    row.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    row.scrollTo({ left: button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2 });
     renderPosts();
   });
 

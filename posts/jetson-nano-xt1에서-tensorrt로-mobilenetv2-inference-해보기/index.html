@@ -17,7 +17,7 @@
 
     <title>Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기 — Woojae Joo</title>
     <meta name="post-slug" content="jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기" />
-    <meta name="description" content="서론 Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. 목차 1. About Jetson Na" />
+    <meta name="description" content="Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. Jetson Nano는 Navidia에서 그" />
     <link rel="canonical" href="https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기" />
-    <meta property="og:description" content="서론 Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. 목차 1. About Jetson Na" />
+    <meta property="og:description" content="Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. Jetson Nano는 Navidia에서 그" />
     <meta property="og:url" content="https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/og.png?v=91c626aa09074334" />
     <meta property="article:published_time" content="2022-11-12T06:09:00.000Z" />
     <meta property="article:modified_time" content="2024-12-30T04:12:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기" />
-    <meta name="twitter:description" content="서론 Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. 목차 1. About Jetson Na" />
+    <meta name="twitter:description" content="Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. Jetson Nano는 Navidia에서 그" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/og.png?v=91c626aa09074334" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기","description":"서론 Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. 목차 1. About Jetson Na","image":"https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/og.png?v=91c626aa09074334","datePublished":"2022-11-12T06:09:00.000Z","dateModified":"2024-12-30T04:12:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기","description":"Jetson Nano에서 MobileNetV2의 GPU가속을 사용한 성능을 비교 측정하기 위해 TensorRT를 사용한다. 그리고 Inference time을 측정하기 위한 환경셋팅과 방법을 소개한다. 중요한 것은 사용한 보드는 JetsonNano XT1이다. Jetson Nano는 Navidia에서 그","image":"https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/og.png?v=91c626aa09074334","datePublished":"2022-11-12T06:09:00.000Z","dateModified":"2024-12-30T04:12:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Application","item":"https://ursonice.github.io/topics/application/"},{"@type":"ListItem","position":3,"name":"Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기","item":"https://ursonice.github.io/posts/jetson-nano-xt1%EC%97%90%EC%84%9C-tensorrt%EB%A1%9C-mobilenetv2-inference-%ED%95%B4%EB%B3%B4%EA%B8%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -541,16 +541,16 @@ f.close()</code></pre></div></details></li></ul>
 <p><a href="https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/e8b908c8-acf6-4b57-90f2-ba1b7d0efff4/jetson.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4662PEZ23KA%2F20260716%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260716T164457Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEH4aCXVzLXdlc3QtMiJIMEYCIQDvjrZVsAFSp8ZpCT1JG3UrswhncafhQY%2F2USET4yOAqgIhAOSUr6jSLlBL0S7qPqqRtgvizLqlfDBrCiwvaHJ8ExbuKv8DCEcQABoMNjM3NDIzMTgzODA1IgxgmlsR4AC5eH7XEiEq3AOQuBWdYOqe8b0ePUkaXQqXBtetZCAuwh3Ua2d%2Bwqy6PpVJbH%2F9JgE566pnzrovwrCarFR33x%2BMMr3MLi32xzDaLRhXMD8EQUVnpHCoq6%2BbdUIxie85gi8Cr%2B9x5s9F5mad%2BMT%2FRq1dZjMB%2B4J7P1Dkprd6nI5TY0lwEgjYgBtkxn808W4D4of%2BgVkuqFeywuaFWm6Hpo54UHr9YpL%2Baz2U1TjshiJYvl%2BP3iUlQqfDmM86abbEy62PyNHELrd1EWCJFkt3985XLJPojoJGUorfv58DE8rOP9ahDI8Q8bDJs7AaCBnsE23IJ2Ef14Tl9ydNruMFoUWDOnZWyyYzWlrHZUkpoO6mUHVTkYeqyOZLnWmEVAdOspIZHFfLWjUkqRcN0pX1imSYcY%2BpG4DQkBcvhO1NPWzfMnUXTw1Uav60TJLZVTqM0t1hVKYLXvR2xGI4YbMUAMCnc96IJBrsKXiFXA38pB4zo6%2FFMwDRHMHgxqFpI9ZjzG8fifjjsoiLJcvZybmLJatcdTNNf0t47Go0Dxe6cqkJ6ZAgKU7K5LDJxs362brF%2FRRyKUsn%2FzQGcXLYjVInda2P98sdEN%2BMRLvsy2dsHK0hzfWkHHMzxzJp2XPqvJ8wiqg1woRGszDkwuPSBjqkARVFUfUjfpu8nU%2BPmc5%2BCJutDyRI6qshs9SR4YsbJ3%2BPlXEtbd0vjQ4ICQaK8zKDr8PxSkzEBo%2FixhPEzUs9xbRM5Q1jmu7kmA4%2FcA%2FN0%2BaUgcU0mmlsk79rxoWPHPXGn4wnJoV3wDtwvj7e5HiUpHOW0jHdz968ID7uIC8JEBjl%2BTuLZeooOdOrVkGmNtD6C8yV17vsWsmUwdg2YhtdlkGeKXQT&amp;X-Amz-Signature=cbe584cd30e957c8f9228b418293bb89ef8cc947faf7f53c2ee45b337b5a0863&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject" target="_blank" rel="noreferrer">https://prod-files-secure.s3.us-west-2.amazonaws.com/2861f846-8c98-4301-9ec7-27b23866c687/e8b908c8-acf6-4b57-90f2-ba1b7d0efff4/jetson.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4662PEZ23KA%2F20260716%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260716T164457Z&amp;X-Amz-Expires=3600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEH4aCXVzLXdlc3QtMiJIMEYCIQDvjrZVsAFSp8ZpCT1JG3UrswhncafhQY%2F2USET4yOAqgIhAOSUr6jSLlBL0S7qPqqRtgvizLqlfDBrCiwvaHJ8ExbuKv8DCEcQABoMNjM3NDIzMTgzODA1IgxgmlsR4AC5eH7XEiEq3AOQuBWdYOqe8b0ePUkaXQqXBtetZCAuwh3Ua2d%2Bwqy6PpVJbH%2F9JgE566pnzrovwrCarFR33x%2BMMr3MLi32xzDaLRhXMD8EQUVnpHCoq6%2BbdUIxie85gi8Cr%2B9x5s9F5mad%2BMT%2FRq1dZjMB%2B4J7P1Dkprd6nI5TY0lwEgjYgBtkxn808W4D4of%2BgVkuqFeywuaFWm6Hpo54UHr9YpL%2Baz2U1TjshiJYvl%2BP3iUlQqfDmM86abbEy62PyNHELrd1EWCJFkt3985XLJPojoJGUorfv58DE8rOP9ahDI8Q8bDJs7AaCBnsE23IJ2Ef14Tl9ydNruMFoUWDOnZWyyYzWlrHZUkpoO6mUHVTkYeqyOZLnWmEVAdOspIZHFfLWjUkqRcN0pX1imSYcY%2BpG4DQkBcvhO1NPWzfMnUXTw1Uav60TJLZVTqM0t1hVKYLXvR2xGI4YbMUAMCnc96IJBrsKXiFXA38pB4zo6%2FFMwDRHMHgxqFpI9ZjzG8fifjjsoiLJcvZybmLJatcdTNNf0t47Go0Dxe6cqkJ6ZAgKU7K5LDJxs362brF%2FRRyKUsn%2FzQGcXLYjVInda2P98sdEN%2BMRLvsy2dsHK0hzfWkHHMzxzJp2XPqvJ8wiqg1woRGszDkwuPSBjqkARVFUfUjfpu8nU%2BPmc5%2BCJutDyRI6qshs9SR4YsbJ3%2BPlXEtbd0vjQ4ICQaK8zKDr8PxSkzEBo%2FixhPEzUs9xbRM5Q1jmu7kmA4%2FcA%2FN0%2BaUgcU0mmlsk79rxoWPHPXGn4wnJoV3wDtwvj7e5HiUpHOW0jHdz968ID7uIC8JEBjl%2BTuLZeooOdOrVkGmNtD6C8yV17vsWsmUwdg2YhtdlkGeKXQT&amp;X-Amz-Signature=cbe584cd30e957c8f9228b418293bb89ef8cc947faf7f53c2ee45b337b5a0863&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject</a></p>
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/5d7dbe01-a2ec-4bf4-acd5-6a6dd8c2ab33.png" alt="" loading="lazy" width="1037" height="812" /></figure></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -569,7 +569,7 @@ f.close()</code></pre></div></details></li></ul>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

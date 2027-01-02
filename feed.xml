@@ -13,7 +13,7 @@
       <guid isPermaLink="false">448b12c0-115c-8021-aba9-d811bbdac567</guid>
       <pubDate>Fri, 01 Jan 2027 13:27:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>Causal Transformer의 학습 원리 LLM Pretraining 단계에서는 별도의 사람이 라벨을 붙이지 않고 텍스트 데이터 자체로부터 다음 단어를 예측하도록 학습한다. 입력 데이터 자체에서 정답(다음 토큰)을 추출해 학습한다는 점에서 자기지도 학습(Self-Supervised Learning)</description>
+      <description>LLM Pretraining 단계에서는 별도의 사람이 라벨을 붙이지 않고 텍스트 데이터 자체로부터 다음 단어를 예측하도록 학습한다. 입력 데이터 자체에서 정답(다음 토큰)을 추출해 학습한다는 점에서 자기지도 학습(Self-Supervised Learning)이라고 한다. 예를 들어 “나는 오늘 학교에 간</description>
     </item>
     <item>
       <title>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="false">430b12c0-115c-8067-a143-ca76707f0513</guid>
       <pubDate>Tue, 08 Dec 2026 03:21:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해</description>
+      <description>Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해 제안</description>
     </item>
     <item>
       <title>생성 모델 4장</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="false">40cb12c0-115c-8045-83b4-d44090d3e324</guid>
       <pubDate>Mon, 02 Nov 2026 12:06:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>목차 확률밀도와 우도차이 Part1: 모든 잠재변수를 계산하지 않고 적분을 구한다. part2: 평균을 최대화 Part3: KL의 성질 Part4: Forward KL 발산유도 확률밀도와 우도차이 분포의 모양을 결정짓는 파라미터(평균, 분산 등)를 \theta라고 한다면 앞으로 우리는 확률 분포 표현식을</description>
+      <description>분포의 모양을 결정짓는 파라미터(평균, 분산 등)를 θ라고 한다면 앞으로 우리는 확률 분포 표현식을 다음과 같이 표현한다. 같은 수식이지만 무엇을 변수로 보는지에 따라 의미가 달라진다. 확률밀도(Probability Density): 파라미터 θ를 고정하고, 데이터 x를 변수로 본다. &quot;이 모델에서는 어</description>
     </item>
     <item>
       <title>생성 모델 3장</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="false">3feb12c0-115c-80b8-8fc5-eb3df68d8b3c</guid>
       <pubDate>Mon, 19 Oct 2026 11:04:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>목차 Part 1. 확률분포를 알고 있다면, 어떤 값을 구할 수 있을까? 가우시안 분포, 확률밀도, 알려진 혼합 비율을 이용한 확률 계산 Part 2. 확률분포를 모른다면, 데이터로부터 알아낼 수 있을까? 관측 데이터 → 히스토그램 → 우도 → 가우시안 혼합 모델(GMM) Part 3. 데이터의 숨겨진 </description>
+      <description>우리가 가진 데이터는 어떤 확률분포에서 생성되었을 것이다. 하지만 실제로 데이터를 수집했을 때, 우리는 그 확률분포가 어떻게 생겼는지 알지 못한다. 데이터가 어떤 원인으로 생성되었는지도 알지 못한다. 그렇다면 관측된 데이터만 가지고 원래의 확률분포를 알아낼 수 있을까? 그 분포를 알아냈다면, 비슷한 데이</description>
     </item>
     <item>
       <title>생성 모델 2장</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="false">3e7b12c0-115c-8079-aa3f-c0f00f2830c5</guid>
       <pubDate>Sat, 26 Sep 2026 03:25:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 1장의 문제였던 실제 데이터 분포를 학습하기 위해 신경망 f_\theta(x)를 도입했으나, 이를 확률분포로 만들기 위한 정규화 상수 적분(‭Z_\theta = \int \exp(f_\theta(x))dx‬‭‬‭‬‭‬‭‬‭‬‭‬‭‬‭‬‭‬)을 풀 수 없어 막혔다. 따라서 이 장은 적분이 수학적으로 </description>
+      <description>1장의 문제였던 실제 데이터 분포를 학습하기 위해 신경망 fθ(x)를 도입했으나, 이를 확률분포로 만들기 위한 정규화 상수 적분을 풀 수 없어 막혔다. 따라서 이 장은 적분이 수학적으로 이미 풀려 있어 넓이가 1이 되는 강력한 도구인 &apos;가우시안(Gaussian)&apos;의 특성에 대해서 다룬다. 그리고 이후 3</description>
     </item>
     <item>
       <title>생성 모델 1장</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="false">3e1b12c0-115c-80e9-918a-e90c786e2c3d</guid>
       <pubDate>Sun, 20 Sep 2026 00:32:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 생성 모델의 핵심 문제는 단순히 학습 데이터를 외우는 것이 아니라, 데이터가 어떤 규칙에 따라 나타나는지를 나타내는 관측된 데이터의 분포를 학습하는 것이다. 그런데 여기서 딜레마가 생긴다. 복잡한 데이터 분포를 충분히 표현하는 것과 그 분포에서 확률 또는 확률밀도를 실제로 계산할 수 있게 만드는 것</description>
+      <description>생성 모델의 핵심 문제는 단순히 학습 데이터를 외우는 것이 아니라, 데이터가 어떤 규칙에 따라 나타나는지를 나타내는 관측된 데이터의 분포를 학습하는 것이다. 그런데 여기서 딜레마가 생긴다. 복잡한 데이터 분포를 충분히 표현하는 것과 그 분포에서 확률 또는 확률밀도를 실제로 계산할 수 있게 만드는 것을 동</description>
     </item>
     <item>
       <title>[ML] Jacobian 1</title>
@@ -61,7 +61,7 @@
       <guid isPermaLink="false">3d3b12c0-115c-80d1-ae2f-d58bd58e5c16</guid>
       <pubDate>Sun, 06 Sep 2026 04:04:00 GMT</pubDate>
       <category>Mathematics</category>
-      <description>서론 고등학생때 배웠던 미분은 단순히 함수의 접선 기울기를 구하는 것에 그쳤다면 AI/ML 관점에서는 입력을 아주 조금 변화시켰을 때 출력은 얼마나 변화하는가에 대한 관점으로 바꾸어 생각해본다. 예를들어 x에 작은 변화량 \Delta x를 주어 x → x + \Delta x가 되었다하자. 그러면 출력의 </description>
+      <description>고등학생때 배웠던 미분은 단순히 함수의 접선 기울기를 구하는 것에 그쳤다면 AI/ML 관점에서는 입력을 아주 조금 변화시켰을 때 출력은 얼마나 변화하는가에 대한 관점으로 바꾸어 생각해본다. 예를들어 x에 작은 변화량 Δx를 주어 x → x + Δx가 되었다하자. 그러면 출력의 변화량은 Δf = f(x +</description>
     </item>
     <item>
       <title>HapticVLA 논문리뷰</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="false">3fbb12c0-115c-8061-9aa7-cc4eb4711bf0</guid>
       <pubDate>Fri, 16 Oct 2026 12:35:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다.</description>
+      <description>1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를</description>
     </item>
     <item>
       <title>FD-VLA 논문리뷰</title>
@@ -77,7 +77,7 @@
       <guid isPermaLink="false">3fbb12c0-115c-8094-943d-db7b438af7fd</guid>
       <pubDate>Fri, 16 Oct 2026 12:42:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FD</description>
+      <description>1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을</description>
     </item>
     <item>
       <title>PFD 논문 분석</title>
@@ -85,7 +85,7 @@
       <guid isPermaLink="false">3f6b12c0-115c-804e-865f-cb59d03b682b</guid>
       <pubDate>Sun, 11 Oct 2026 06:39:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>9/28 Student가 관측하는 정보를 H Teacher와 Student의 출력차이 correction을 r Adapter를 g(\cdot) 하자. → Student가 가진 정보 H만으로 실제 correction r을 어디까지 예측할 수 있을까? 설정 Teacher: (\text{propriocepti</description>
+      <description>Student가 관측하는 정보를 H Teacher와 Student의 출력차이 correction을 r Adapter를 g(·) 하자. → Student가 가진 정보 H만으로 실제 correction r을 어디까지 예측할 수 있을까? Teacher: (proprioception,depth) Student:</description>
     </item>
     <item>
       <title>PFD 논문 연구 실험</title>
@@ -93,7 +93,7 @@
       <guid isPermaLink="false">3f4b12c0-115c-80ac-af33-e6eee6fb0073</guid>
       <pubDate>Fri, 09 Oct 2026 02:22:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>0. R의 문제 R=\frac{(m(h)-c)^2}{E[(r-c)^2\mid H=h]} 분모는 Student가 동일한 입력 h를 받았을 때 발생할 수 있는 모든 Teacher residual r에 대한 평균 오차. 예를 들어 Student가 입력 A를 받았다고 하자. Student는 Aa와 Ab를 구분하</description>
+      <description>… 분모는 Student가 동일한 입력 h를 받았을 때 발생할 수 있는 모든 Teacher residual r에 대한 평균 오차. 예를 들어 Student가 입력 A를 받았다고 하자. Student는 Aa와 Ab를 구분하지 못하기 때문에 두 경우 모두 0.3을 출력 원래 분모는 두 오차의 평균 … 이것이</description>
     </item>
     <item>
       <title>PFD 논문리뷰</title>
@@ -101,7 +101,7 @@
       <guid isPermaLink="false">3dcb12c0-115c-80bb-95ca-ca8e6079dbbc</guid>
       <pubDate>Tue, 15 Sep 2026 04:33:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 PFD는 “미래 영상을 예측하도록 학습시키는 것이 실제 행동 성능에 왜 도움이 되는가?”라는 질문에서 출발한다. 학습할 때 World Action Model은 보통 두 가지를 같이 학습한다. 현재 장면을 보고 로봇 action 예측 현재 장면을 보고 미래 영상 예측 그런데 최근 연구에서 학습이 끝난</description>
+      <description>PFD는 “미래 영상을 예측하도록 학습시키는 것이 실제 행동 성능에 왜 도움이 되는가?”라는 질문에서 출발한다. 학습할 때 World Action Model은 보통 두 가지를 같이 학습한다. 현재 장면을 보고 로봇 action 예측 현재 장면을 보고 미래 영상 예측 그런데 최근 연구에서 학습이 끝난 뒤</description>
     </item>
     <item>
       <title>Protecting Language Models Against Unauthorized Distillation through
@@ -110,7 +110,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3f5b12c0-115c-809c-bb68-f8a85a2b9f86</guid>
       <pubDate>Sat, 10 Oct 2026 08:11:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 Knowledge Distillation은 LLM의 능력을 더 작고 효율적인 Student 모델로 전달하기 위해 널리 사용되는 기술이다. 그러나 공격자가 Teacher API의 응답을 대량 수집하여 Student를 학습시키면, 원본 모델 개발에 투입된 비용을 부담하지 않고도 그 능력을 모방할 수 있</description>
+      <description>Knowledge Distillation은 LLM의 능력을 더 작고 효율적인 Student 모델로 전달하기 위해 널리 사용되는 기술이다. 그러나 공격자가 Teacher API의 응답을 대량 수집하여 Student를 학습시키면, 원본 모델 개발에 투입된 비용을 부담하지 않고도 그 능력을 모방할 수 있는 U</description>
     </item>
     <item>
       <title>Distillation Robustifies Unlearning 논문리뷰</title>
@@ -118,7 +118,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3f5b12c0-115c-80a8-b21c-f364a3cf07a1</guid>
       <pubDate>Sat, 10 Oct 2026 04:30:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 기존 LLM의 Unlearning은 특정 지식을 잊은 것처럼 행동하도록 만들지만 내부의 잠재 능력은 여전히 남아 있어 조금의 Fine-tuning만으로도 해당 지식이 복구되는 문제가 있다. 본 논문에서는 이러한 문제를 해결하기 위해 Unlearning과 Knowledge Distillation을 결</description>
+      <description>기존 LLM의 Unlearning은 특정 지식을 잊은 것처럼 행동하도록 만들지만 내부의 잠재 능력은 여전히 남아 있어 조금의 Fine-tuning만으로도 해당 지식이 복구되는 문제가 있다. 본 논문에서는 이러한 문제를 해결하기 위해 Unlearning과 Knowledge Distillation을 결합한</description>
     </item>
     <item>
       <title>PPO의 평균과 분산 해석</title>
@@ -126,7 +126,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3ebb12c0-115c-8002-919a-e25719d47869</guid>
       <pubDate>Wed, 30 Sep 2026 06:42:00 GMT</pubDate>
       <category>Reinforcement Learning</category>
-      <description>서론 학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. 본론 L^{CLIP} = \mathbb E_t \left[ \min \left( r_tA_t,\; \operatorname{clip}(r_t,1-\epsil</description>
+      <description>학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. LCLIP = Eₜ [ min( rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ) ] 여기서 가장 중요한 정의가 … 이다. 즉, rₜ&gt;1 이면 … 이므로 현재 pol</description>
     </item>
     <item>
       <title>Walk These Ways 논문리뷰</title>
@@ -134,7 +134,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d1b12c0-115c-80ff-a2fd-d638d6d944bc</guid>
       <pubDate>Fri, 04 Sep 2026 01:27:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 강화학습을 통해 go1 보행정책을 학습했다. 그런데 제대로 보행하지 못해 기존 선행연구를 찾아보았고 해당 논문을 읽어보게 되어 기록하게 되었다. 핵심 본 논문의 핵심아다. 기존에는 로봇개보고 5m/s로 앞으로가라 라고 학습을 시켰다. 이런 경우 로봇개가 앞으로 그냥 발을 질질 끌고가든 때고가든 상관</description>
+      <description>강화학습을 통해 go1 보행정책을 학습했다. 그런데 제대로 보행하지 못해 기존 선행연구를 찾아보았고 해당 논문을 읽어보게 되어 기록하게 되었다. 본 논문의 핵심아다. 기존에는 로봇개보고 5m/s로 앞으로가라 라고 학습을 시켰다. 이런 경우 로봇개가 앞으로 그냥 발을 질질 끌고가든 때고가든 상관이없으니 우</description>
     </item>
     <item>
       <title>Output Data Normalization</title>
@@ -142,7 +142,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d1b12c0-115c-80f2-a47c-ef1362edbbef</guid>
       <pubDate>Fri, 04 Sep 2026 09:31:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 로봇의 여러 물리량을 하나의 신경망에서 예측하려고 한다. 정답 데이터가 모두 존재하며, 각 출력에 대해 MSE loss를 사용한다. 데이터는 크게 세 종류이다. 관절 action: 총 12차원이며 각 관절은 서로 다른 평균과 분산을 가진다. 정책은 각 상태에서 Gaussian distribution</description>
+      <description>로봇의 여러 물리량을 하나의 신경망에서 예측하려고 한다. 정답 데이터가 모두 존재하며, 각 출력에 대해 MSE loss를 사용한다. 데이터는 크게 세 종류이다. 관절 action: 총 12차원이며 각 관절은 서로 다른 평균과 분산을 가진다. 정책은 각 상태에서 Gaussian distribution으로</description>
     </item>
     <item>
       <title>EM 알고리즘 (작성중)</title>
@@ -158,7 +158,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">390b12c0-115c-805b-962c-c637a21344c5</guid>
       <pubDate>Wed, 01 Jul 2026 07:19:00 GMT</pubDate>
       <category>Mathematics</category>
-      <description>Variation Inference(VI, ELBO) 개요 복잡한 데이터를 이해하고싶어서 어떤 요인들이 데이터에 영향을 주는지 알고 싶다. 즉 우리가 보는 데이터가 왜 그렇게 나왔는지 숨은 원인을 알고 싶은 것. (데이터 x가 주어졌을때 숨은 요인 z가 어떻게 나오는지를 알고싶은 것이다. p(z|x)) </description>
+      <description>복잡한 데이터를 이해하고싶어서 어떤 요인들이 데이터에 영향을 주는지 알고 싶다. 즉 우리가 보는 데이터가 왜 그렇게 나왔는지 숨은 원인을 알고 싶은 것. (데이터 x가 주어졌을때 숨은 요인 z가 어떻게 나오는지를 알고싶은 것이다. p(z|x)) 그런데 p(z|x)의 실제 정답은 복잡한 다봉분포처럼 생겼다</description>
     </item>
     <item>
       <title>수반행렬(Adjoint Matrix)</title>
@@ -166,7 +166,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d7b12c0-115c-80de-8094-f6ccedce1666</guid>
       <pubDate>Thu, 10 Sep 2026 02:19:00 GMT</pubDate>
       <category>Mathematics</category>
-      <description>소행렬식(Minor Determinant) n\times n 정방행렬 A에서 어떤 원소 a_{ij}를 기준으로 i번째 행과 j번째 열을 제거한 뒤 남은 부분행렬의 determinant를 소행렬식이라고 한다. 이를 예를 들어 (1, 1) 원소의 소행렬식 위와 같은 행렬이 있을 때 1행과 1열을 제거한 행렬</description>
+      <description>n×n 정방행렬 A에서 어떤 원소 aᵢⱼ를 기준으로 i번째 행과 j번째 열을 제거한 뒤 남은 부분행렬의 determinant를 소행렬식이라고 한다. 이를 예를 들어 위와 같은 행렬이 있을 때 1행과 1열을 제거한 행렬의 소행렬식을 다음과 같이 표기한다. 2행과 3열을 제거한 행렬의 소행렬식을 다음과 같이</description>
     </item>
     <item>
       <title>[ML] Jacobian 2</title>
@@ -174,7 +174,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d6b12c0-115c-8021-8b92-ee4114ea82cb</guid>
       <pubDate>Wed, 09 Sep 2026 02:44:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 이 장에선는 Jacobian이 다루는 함수 구조에 대해서 자세히 알아본다. Jacobian shape 다변수 벡터 함수 ‭f: \mathbb{R}^n \to \mathbb{R}^m‬‭‬ ‭‬‭‬‭‬은 ‭n\times1 차원의 실수 성분을 입력받아 ‭m\times1‬개의 실수 성분을 출력하는 구조를 </description>
+      <description>이 장에선는 Jacobian이 다루는 함수 구조에 대해서 자세히 알아본다. 다변수 벡터 함수 f: Rⁿ →Rᵐ 은 n×1 차원의 실수 성분을 입력받아 m×1개의 실수 성분을 출력하는 구조를 가진다. 따라서 Jacobian은 n차원 입력 변화 벡터를 받아 m차원 출력 변화 벡터를 만들어야 합니다. 행렬곱의</description>
     </item>
     <item>
       <title>데이터의 크기를 나타내는 RMS</title>
@@ -182,7 +182,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d5b12c0-115c-80e2-897a-eaa5cb2e5591</guid>
       <pubDate>Tue, 08 Sep 2026 12:28:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 신경망에 입력되는 observation에는 Joint Position, Joint Velocity, Linear Velocity, Angular Velocity, Projected Gravity, Previous Action 등 서로 다른 종류의 데이터가 존재한다. 예를 들어 어떤 observati</description>
+      <description>신경망에 입력되는 observation에는 Joint Position, Joint Velocity, Linear Velocity, Angular Velocity, Projected Gravity, Previous Action 등 서로 다른 종류의 데이터가 존재한다. 예를 들어 어떤 observation은</description>
     </item>
     <item>
       <title>Normalization / Regularization</title>
@@ -190,7 +190,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3b660236-1572-482e-8c35-0f8e23bcf77b</guid>
       <pubDate>Mon, 12 Jun 2023 06:39:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 이 장은 Normalization과 Regularization의 차이점에 대해서 설명한다. 그리고 Batch Normalization과 Layer Normalization에 대해서 설명한다. 목차 Normalization Regularization Batch Normalization과 Layer N</description>
+      <description>이 장은 Normalization과 Regularization의 차이점에 대해서 설명한다. 그리고 Batch Normalization과 Layer Normalization에 대해서 설명한다. 데이터에 scale을 조정하는 작업으로 모델의 학습을 더 효율적으로 만드는 것이다. 다른 특성들과 비교하여 특성의</description>
     </item>
     <item>
       <title>회귀모델 MSE</title>
@@ -198,7 +198,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">3d2b12c0-115c-80d2-8553-d224abc2c2a9</guid>
       <pubDate>Sat, 05 Sep 2026 02:20:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>서론 머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 &apos;회귀(Regression)&apos;라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE 한계 MSE의 한계</description>
+      <description>머신러닝에서 주식 가격, 내일의 온도, 혹은 자동차의 속도(velocity)처럼 연속적인 숫자를 예측하는 작업을 &apos;회귀(Regression)&apos;라고 한다. MSE는이 회귀 문제에서 모델이 얼마나 틀렸는지 나타내는 평가지표이다. 그럼 MSE의 특징에 대해서 조금 더 알아보자. MSE의 한계는 절대적인 크기만</description>
     </item>
     <item>
       <title>[1차시] Markov process</title>
@@ -206,7 +206,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">39cb12c0-115c-8084-9eb2-f4abfd8d67c7</guid>
       <pubDate>Mon, 13 Jul 2026 03:26:00 GMT</pubDate>
       <category>Reinforcement Learning</category>
-      <description>서론 강화학습의 목표는 “현재 상황에서 어떤 행동을 해야 미래에 더 좋은 결과를 얻을 수 있는가?” 이라고 볼 수 있다. 이 질문을 다루려면 먼저 시간에 따라 상태가 어떻게 변할지를 표현해야 한다. 하지만 미래의 상태는 정확히 정해져 있지 않고 확률적으로 변한다.(예를 들어 로봇이 앞으로 가려고 해도 바</description>
+      <description>강화학습의 목표는 “현재 상황에서 어떤 행동을 해야 미래에 더 좋은 결과를 얻을 수 있는가?” 이라고 볼 수 있다. 이 질문을 다루려면 먼저 시간에 따라 상태가 어떻게 변할지를 표현해야 한다. 하지만 미래의 상태는 정확히 정해져 있지 않고 확률적으로 변한다.(예를 들어 로봇이 앞으로 가려고 해도 바닥의</description>
     </item>
     <item>
       <title>PPO</title>
@@ -214,7 +214,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">35db12c0-115c-80d1-8eee-c368710fb683</guid>
       <pubDate>Mon, 11 May 2026 04:04:00 GMT</pubDate>
       <category>Reinforcement Learning</category>
-      <description>목표: PPO(Proximal Policy Optimization)를 논문(academic paper) 흐름(문제정의 → 방법 → 분석/실험 → 결론)으로 정리한다. 서론 이전에 배운 TPRO는 정책의 단조 향상(Monotonic Improvement)을 이론적으로 보장한다는 강한 장점을 얻는 대가로 T</description>
+      <description>💡목표: PPO(Proximal Policy Optimization)를 논문(academic paper) 흐름(문제정의 → 방법 → 분석/실험 → 결론)으로 정리한다. 이전에 배운 TPRO는 정책의 단조 향상(Monotonic Improvement)을 이론적으로 보장한다는 강한 장점을 얻는 대가로 Tru</description>
     </item>
     <item>
       <title>[3차시] Markov Decision Process</title>
@@ -222,7 +222,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">39db12c0-115c-806f-a27f-e95df222a646</guid>
       <pubDate>Tue, 14 Jul 2026 08:10:00 GMT</pubDate>
       <category>Reinforcement Learning</category>
-      <description>서론 평균보상에는 한계가 있었다. 에르고딕성이라는 강한 조건이 필요하고, 종료 상태가 존재하는 문제에서는 종료 이전의에 받은 보상이 무한한 시간 속에서 영향력이 점차 사라진다. 결국 보상을 &apos;얼마나&apos; 받았는지뿐 아니라 &apos;언제&apos; 받았는지까지 반영하는 새로운 평가 방식이 필요하다. 이번 시간에는 이 요구를 </description>
+      <description>평균보상에는 한계가 있었다. 에르고딕성이라는 강한 조건이 필요하고, 종료 상태가 존재하는 문제에서는 종료 이전의에 받은 보상이 무한한 시간 속에서 영향력이 점차 사라진다. 결국 보상을 &apos;얼마나&apos; 받았는지뿐 아니라 &apos;언제&apos; 받았는지까지 반영하는 새로운 평가 방식이 필요하다. 이번 시간에는 이 요구를 만족하</description>
     </item>
     <item>
       <title>[2차시] Average Reward</title>
@@ -230,7 +230,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">39db12c0-115c-800c-94f0-f3884a3a2f4d</guid>
       <pubDate>Tue, 14 Jul 2026 08:56:00 GMT</pubDate>
       <category>Reinforcement Learning</category>
-      <description>서론 지금까지는 정책이 만들어내는 마르코프 체인을 장기적인 관점에서 분석하기 위한 이론적 기반을 살펴보았다. 정상분포와 에르고딕 성질을 통해, 정책을 충분히 오래 수행하면 각 상태를 얼마나 자주 방문하는지를 하나의 확률분포로 표현할 수 있음을 확인하였다. 그러나 상태를 얼마나 자주 방문하는지만으로는 정책</description>
+      <description>지금까지는 정책이 만들어내는 마르코프 체인을 장기적인 관점에서 분석하기 위한 이론적 기반을 살펴보았다. 정상분포와 에르고딕 성질을 통해, 정책을 충분히 오래 수행하면 각 상태를 얼마나 자주 방문하는지를 하나의 확률분포로 표현할 수 있음을 확인하였다. 그러나 상태를 얼마나 자주 방문하는지만으로는 정책의 성</description>
     </item>
     <item>
       <title>Z-transform</title>
@@ -238,7 +238,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">394b12c0-115c-8078-9f04-fb59ba6123e6</guid>
       <pubDate>Sun, 05 Jul 2026 08:37:00 GMT</pubDate>
       <category>Robotics</category>
-      <description> 연속 시스템은 변화율에 대한 관계식을 나타내는 미분방정식으로 표현되었다. 이산에서 &quot;변화율&quot;에 해당되는 가장 작은 간격이 1스텝이므로, 변화를 표현하는 최소 단위는 현재 값과 한 스텝 전 값의 차이, 즉 차분 y[n] - y[n-1] 이다. 미분이 차분으로 대체되므로, 시스템은 현재와 과거 값들 사이의</description>
+      <description>연속 시스템은 변화율에 대한 관계식을 나타내는 미분방정식으로 표현되었다. 이산에서 &quot;변화율&quot;에 해당되는 가장 작은 간격이 1스텝이므로, 변화를 표현하는 최소 단위는 현재 값과 한 스텝 전 값의 차이, 즉 차분 y[n] - y[n-1] 이다. 미분이 차분으로 대체되므로, 시스템은 현재와 과거 값들 사이의</description>
     </item>
     <item>
       <title>Pole이 시간영역에서 미치는 영향</title>
@@ -246,7 +246,7 @@ Trace Rewriting 논문리뷰</title>
       <guid isPermaLink="false">394b12c0-115c-803a-b016-eed9fc5d6713</guid>
       <pubDate>Sun, 05 Jul 2026 06:10:00 GMT</pubDate>
       <category>Robotics</category>
-      <description>목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \ddot{y} + a_1 \dot{y} + a_0 y = 0 이 미분방정식은 \ddot{y},\ \dot{y</description>
+      <description>시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지</description>
     </item>
   </channel>
 </rss>

@@ -17,7 +17,7 @@
 
     <title>Taylor's series and Maclaurin's series on ML — Woojae Joo</title>
     <meta name="post-slug" content="taylor-s-series-and-maclaurin-s-series-on-ml" />
-    <meta name="description" content="서론 이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 목차 Taylor's series Maclaurin's series Taylor's series &amp; Maclaurin's " />
+    <meta name="description" content="이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 테일러 급수는 어떤 점 a를 기준으로 갖는 함수를 가지고 a주변에서 찾고자하는 함수 값을 근사 하여 찾기 위한 함수다. 아래는" />
     <link rel="canonical" href="https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Taylor's series and Maclaurin's series on ML" />
-    <meta property="og:description" content="서론 이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 목차 Taylor's series Maclaurin's series Taylor's series &amp; Maclaurin's " />
+    <meta property="og:description" content="이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 테일러 급수는 어떤 점 a를 기준으로 갖는 함수를 가지고 a주변에서 찾고자하는 함수 값을 근사 하여 찾기 위한 함수다. 아래는" />
     <meta property="og:url" content="https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/og.png?v=1e3e4ed5c2890d5b" />
     <meta property="article:published_time" content="2023-06-27T02:05:00.000Z" />
     <meta property="article:modified_time" content="2026-07-05T08:31:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Taylor's series and Maclaurin's series on ML" />
-    <meta name="twitter:description" content="서론 이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 목차 Taylor's series Maclaurin's series Taylor's series &amp; Maclaurin's " />
+    <meta name="twitter:description" content="이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 테일러 급수는 어떤 점 a를 기준으로 갖는 함수를 가지고 a주변에서 찾고자하는 함수 값을 근사 하여 찾기 위한 함수다. 아래는" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/og.png?v=1e3e4ed5c2890d5b" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taylor's series and Maclaurin's series on ML","description":"서론 이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 목차 Taylor's series Maclaurin's series Taylor's series & Maclaurin's ","image":"https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/og.png?v=1e3e4ed5c2890d5b","datePublished":"2023-06-27T02:05:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taylor's series and Maclaurin's series on ML","description":"이 장은 Taylor's series와 Maclaurin's series가 무엇인지 간단하게 알아보고 두 급수의 차이점을 알아본다. 그리고 ML에서 어떻게 적용되는지 알아보자. 테일러 급수는 어떤 점 a를 기준으로 갖는 함수를 가지고 a주변에서 찾고자하는 함수 값을 근사 하여 찾기 위한 함수다. 아래는","image":"https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/og.png?v=1e3e4ed5c2890d5b","datePublished":"2023-06-27T02:05:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Taylor's series and Maclaurin's series on ML","item":"https://ursonice.github.io/posts/taylor-s-series-and-maclaurin-s-series-on-ml/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -229,16 +229,16 @@ f(\theta+\Delta \theta)=f(\theta) + \frac{f'(\theta)}{1!}\times \Delta \theta+\f
 <h2 id="block-33999827a93f48a68d06e8dd5cef8c51">Conclusion</h2>
 <p>두 방식으로 값을 비교했을 때 점 2를 기준으하는 함수와 점 0을 기준으로 하는 함수를 구해 x=2에서의 값을  비교해보면 근사하려는 값(x=2)이 기준점과 가까울 수록 더 정확하다는 것을 알 수 있다.</p></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -257,7 +257,7 @@ f(\theta+\Delta \theta)=f(\theta) + \frac{f'(\theta)}{1!}\times \Delta \theta+\f
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

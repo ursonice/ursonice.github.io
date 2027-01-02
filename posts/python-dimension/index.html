@@ -17,7 +17,7 @@
 
     <title>[Python] Dimension — Woojae Joo</title>
     <meta name="post-slug" content="python-dimension" />
-    <meta name="description" content="서론 이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 목차 가상의 Array를 생성하고 shape 확인해보기 2D Array 3D Array ⚠️Library별 shape 표기 Real Image shape 확인해보기 Print " />
+    <meta name="description" content="이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 다음과 같은 2차원의 배열을 만들고 shape을 찍어보자. 결과: (4, 3) 3차원의 배열을 만들고 찍어보자 결과: (3, 4, 2) 그럼 (2, 4)의 크기를 갖는 2채널을 갖는" />
     <link rel="canonical" href="https://ursonice.github.io/posts/python-dimension/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="[Python] Dimension" />
-    <meta property="og:description" content="서론 이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 목차 가상의 Array를 생성하고 shape 확인해보기 2D Array 3D Array ⚠️Library별 shape 표기 Real Image shape 확인해보기 Print " />
+    <meta property="og:description" content="이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 다음과 같은 2차원의 배열을 만들고 shape을 찍어보자. 결과: (4, 3) 3차원의 배열을 만들고 찍어보자 결과: (3, 4, 2) 그럼 (2, 4)의 크기를 갖는 2채널을 갖는" />
     <meta property="og:url" content="https://ursonice.github.io/posts/python-dimension/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/python-dimension/og.png?v=bbdb8efcbd75bc97" />
     <meta property="article:published_time" content="2023-06-19T04:02:00.000Z" />
     <meta property="article:modified_time" content="2023-06-21T00:05:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="[Python] Dimension" />
-    <meta name="twitter:description" content="서론 이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 목차 가상의 Array를 생성하고 shape 확인해보기 2D Array 3D Array ⚠️Library별 shape 표기 Real Image shape 확인해보기 Print " />
+    <meta name="twitter:description" content="이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 다음과 같은 2차원의 배열을 만들고 shape을 찍어보자. 결과: (4, 3) 3차원의 배열을 만들고 찍어보자 결과: (3, 4, 2) 그럼 (2, 4)의 크기를 갖는 2채널을 갖는" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/python-dimension/og.png?v=bbdb8efcbd75bc97" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[Python] Dimension","description":"서론 이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 목차 가상의 Array를 생성하고 shape 확인해보기 2D Array 3D Array ⚠️Library별 shape 표기 Real Image shape 확인해보기 Print ","image":"https://ursonice.github.io/posts/python-dimension/og.png?v=bbdb8efcbd75bc97","datePublished":"2023-06-19T04:02:00.000Z","dateModified":"2023-06-21T00:05:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/python-dimension/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[Python] Dimension","description":"이 장은 Image의 채널이 어떤식으로 픽셀에서 자리잡고(위치) 있는지 확인해보고 직접 픽셀별 출력해보는 실습을 진행한다. 다음과 같은 2차원의 배열을 만들고 shape을 찍어보자. 결과: (4, 3) 3차원의 배열을 만들고 찍어보자 결과: (3, 4, 2) 그럼 (2, 4)의 크기를 갖는 2채널을 갖는","image":"https://ursonice.github.io/posts/python-dimension/og.png?v=bbdb8efcbd75bc97","datePublished":"2023-06-19T04:02:00.000Z","dateModified":"2023-06-21T00:05:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/python-dimension/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Python","item":"https://ursonice.github.io/topics/python/"},{"@type":"ListItem","position":3,"name":"[Python] Dimension","item":"https://ursonice.github.io/posts/python-dimension/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -489,16 +489,16 @@ print(np.zeros_like(test))
 <p>따라서 3채널의 이미지이지만 g, r채널을 다 0으로 만들어줌으로써 b채널의 값만 보이게 된다.</p>
 <div class="columns"><div class="column"><figure><img src="/assets/notion/python-dimension/5b369a4e-c745-4c2e-a79e-369f97e7d1b3.png" alt="" loading="lazy" width="1489" height="1186" /></figure></div><div class="column"><figure><img src="/assets/notion/python-dimension/631a2af6-f340-473d-a60a-82823b7dd9be.png" alt="" loading="lazy" width="1484" height="1192" /></figure></div><div class="column"><figure><img src="/assets/notion/python-dimension/33a20729-69f3-4446-8369-dd0da0fb85ad.png" alt="" loading="lazy" width="1474" height="1176" /></figure></div></div></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -517,7 +517,7 @@ print(np.zeros_like(test))
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -17,7 +17,7 @@
 
     <title>[Kubernetes] Priority Classes — Woojae Joo</title>
     <meta name="post-slug" content="kubernetes-priority-classes" />
-    <meta name="description" content="서론 Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은" />
+    <meta name="description" content="Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은 우선" />
     <link rel="canonical" href="https://ursonice.github.io/posts/kubernetes-priority-classes/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="[Kubernetes] Priority Classes" />
-    <meta property="og:description" content="서론 Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은" />
+    <meta property="og:description" content="Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은 우선" />
     <meta property="og:url" content="https://ursonice.github.io/posts/kubernetes-priority-classes/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/kubernetes-priority-classes/og.png?v=2ff957e16ad5840f" />
     <meta property="article:published_time" content="2025-06-03T15:40:00.000Z" />
     <meta property="article:modified_time" content="2025-06-04T07:52:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="[Kubernetes] Priority Classes" />
-    <meta name="twitter:description" content="서론 Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은" />
+    <meta name="twitter:description" content="Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은 우선" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/kubernetes-priority-classes/og.png?v=2ff957e16ad5840f" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[Kubernetes] Priority Classes","description":"서론 Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은","image":"https://ursonice.github.io/posts/kubernetes-priority-classes/og.png?v=2ff957e16ad5840f","datePublished":"2025-06-03T15:40:00.000Z","dateModified":"2025-06-04T07:52:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/kubernetes-priority-classes/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[Kubernetes] Priority Classes","description":"Kubernetes는 파드를 실행시킬 때 서로 다른 우선순위를 가지도록 실행한다. 예를 들어, Kubernetes의 control plane components 들도 클러스터 내에서 파드로 실행되는데 이러한 컴포넌트들은 어떤 상황에서도 항상 실행되어야 한다. 즉 클러스터내에서 중요한 애플리케이션들은 우선","image":"https://ursonice.github.io/posts/kubernetes-priority-classes/og.png?v=2ff957e16ad5840f","datePublished":"2025-06-03T15:40:00.000Z","dateModified":"2025-06-04T07:52:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/kubernetes-priority-classes/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Kubernetes","item":"https://ursonice.github.io/topics/kubernetes/"},{"@type":"ListItem","position":3,"name":"[Kubernetes] Priority Classes","item":"https://ursonice.github.io/posts/kubernetes-priority-classes/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -171,16 +171,16 @@ spec:
 <p>따라서 스케줄러가 어느 Pod를 먼저 배치할 것인가를 결정하는 스케줄링 시점에서만 적용된다.</p>
 <figure><img src="/assets/notion/kubernetes-priority-classes/208b12c0-115c-808c-87a0-cdce9f32f4fa.jpg" alt="" loading="lazy" width="1600" height="882" /></figure></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -199,7 +199,7 @@ spec:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -141,6 +141,13 @@ const buildToc = () => {
     return a;
   };
 
+  // 맨 위로 — phones hide the floating back-to-top button in favour of this entry.
+  const toTop = addDrawerLink("content", "맨 위로");
+  toTop.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   const links = [];
   headings.forEach((heading, index) => {
     const id = heading.id || `section-${index + 1}`;
@@ -162,9 +169,9 @@ const buildToc = () => {
     const clink = document.createElement("a");
     clink.href = "#comments";
     clink.className = "toc-comment";
-    clink.textContent = "Comment";
+    clink.textContent = "댓글";
     side.append(clink);
-    const mlink = addDrawerLink("comments", "Comment", { comment: true });
+    const mlink = addDrawerLink("comments", "댓글", { comment: true });
     links.push({ id: "comments", link: clink, mlink });
   }
 
@@ -186,6 +193,7 @@ const buildToc = () => {
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   tocFab.addEventListener("click", () => (drawer.hidden = !drawer.hidden));
   fabStack.insertBefore(tocFab, fabStack.firstChild);
+  fabStack.classList.add("has-toc"); // CSS: on phones this is the only floating button
 
   // Keep the active item centered inside the (scrollable) TOC, without moving the page.
   const keepInView = (link) => {
@@ -233,6 +241,8 @@ const initJumpToComments = () => {
 };
 
 // Number display equations (1),(2)… down the right margin. Inline math is untouched.
+// An equation the author numbered with \tag{…} keeps that number: the text refers to it,
+// and KaTeX pins its own tag over the formula on narrow screens.
 const numberEquations = (scope) => {
   const el = scope || $(".article-content");
   if (!el) return;
@@ -242,7 +252,9 @@ const numberEquations = (scope) => {
     n += 1;
     const tag = document.createElement("span");
     tag.className = "eq-number";
-    tag.textContent = `(${n})`;
+    const own = eq.querySelector(".katex-html > .tag");
+    tag.textContent = own?.textContent.replace(/[\s\u200b]/g, "") || `(${n})`;
+    own?.remove();
     eq.appendChild(tag);
   });
 };
@@ -264,18 +276,44 @@ const numberFigures = () => {
   });
 };
 
+// An inline formula that can't break may be wider than a phone screen, which made the
+// whole page slide sideways. Let just that formula scroll instead.
+const containWideInlineMath = (el) => {
+  const inline = [...el.querySelectorAll(".katex")].filter((m) => !m.parentElement.closest(".katex-display"));
+  inline.forEach((math) => math.classList.remove("is-wide"));
+  const wide = inline.filter((math) => {
+    const column = math.closest("p, li, td, th, h2, h3, h4, h5, blockquote, summary, .callout-body") || el;
+    const right = column.getBoundingClientRect().right + 1;
+    return [...math.querySelectorAll(".katex-html > .base")].some((b) => b.getBoundingClientRect().right > right);
+  });
+  wide.forEach((math) => math.classList.add("is-wide"));
+};
+
 const typesetMath = () => {
   const el = $(".article-content");
   if (!el) return;
+  // The TOC copies each heading's raw text, so its \(…\) needs typesetting as well.
+  const targets = [el, ...document.querySelectorAll("[data-article-side] a, .toc-drawer-links a")];
   const run = () => {
-    window.renderMathInElement?.(el, {
-      delimiters: [
-        { left: "\\[", right: "\\]", display: true },
-        { left: "\\(", right: "\\)", display: false },
-      ],
-      throwOnError: false,
-    });
+    targets.forEach((target) =>
+      window.renderMathInElement?.(target, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+        ],
+        throwOnError: false,
+      }),
+    );
     numberEquations(el);
+    containWideInlineMath(el);
+    // Formulas get wider once KaTeX's own fonts arrive, so measure again then.
+    document.fonts?.ready.then(() => containWideInlineMath(el));
+    // And when the text reflows: phone rotated, font size changed, a toggle opened.
+    let queued = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(() => containWideInlineMath(el));
+    }).observe(el);
   };
   if (window.renderMathInElement) return run();
   let tries = 0;
@@ -621,11 +659,11 @@ const initShare = (post) => {
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(url);
-        copy.textContent = "Copied";
+        copy.textContent = "복사됨";
       } catch {
-        copy.textContent = "Failed";
+        copy.textContent = "복사 실패";
       }
-      setTimeout(() => (copy.textContent = "Copy"), 1500);
+      setTimeout(() => (copy.textContent = "링크 복사"), 1500);
     });
 
   initKakaoShare(bar, { url, title, desc: (post.summary || "").slice(0, 100), image: shareCard(post) });
@@ -770,7 +808,54 @@ const initReadingSize = () => {
   });
 };
 
-// Related posts (same category/tags) + previous/next navigation at the end of a post.
+// Words worth comparing: "MobileNetV2" → mobilenetv2, mobilenet; "1차시" → 차시; "분포를" → 분포.
+// Bare numbers, single letters and words that only name the kind of post are left out.
+const PLAIN_WORDS = new Set(
+  "논문리뷰 논문 리뷰 코드리뷰 코드 분석 번역 정리 이해 사용 방법 사용방법 대한 대해 통해 위해 있다 한다 study ml the of for to with and in on from via is are what how using by an as".split(" "),
+);
+const topicWords = (text) => {
+  const words = new Set();
+  for (const w of (text || "").normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) {
+    const stem = w.replace(/^\d+|v?\d+$/g, "").replace(/([가-힣]{2,})(?:에서|으로|[은는이가을를의에로와과도])$/, "$1");
+    for (const v of [w, stem]) if (v.length > 1 && !/^\d+$/.test(v) && !PLAIN_WORDS.has(v)) words.add(v);
+  }
+  return words;
+};
+
+// The posts closest to this one: rare words shared in the title count most, then in the summary
+// and opening text, then same category, shared tags and how near in time they were written.
+const closestPosts = (post, all, skip, count = 3) => {
+  const docs = all.map((p) => ({
+    p,
+    title: topicWords(p.title),
+    text: topicWords([p.title, ...(p.tags || []), (p.plain || p.summary || "").slice(0, 600)].join(" ")),
+  }));
+  const seenIn = new Map();
+  docs.forEach((d) => d.text.forEach((w) => seenIn.set(w, (seenIn.get(w) || 0) + 1)));
+  const rarity = (w) => Math.log(docs.length / (seenIn.get(w) || 1)) ** 2;
+  const sum = (words) => [...words].reduce((n, w) => n + rarity(w), 0) || 1;
+  const overlap = (a, b) => sum([...a].filter((w) => b.has(w))) / Math.sqrt(sum(a) * sum(b));
+
+  const me = docs.find((d) => d.p.id === post.id);
+  if (!me) return [];
+  const time = (p) => +new Date(p.created || p.updated);
+  return docs
+    .filter((d) => d !== me && !skip.includes(d.p))
+    .map((d) => {
+      const days = Math.abs(time(d.p) - time(post)) / 864e5;
+      const score =
+        2 * overlap(me.title, d.title) +
+        overlap(me.text, d.text) +
+        (d.p.category === post.category ? 0.4 : 0) +
+        0.25 / (1 + days / 30);
+      return { p: d.p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map((d) => d.p);
+};
+
+// Related posts + previous/next navigation at the end of a post.
 const renderPostNav = (post, all) => {
   const main = $(".article-shell");
   const comments = document.getElementById("comments");
@@ -781,15 +866,8 @@ const renderPostNav = (post, all) => {
   const newer = i > 0 ? byCreated[i - 1] : null;
   const older = i >= 0 && i < byCreated.length - 1 ? byCreated[i + 1] : null;
 
-  let related = byCreated.filter((p) => p.id !== post.id && p.category === post.category);
-  if (related.length < 3) {
-    const tags = new Set(post.tags || []);
-    const more = byCreated.filter(
-      (p) => p.id !== post.id && p.category !== post.category && (p.tags || []).some((t) => tags.has(t)),
-    );
-    related = [...related, ...more];
-  }
-  related = related.slice(0, 3);
+  // The previous/next links sit right below, so those two posts are not repeated here.
+  const related = closestPosts(post, all, [newer, older]);
 
   const href = (p) => `/posts/${encodeURIComponent((p.slug || "").normalize("NFC"))}/`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -844,7 +922,7 @@ const renderSeries = (post, all) => {
   const box = document.createElement("details");
   box.className = "series-box";
   box.open = true;
-  box.innerHTML = `<summary><span class="series-label">📚 ${esc(post.series)}</span><span class="series-progress">${idx + 1} / ${parts.length}</span></summary><ol class="series-list">${items}</ol>`;
+  box.innerHTML = `<summary><span class="series-label">${esc(post.series)}</span><span class="series-progress">${idx + 1} / ${parts.length}</span></summary><ol class="series-list">${items}</ol>`;
   const content = $(".article-content");
   if (content) content.parentNode.insertBefore(box, content);
 };
@@ -897,12 +975,12 @@ const renderPost = (post) => {
       <hr class="article-divider" />
       ${body}
       <div class="share-bar" data-share>
-        <span class="share-label">Share</span>
-        <button type="button" class="share-btn" data-share-copy>Copy</button>
+        <span class="share-label">공유</span>
+        <button type="button" class="share-btn" data-share-copy>링크 복사</button>
         <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
         <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
         <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-        <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+        <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
       </div>`;
   }
   buildToc();

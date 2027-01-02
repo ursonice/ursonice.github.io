@@ -6,6 +6,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { SITE, esc, topicSlug as slugify, postUrl, fmtDateKo as fmtDate, THEME_BOOTSTRAP, ASSET_VER, assertPosts } from "./lib/shared.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
@@ -18,12 +19,12 @@ posts.forEach((p) => {
   byCat.get(c).push(p);
 });
 
+// No topic label: the page's title already says it.
 const card = (p) => `
           <a class="post-card" href="${postUrl(p)}">
-            <div class="post-meta"><span class="cat">${esc(p.category || "Notes")}</span></div>
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.summary || "노션에서 가져온 공부 기록입니다.")}</p>
-            <div class="post-footer"><span>${fmtDate(p.created || p.updated)}</span></div>
+            <div class="post-footer"><span>${fmtDate(p.created || p.updated)}</span><span>${readingMinutes(p.html)}분 분량</span></div>
           </a>`;
 
 const page = (cat, list) => {
@@ -52,7 +53,7 @@ const page = (cat, list) => {
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_VER.css}" />
   </head>
   <body>

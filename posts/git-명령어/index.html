@@ -17,7 +17,7 @@
 
     <title>Git 명령어 — Woojae Joo</title>
     <meta name="post-slug" content="git-명령어" />
-    <meta name="description" content="서론 이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 목차 Repositoray 연결 사용하는 Branch 확인 Branch 생성/전환 Branch 삭제 Branch 정보확인 Branch의 차이 보여주기 Branch Merging Merge의 고찰 원격 저장소 파일 삭제 원격 저장소 파일 " />
+    <meta name="description" content="이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 현재 우리는 exp에 있다(HEAD→exp) master branch는 f1..2 메시지가 있는 곳이 최신상태의 commit이다 (master) 이 후 checkout master 를 하고 f3.txt를 만들고 그 안에 a라고 입력 후 add" />
     <link rel="canonical" href="https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,26 +26,26 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Git 명령어" />
-    <meta property="og:description" content="서론 이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 목차 Repositoray 연결 사용하는 Branch 확인 Branch 생성/전환 Branch 삭제 Branch 정보확인 Branch의 차이 보여주기 Branch Merging Merge의 고찰 원격 저장소 파일 삭제 원격 저장소 파일 " />
+    <meta property="og:description" content="이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 현재 우리는 exp에 있다(HEAD→exp) master branch는 f1..2 메시지가 있는 곳이 최신상태의 commit이다 (master) 이 후 checkout master 를 하고 f3.txt를 만들고 그 안에 a라고 입력 후 add" />
     <meta property="og:url" content="https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/og.png?v=c67212294579593b" />
     <meta property="article:published_time" content="2023-01-05T07:17:00.000Z" />
     <meta property="article:modified_time" content="2023-10-23T04:46:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Git 명령어" />
-    <meta name="twitter:description" content="서론 이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 목차 Repositoray 연결 사용하는 Branch 확인 Branch 생성/전환 Branch 삭제 Branch 정보확인 Branch의 차이 보여주기 Branch Merging Merge의 고찰 원격 저장소 파일 삭제 원격 저장소 파일 " />
+    <meta name="twitter:description" content="이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 현재 우리는 exp에 있다(HEAD→exp) master branch는 f1..2 메시지가 있는 곳이 최신상태의 commit이다 (master) 이 후 checkout master 를 하고 f3.txt를 만들고 그 안에 a라고 입력 후 add" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/og.png?v=c67212294579593b" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git 명령어","description":"서론 이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 목차 Repositoray 연결 사용하는 Branch 확인 Branch 생성/전환 Branch 삭제 Branch 정보확인 Branch의 차이 보여주기 Branch Merging Merge의 고찰 원격 저장소 파일 삭제 원격 저장소 파일 ","image":"https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/og.png?v=c67212294579593b","datePublished":"2023-01-05T07:17:00.000Z","dateModified":"2023-10-23T04:46:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git 명령어","description":"이 장은 GitHub 사용하는 방법과 명령어에 대해서 설명한다 현재 우리는 exp에 있다(HEAD→exp) master branch는 f1..2 메시지가 있는 곳이 최신상태의 commit이다 (master) 이 후 checkout master 를 하고 f3.txt를 만들고 그 안에 a라고 입력 후 add","image":"https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/og.png?v=c67212294579593b","datePublished":"2023-01-05T07:17:00.000Z","dateModified":"2023-10-23T04:46:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://ursonice.github.io/topics/tools/"},{"@type":"ListItem","position":3,"name":"Git 명령어","item":"https://ursonice.github.io/posts/git-%EB%AA%85%EB%A0%B9%EC%96%B4/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=40" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=41" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -218,16 +218,16 @@ $ git push -u origin master --force</code></pre>
 $ git remote add origin https://~~~~
 $ git push -u origin main</code></pre></div>
     <div class="share-bar" data-share>
-      <span class="share-label">Share</span>
-      <button type="button" class="share-btn" data-share-copy>Copy</button>
+      <span class="share-label">공유</span>
+      <button type="button" class="share-btn" data-share-copy>링크 복사</button>
       <a class="share-btn share-x" data-share-x target="_blank" rel="noopener">X</a>
       <a class="share-btn share-li" data-share-li target="_blank" rel="noopener">LinkedIn</a>
       <button type="button" class="share-btn share-kakao" data-share-kakao hidden>카카오톡</button>
-      <button type="button" class="share-btn share-cite" data-share-cite>Cite</button>
+      <button type="button" class="share-btn share-cite" data-share-cite>인용</button>
     </div></article>
       <aside class="article-side" data-article-side hidden></aside>
       <section class="comments" id="comments" data-comments hidden aria-labelledby="comments-title">
-        <h2 class="comments-title" id="comments-title">Comment</h2>
+        <h2 class="comments-title" id="comments-title">댓글</h2>
         <div class="giscus" data-giscus></div>
       </section>
     </main>
@@ -246,7 +246,7 @@ $ git push -u origin main</code></pre></div>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=15" type="module"></script>
-    <script src="/assets/js/palette.js?v=9" defer></script>
+    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

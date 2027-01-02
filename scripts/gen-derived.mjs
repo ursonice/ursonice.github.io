@@ -15,6 +15,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { SITE, xmlEsc, topicSlug, postUrl, assertPosts } from "./lib/shared.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
@@ -83,7 +84,7 @@ const index = {
     tags: p.tags || [],
     created: p.created,
     updated: p.updated,
-    readingTime: p.readingTime,
+    readingTime: readingMinutes(p.html), // posts synced earlier still hold a character count
     summary: p.summary,
     plain: excerpt(p.html),
     ...(p.series ? { series: p.series, seriesOrder: p.seriesOrder ?? null } : {}),
