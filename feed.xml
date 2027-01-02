@@ -6,7 +6,15 @@
     <atom:link href="https://ursonice.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>AI, Robotics, Systems 공부 기록</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 03:49:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 01:26:00 GMT</lastBuildDate>
+    <item>
+      <title>Test</title>
+      <link>https://ursonice.github.io/posts/test/</link>
+      <guid isPermaLink="false">449b12c0-115c-8059-871e-fde975421f94</guid>
+      <pubDate>Sat, 02 Jan 2027 01:26:00 GMT</pubDate>
+      <category>AI/ Deep Learning</category>
+      <description>test</description>
+    </item>
     <item>
       <title>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰</title>
       <link>https://ursonice.github.io/posts/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/</link>
@@ -239,14 +247,6 @@ Trace Rewriting 논문리뷰</title>
       <pubDate>Sun, 05 Jul 2026 06:10:00 GMT</pubDate>
       <category>Robotics</category>
       <description>목차 왜 이 장에서는 시스템의 해가 지수함수의 꼴이며 이때 Pole값이 시간응답에 미치는 영향에 대해 알아본다. 시스템의 해 e^{st} 이유 시스템은 일반적으로 미분방정식으로 기술된다. a_2 \ddot{y} + a_1 \dot{y} + a_0 y = 0 이 미분방정식은 \ddot{y},\ \dot{y</description>
-    </item>
-    <item>
-      <title>Action Chunking Transformer 역할</title>
-      <link>https://ursonice.github.io/posts/action-chunking-transformer-%EC%97%AD%ED%95%A0/</link>
-      <guid isPermaLink="false">382b12c0-115c-8066-9b73-d5fea9f9339c</guid>
-      <pubDate>Wed, 17 Jun 2026 06:17:00 GMT</pubDate>
-      <category>AI/ Deep Learning</category>
-      <description>Compounding Error 로봇이 학습시에 전문가의 행동을 보고 배웠는데 실제 추론시에 본인이 전문가가 했던 행동과 약간만 벗어나도 이에 대한 학습데이터가 없기 때문에 그 다음 행동에서도 오차가 발생해서 점점 더 전문가의 행동과 벌어지는 행동을 하게되는 에러를 말한다. ACT(Action Chunk</description>
     </item>
   </channel>
 </rss>
