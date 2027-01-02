@@ -12,9 +12,9 @@ export const SITE = "https://ursonice.github.io";
 // Cache-busting versions for static assets referenced from generated pages.
 // Bump when the corresponding file changes.
 export const ASSET_VER = {
-  css: 43,
+  css: 44,
   theme: 1,
-  palette: 10,
+  palette: 11,
 };
 
 export const esc = (value = "") =>

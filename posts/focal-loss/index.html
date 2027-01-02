@@ -17,7 +17,7 @@
 
     <title>Focal Loss — Woojae Joo</title>
     <meta name="post-slug" content="focal-loss" />
-    <meta name="description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의" />
+    <meta name="description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/focal-loss/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Focal Loss" />
-    <meta property="og:description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의" />
+    <meta property="og:description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/focal-loss/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/focal-loss/og.png?v=3c9554f7f08c0f29" />
     <meta property="article:published_time" content="2023-07-18T05:56:00.000Z" />
     <meta property="article:modified_time" content="2026-07-05T08:31:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Focal Loss" />
-    <meta name="twitter:description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의" />
+    <meta name="twitter:description" content="Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/focal-loss/og.png?v=3c9554f7f08c0f29" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Focal Loss","description":"Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의","image":"https://ursonice.github.io/posts/focal-loss/og.png?v=3c9554f7f08c0f29","datePublished":"2023-07-18T05:56:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/focal-loss/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Focal Loss","description":"Focal Loss는 2017년 말에 Facebook AI Research(Meta AI Research)에서 발표한 논문 Focal Loss for Dense Object Detection에서 처음 소개되었다. Focal loss는 Object Detection에서 주로 사용되며 주로 두 가지 유형의…","image":"https://ursonice.github.io/posts/focal-loss/og.png?v=3c9554f7f08c0f29","datePublished":"2023-07-18T05:56:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/focal-loss/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Focal Loss","item":"https://ursonice.github.io/posts/focal-loss/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,14 +45,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">본문으로 이동</a>
@@ -86,9 +83,7 @@
     </nav>
     <h1>Focal Loss</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2023년 7월 18일</span><span class="dot"></span><span>수정 2026년 7월 5일</span>
+      <div class="meta-facts"><span>9분 분량</span><span>작성 2023년 7월 18일</span><span>수정 2026년 7월 5일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -107,9 +102,9 @@
 <ul><li><strong>Dense Prediction:</strong> 주로 이미지나 공간 데이터에 대한 픽셀 또는 공간 좌표별 예측을 의미한다. 예를 들어, Segmentation, Object Detection에서는 이미지가 어떤 클래스 인지 분류하지 않고 이미지 내의 각 픽셀에 대한 레이블을 예측한다. 즉, 각 픽셀이 어떤 객체에 속하는지를 예측한다. 따라서 입력에 대한 상세한 예측을 제공하며, 픽셀 수준의 세밀한 정보를 얻는 데 사용된다.</li><li><strong>Easy Negative</strong>: 모델이 쉽게 <code>구분할 수 있는</code> Negative Sample로 주로 학습 데이터셋에서 positive 클래스(정답)와 유사성이 크게 없는 샘플을 의미한다. 예를들어 고양이를 분류하는 모델을 훈련시킬 때, 자동차나 건물 이미지는 easy negative가 된다. 왜냐하면 고양이와 특성이 거의 겹치지 않기 때문이다.</li><li><strong>Hard Negative</strong>:<strong> </strong>모델이 쉽게 <code>구분할 수 없는</code> Negative Sample로 Positive 클래스와 유사성이 큰 샘플을 말한다. 예를들어 고양이를 분류하는 모델을 훈련시킬 때, 강아지 이미지는 hard negative가 되는데 강아지는 고양이와 특성(예를 들면, 모양, 색상, 크기 등)이 많이 겹치기 때문이다.</li><li><strong>Easy Example</strong>: 모델이 정확하게 분류하거나 <code>예측하기 쉬운</code> 샘플을 의미한다. 예를 들어,독특하고 명확한 특징을 가진 이미지(예: 매우 특이한 색상 또는 모양의 객체가 있는 이미지)일 수 있다.</li><li><strong>Hard Example:</strong>  모델이 분류하거나 <code>예측하기 어려운</code> 샘플을 의미한다. 예를 들어, 여러 객체가 겹쳐 있거나, 희미하게 보이는 이미지일 수 있다.</li></ul>
 <h2 id="block-4b93acc062f441eb8ad79baa2844dcb2">Cross Entropy Loss의 문제점</h2>
 <ul><li>Cross Entropy Loss의 경우 잘 분류한 경우 보다 잘못 예측한 경우에 대해 패널티를 부여하는 것에 초점을 둔다.</li><li>이진 분류에 대한 Cross Entropy Loss는 다음과 같다.(\(y\)는 정답)</li></ul>
-<figure><img src="/assets/notion/focal-loss/4ec3320a-52b6-4bc0-a31a-074a10032698.png" alt="" loading="lazy" width="688" height="104" /></figure>
+<figure><img src="/assets/notion/focal-loss/4ec3320a-52b6-4bc0-a31a-074a10032698.png" alt="Cross Entropy Loss의 문제점 부분의 그림 1" loading="lazy" width="688" height="104" /></figure>
 <ul><li>만약 모델의 예측(\(p\))의 값이 1이면 \(CE(p, y)=0\)이 된다. </li><li>잘 예측했지만 보상이 없으며 페널티가 없어진다.</li><li>반면 모델의 예측(\(p\))을 0에 가깝게 예측할 수록 \(CE(p,y)\approx \infin\) 가 된다.</li><li>즉 페널티가 굉장히 커지게 된다.</li></ul>
-<figure><img src="/assets/notion/focal-loss/53cc6749-1d1f-4cbc-8cf6-3382f29f0b98-web.webp" alt="" loading="lazy" width="1042" height="677" /></figure>
+<figure><img src="/assets/notion/focal-loss/53cc6749-1d1f-4cbc-8cf6-3382f29f0b98-web.webp" alt="Cross Entropy Loss의 문제점 부분의 그림 2" loading="lazy" width="1042" height="677" /></figure>
 <ul><li>위 그래프에서 Focal loss는 \(\text{FL}(p_t)\) 이고 cross entropy는 \(\text{FL}(p_t)\)의 식에서 \(\gamma\)가 0일때와 동일하다.</li><li>식을 비교해보면 기본적인 cross entropy loss에 \((1-p_t)^\gamma\) 가 곱해진 것을 확인할 수 있는데 \((1-p_t)^\gamma\)의 역할은 easy example에 사용되는 loss의 가중치를 줄이기 위함이다.</li><li>다음과 같은 2가지 경우를 예시로 들어보자</li><li>첫번째는 <code>Foreground</code> 케이스(어떤 객체)이며 이 때, \(y=1\)이라고 하고 정답에 대해 \(p=0.95\)(예측)라고 가정하겠다. </li><li>두번째는 <code>Background</code> 케이스이며(배경) 이 때, \(y=0\)이라고 하고 오답에 대해 \(p=0.05\)(예측) 라고 가정하겠다.</li></ul>
 <div class="math-block">\[\text{CE(Foreground})=-\log (0.95) =0.05\]</div>
 <div class="math-block">\[\text{CE(Background})=-\log (1-0.05) =0.05\]</div>
@@ -125,7 +120,7 @@
 <ul><li>Focal loss는 Easy example의 weight는 줄이고 Hard Negative Example에 대한 학습에 초점을 맞추는 cross entropy loss의 확장판이라 볼 수 있다.</li><li>Cross Entropy Loss와 달리 Loss에 곱해지는 항인 \((1-p_t)^\gamma\) 에서 \(\gamma \geq 0\) 의 값을 잘 조절해야 좋은 성능을 얻을 수 있으며 전체적인 Loss 값을 조절하는 \(\alpha\)값 또한 논문에서 사용되어 \(\alpha, \gamma\) 값을 조절하였다. 논문에서는 \(\alpha=0.25, \gamma=2\) 를 사용했다.</li><li>Focal loss의 식은 아래와 같다.</li></ul>
 <div class="math-block">\[FL(p_t)=-\alpha_t(1-p_t)^\gamma \log(p_t)\]</div>
 <ul><li>위 식에서 Foreground에 대해서는 \(\alpha=0.25\)가 적용되면 Background에 대해서는 \(\alpha =0.75\)가 적용되도록 사용된다.</li></ul>
-<figure><img src="/assets/notion/focal-loss/922f2cfb-15c5-40ab-8236-3f419187e3f3-web.webp" alt="" loading="lazy" width="1042" height="677" /></figure>
+<figure><img src="/assets/notion/focal-loss/922f2cfb-15c5-40ab-8236-3f419187e3f3-web.webp" alt="Focal Loss 부분의 그림" loading="lazy" width="1042" height="677" /></figure>
 <ul><li>위 그래프는 \(\gamma\) 가 0 ~ 5 까지 변화할 때의 변화를 나타내며 \(\gamma=0\) 일 때, Cross Entropy Loss와 같고 \(\gamma\)가  커질수록 Easy Example에 대한 Loss가 크게 줄어들며 Easy Examle에 대한 범위도 더 커진다.</li><li>위 그래프를 통하여 Focal Loss의 속성을 크게 3가지 분류할 수 있다.<ol><li>잘못 예측해 \(p_t\)가 작아지게 되면 \((1-p_t)^\gamma\)가 1에 가까워짐으로 \(\log(p_t)\)가 커져서 Loss에 반영된다.</li><li>잘 예측하여 \(p_t\)가 1에 가까워지면 \((1-p_t)^\gamma\)은 0에 가까워지고 Cross Entropy Loss와 동일하게 \(\log(p_t)\)값 또한 줄어들게 된다.</li><li>\((1-p_t)^\gamma\)에서 \(\gamma\)를 <code>focusing parameter</code> 라고 하며 <strong>Easy Example에 대한 Loss의 비중을 낮추는 역할</strong>을 한다.</li></ol></li></ul>
 <h3 id="block-d8dbadb9267244dda1c8bd007fe3c832">Example</h3>
 <p>아래 그림에서 빨간색 케이스(A)의 경우 Hard 케이스의 문제이며 초록색(B)의 경우 Easy 케이스의 문제이다.</p>
@@ -133,7 +128,7 @@
 <div class="math-block">\[\text{CE}(p_t)=-\log (p_t)\]</div>
 <div class="math-block">\[\text{FL}(p_t)=-(1-p_t)\log(p_t)\]</div>
 <ul><li>A에서 Cross Entropy:  \(p_t=0.1\), \(\text{CE}(0.1)=-\log(0.1)\approx2.3\)</li><li>A에서 Focal Loss: \(\text{FL}(0.1)=-(1-0.1)\log(0.1) \approx2.1\)</li><li>B에서 Cross Entropy:  \(p_t=0.9\), \(\text{CE}(0.9)=-\log(0.9)\approx0.1\)</li><li>B에서 Focal Loss: \(\text{FL}(0.9)=-(1-0.9)\log(0.9) \approx0.01\)</li><li>Hard 케이스 보다 <strong>Easy 케이스의 경우 weight가 더 많이 떨어짐을 통하여 기존에 문제가 되었던 Easy Negative 케이스에 의한 Loss가 누적되는 문제를 개선한다</strong>.</li></ul>
-<figure><img src="/assets/notion/focal-loss/74ad2827-c0f2-4499-8e7e-613b04af5800-web.webp" data-full="/assets/notion/focal-loss/74ad2827-c0f2-4499-8e7e-613b04af5800.png" alt="" loading="lazy" width="1776" height="1843" /></figure>
+<figure><img src="/assets/notion/focal-loss/74ad2827-c0f2-4499-8e7e-613b04af5800-web.webp" data-full="/assets/notion/focal-loss/74ad2827-c0f2-4499-8e7e-613b04af5800.png" alt="Example 부분의 그림" loading="lazy" width="1776" height="1843" /></figure>
 <h2 id="block-edd9276542174568a39c358dc86499e4">Conclusion</h2>
 <ul><li>Background과 같은 <code>Easy Negative</code> 케이스는 딥러닝 모델의 정확도가 높기 때문에 loss는 작다. 하지만 <code>Easy Negative</code> 케이스의 갯수가 많아서 loss값이 누적 되면 전체 loss 값은 커지게 됩니다.</li><li>반면 Foreground는 상대적으로 Hard 한 문제이고 따라서 loss 값은 크지만 갯수가 작기 때문에 일반적으로 Foreground 추정에 필요한 loss의 총합보다 Background에 사용된 loss의 총합이 커지는 문제가 발생한다.</li><li><code>Focal loss</code>는 <code>Cross Entropy</code>의 이러한 문제를 개선하고자 Cross Entropy에서 사용되는 모델의 예측 확률값\((p)\)이 큰 Easy 케이스에 대해서는 Loss를 크게 줄이고 확률값(\(p\))이 낮은 Hard 케이스는 Loss를 Easy 케이스 대비 덜 줄이는 역할을 한다.</li><li>기본적으로 <code>Cross Entropy</code>는 확률이 낮은 케이스에 페널티를 주는 역할만 하고 확률이 높은 케이스에 어떠한 보상도 주지 않지만 <code>Focal Loss</code>는 확률이(\(p\)) 높은 케이스에는 확률이(\(p\)) 낮은 케이스 보다 Loss를 더 크게 낮추는 보상을 준다는것이 차이점이다.</li></ul></div>
     <div class="share-bar" data-share>
@@ -165,7 +160,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

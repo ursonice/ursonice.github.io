@@ -17,7 +17,7 @@
 
     <title>ViT 논문리뷰 — Woojae Joo</title>
     <meta name="post-slug" content="vit-논문리뷰" />
-    <meta name="description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이 있" />
+    <meta name="description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="ViT 논문리뷰" />
-    <meta property="og:description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이 있" />
+    <meta property="og:description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=8736ffa4eef389de" />
     <meta property="article:published_time" content="2022-12-11T09:34:00.000Z" />
     <meta property="article:modified_time" content="2025-10-13T11:26:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ViT 논문리뷰" />
-    <meta name="twitter:description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이 있" />
+    <meta name="twitter:description" content="이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=8736ffa4eef389de" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ViT 논문리뷰","description":"이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이 있","image":"https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=8736ffa4eef389de","datePublished":"2022-12-11T09:34:00.000Z","dateModified":"2025-10-13T11:26:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ViT 논문리뷰","description":"이 장은 NLP에서 사용되던 Transformer에서 self-attention기반의 아키텍처가 Vision Task에 적용한 Vision Transformer에 대해 설명한다. 본 논문에서 ViT는 CNN보다 데이터셋의 갯수가 적을경우 Inductive Bias학습이 어려워 일반화가 어렵다는 단점이…","image":"https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=8736ffa4eef389de","datePublished":"2022-12-11T09:34:00.000Z","dateModified":"2025-10-13T11:26:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"ViT 논문리뷰","item":"https://ursonice.github.io/posts/vit-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,14 +45,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">본문으로 이동</a>
@@ -86,9 +83,7 @@
     </nav>
     <h1>ViT 논문리뷰</h1>
     <div class="article-meta">
-      <a class="meta-tag" href="/index.html?tag=vision%20transformer">#vision transformer</a>
-      <span class="dot"></span>
-      <span>작성 2022년 12월 11일</span><span class="dot"></span><span>수정 2025년 10월 13일</span>
+      <div class="meta-facts"><a class="meta-tag" href="/index.html?tag=vision%20transformer">#vision transformer</a><span>3분 분량</span><span>작성 2022년 12월 11일</span><span>수정 2025년 10월 13일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -108,7 +103,7 @@
 <p>ImageNet, CIFAR 10/100, Oxford-IIT Pets 데이터셋을 활용</p>
 <h2 id="block-3badcfaecd994e44be6e895f035a7570">Training</h2>
 <ol><li>이미지를 <strong>고정된 크기(e.g. 16x16)의</strong>Patch로 분리하고 Flatten을 통해 1-Dimension Vector로 나열한다.<ol><li>ViT-L/16 means the “Large” variant with 16×16 input patch size</li></ol></li><li>1-Dimension Vector에 위치 정보를 담고있는 Position Embedding과 클래스 분류를 위해 Bert에 사용된 CLS토큰처럼 해당 이미지의 class정보를 담고있는 classification Token을 더해준다.</li><li>2번에서 나온 각 vector들을 Transformer Encoder의 input으로 들어간다.</li><li>MLP Head로부터 class를 분류한다. (Fine-tuning시 MLP Head를 downstream task에 맞게 수정한다)</li></ol>
-<figure><img src="/assets/notion/vit-논문리뷰/665af4fe-6e76-4b2e-a961-64f6a079fc8b-web.webp" alt="" loading="lazy" width="1271" height="649" /></figure>
+<figure><img src="/assets/notion/vit-논문리뷰/665af4fe-6e76-4b2e-a961-64f6a079fc8b-web.webp" alt="Training 부분의 그림" loading="lazy" width="1271" height="649" /></figure>
 <h3 id="block-99a882c340c84ead995735a7874de42c">Training Parameter Details</h3>
 <ul><li>Adam Optimizer ( \(\beta_1=0.9, \beta_2 = 0.999)\)</li><li>Batch_size = 4096</li><li>Overfiting 억제를 위한 Weight Decay 적용</li></ul>
 <h2 id="block-1380fc73895c4958a19afb661f84823f">Fine-Tuning</h2>
@@ -119,17 +114,17 @@
 <h2 id="block-1935d65da34145eea9ab8247e7ae28a4">ViT 연구</h2>
 <p>ViT는 많은 양의 데이터셋에서 Pre-Train을 했을 때 잘 작동함을 아래 그래프로 보여주고 있다.</p>
 <ul><li>JFT-300M인 큰 데이터 셋으로 갈 수록 정확도가 상승함</li></ul>
-<figure><img src="/assets/notion/vit-논문리뷰/136e84ee-3d94-4310-8806-d5feaf41a846-web.webp" data-full="/assets/notion/vit-논문리뷰/136e84ee-3d94-4310-8806-d5feaf41a846.png" alt="" loading="lazy" width="1650" height="913" /></figure>
+<figure><img src="/assets/notion/vit-논문리뷰/136e84ee-3d94-4310-8806-d5feaf41a846-web.webp" data-full="/assets/notion/vit-논문리뷰/136e84ee-3d94-4310-8806-d5feaf41a846.png" alt="ViT 연구 부분의 그림" loading="lazy" width="1650" height="913" /></figure>
 <h4 id="block-80615ae08f904385ac30a4588a0eb48a">Figure 5</h4>
 <p>JFT-300M Dataset으로 Pre-Train 이후,  Transfer learning 성능평가를 수행함에 있어 각 모델의 performance 대비 pre-training cost를 평가</p>
 <ul><li>ResNet 7개, ViT 6개, Hybrid Architechure Model 5개의 모델을 평가</li><li>ViT는 ResNet보다 동일한 성능을 내기 위해  Computing Cost  두배이상 적다.</li><li>Hybrid Architechure Model 성능이 ViT를 능가하지만 ViT의 모델 크기가 커지면서 차이가 없어짐</li><li>ViT는 실험을 시도해본 range 내에서 saturated 되지 않았다.</li></ul>
-<figure><img src="/assets/notion/vit-논문리뷰/27dfa438-0582-4ce6-9f62-2a4905967249-web.webp" data-full="/assets/notion/vit-논문리뷰/27dfa438-0582-4ce6-9f62-2a4905967249.png" alt="" loading="lazy" width="1684" height="889" /></figure>
+<figure><img src="/assets/notion/vit-논문리뷰/27dfa438-0582-4ce6-9f62-2a4905967249-web.webp" data-full="/assets/notion/vit-논문리뷰/27dfa438-0582-4ce6-9f62-2a4905967249.png" alt="Figure 5 부분의 그림 1" loading="lazy" width="1684" height="889" /></figure>
 <p>아래 그림을 보면 Attention은 이미지의 Class정보와 관련있는 영역에 주의를 기울인다는 것을 확인함</p>
 <blockquote>We find that the model attends to image regions that are semantically relevant for classification.</blockquote>
-<figure><img src="/assets/notion/vit-논문리뷰/a8592098-d6eb-46aa-89f3-abccd9d84124-web.webp" alt="" loading="lazy" width="455" height="748" /></figure>
+<figure><img src="/assets/notion/vit-논문리뷰/a8592098-d6eb-46aa-89f3-abccd9d84124-web.webp" alt="Figure 5 부분의 그림 2" loading="lazy" width="455" height="748" /></figure>
 <h4 id="block-47a62791e5c741af9086cfc1df0c8d0e">Figure 7</h4>
 <ul><li>맨 왼쪽은 RGB값에 대한 Embedding을 초기화한 필터로 많은 데이터를 가지고 학습한다면 CNN Filter와 비슷한 기능을 보임</li><li>가운데는 각 이미지 patch들에 대해서 Position Embedding을 추가<ul><li>가까운 Patch간의 유사도가 높다 → Input Patch간의 공간정보가 잘 학습</li></ul></li><li>Layer가 깊어질 수록</li><li>맨 오른쪽은 네트워크가 이미지를 전체적인 정보를 얼마나 수용하는지를 보여줌<ul><li>Attention Distance는 CNN에서의<strong> </strong>receptive field size와 유사한 개념</li><li>층이 깊어질수록 Attention Distance가 증가<ul><li>정보를 global하게 integrate할 수 있는 능력을 모델이 실제로 사용하고 있음</li></ul></li></ul></li></ul>
-<figure><img src="/assets/notion/vit-논문리뷰/87780980-b5a4-4d90-b279-da8950ba746c-web.webp" data-full="/assets/notion/vit-논문리뷰/87780980-b5a4-4d90-b279-da8950ba746c.png" alt="" loading="lazy" width="1712" height="763" /></figure>
+<figure><img src="/assets/notion/vit-논문리뷰/87780980-b5a4-4d90-b279-da8950ba746c-web.webp" data-full="/assets/notion/vit-논문리뷰/87780980-b5a4-4d90-b279-da8950ba746c.png" alt="Figure 7 부분의 그림" loading="lazy" width="1712" height="763" /></figure>
 <h2 id="block-326e081b0fdd46e2b7aca68a64beb0e1">Self-Supervision</h2>
 <ul><li>NLP Task에서 수행되는 Self-supervision 학습 방법을 시도<ul><li>예를 들어, BERT는 Input을 Masking후, Masking 한 단어를 올바르게 예측하도록 학습(Self-Supervised Learning)</li></ul></li><li>Vision Self-Supervision 결과<ul><li>Smaller Model ViT-B/16은 79.9 % 정확도를 보여 우수함</li><li>하지만, Supervied Learning 방식보다 정확도가 4% 낮음</li></ul></li></ul>
 <h2 id="block-fec8d5d049ec46a8ad3b9ec1b74c9601">Conclusion</h2>
@@ -168,7 +163,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

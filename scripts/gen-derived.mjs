@@ -16,6 +16,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { SITE, xmlEsc, topicSlug, postUrl, assertPosts } from "./lib/shared.mjs";
 import { readingMinutes } from "./lib/reading-time.mjs";
+import { bodyLinkFixer } from "./lib/body-links.mjs";
+import { relatedPosts } from "./lib/related.mjs";
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
@@ -56,7 +58,7 @@ writeFileSync(
 );
 
 // --- Lightweight posts index ---
-const EXCERPT_CHARS = 1500; // enough for meaningful body search without shipping full posts
+const EXCERPT_CHARS = 600; // what the search shows until the full text has arrived
 
 const decodeEntities = (s) =>
   s
@@ -64,13 +66,18 @@ const decodeEntities = (s) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&quot;", '"')
     .replaceAll("&#39;", "'")
+    .replaceAll("&nbsp;", " ")
     .replaceAll("&amp;", "&");
 
-const excerpt = (html = "") =>
+const plainText = (html = "") =>
   decodeEntities(html.replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, EXCERPT_CHARS);
+    .trim();
+const fixLinks = bodyLinkFixer(posts); // file names instead of signed addresses
+const excerpt = (html) => plainText(fixLinks(html)).slice(0, EXCERPT_CHARS);
+
+const related = relatedPosts(posts);
+const position = new Map(posts.map((p, at) => [p.id, at]));
 
 const index = {
   site,
@@ -87,10 +94,20 @@ const index = {
     readingTime: readingMinutes(p.html), // posts synced earlier still hold a character count
     summary: p.summary,
     plain: excerpt(p.html),
+    related: related.get(p.id).map((q) => position.get(q.id)), // where they sit in this list
     ...(p.series ? { series: p.series, seriesOrder: p.seriesOrder ?? null } : {}),
   })),
 };
 writeFileSync("data/posts-index.json", `${JSON.stringify(index)}\n`);
+
+// --- Full text for the header search ---
+// Every post's whole body, by id. palette.js fetches it when search is opened, so the other
+// pages don't pay for it. Formulas are left out: nobody searches for LaTeX source.
+const withoutFormulas = (html = "") => html.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, " ");
+writeFileSync(
+  "data/search-text.json",
+  `${JSON.stringify(Object.fromEntries(posts.map((p) => [p.id, plainText(withoutFormulas(fixLinks(p.html)))])))}\n`,
+);
 
 console.log(
   `Derived: feed.xml (${Math.min(30, posts.length)} items), sitemap.xml (${posts.length + 3 + topicSlugs.length} urls), data/posts-index.json (${index.posts.length} posts)`,

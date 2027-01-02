@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
   </head>
   <body>
     <a class="skip-link" href="#topic">본문으로 이동</a>
@@ -41,50 +41,54 @@
     </header>
     <main class="section shell" id="topic">
       <div class="section-heading">
-        <p class="eyebrow"><a href="/#topics">← Topics</a></p>
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="/">홈</a>
+          <span class="bc-sep" aria-hidden="true">›</span>
+          <a href="/#topics">주제</a>
+        </nav>
         <h1>Reinforcement Learning</h1>
-        <p>7 notes</p>
+        <p>글 7개</p>
       </div>
       <div class="post-grid">
           <a class="post-card" href="https://ursonice.github.io/posts/ppo%EC%9D%98-%ED%8F%89%EA%B7%A0%EA%B3%BC-%EB%B6%84%EC%82%B0-%ED%95%B4%EC%84%9D/">
-            <h3>PPO의 평균과 분산 해석</h3>
-            <p>학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. LCLIP = Eₜ [ min( rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ) ] 여기서 가장 중요한 정의가 … 이다. 즉, rₜ&gt;1 이면 … 이므로 현재 pol</p>
+            <h2>PPO의 평균과 분산 해석</h2>
+            <p>학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. LCLIP = Eₜ [ min( rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ) ] 여기서 가장 중요한 정의가 … 이다. 즉, rₜ&gt;1 이면 … 이므로 현재…</p>
             <div class="post-footer"><span>2026년 9월 30일</span><span>5분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/2%EC%B0%A8%EC%8B%9C-average-reward/">
-            <h3>[2차시] Average Reward</h3>
-            <p>지금까지는 정책이 만들어내는 마르코프 체인을 장기적인 관점에서 분석하기 위한 이론적 기반을 살펴보았다. 정상분포와 에르고딕 성질을 통해, 정책을 충분히 오래 수행하면 각 상태를 얼마나 자주 방문하는지를 하나의 확률분포로 표현할 수 있음을 확인하였다. 그러나 상태를 얼마나 자주 방문하는지만으로는 정책의 성</p>
+            <h2>[2차시] Average Reward</h2>
+            <p>지금까지는 정책이 만들어내는 마르코프 체인을 장기적인 관점에서 분석하기 위한 이론적 기반을 살펴보았다. 정상분포와 에르고딕 성질을 통해, 정책을 충분히 오래 수행하면 각 상태를 얼마나 자주 방문하는지를 하나의 확률분포로 표현할 수 있음을 확인하였다. 그러나 상태를 얼마나 자주 방문하는지만으로는 정책의…</p>
             <div class="post-footer"><span>2026년 7월 14일</span><span>10분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/3%EC%B0%A8%EC%8B%9C-markov-decision-process/">
-            <h3>[3차시] Markov Decision Process</h3>
-            <p>평균보상에는 한계가 있었다. 에르고딕성이라는 강한 조건이 필요하고, 종료 상태가 존재하는 문제에서는 종료 이전의에 받은 보상이 무한한 시간 속에서 영향력이 점차 사라진다. 결국 보상을 '얼마나' 받았는지뿐 아니라 '언제' 받았는지까지 반영하는 새로운 평가 방식이 필요하다. 이번 시간에는 이 요구를 만족하</p>
+            <h2>[3차시] Markov Decision Process</h2>
+            <p>평균보상에는 한계가 있었다. 에르고딕성이라는 강한 조건이 필요하고, 종료 상태가 존재하는 문제에서는 종료 이전의에 받은 보상이 무한한 시간 속에서 영향력이 점차 사라진다. 결국 보상을 '얼마나' 받았는지뿐 아니라 '언제' 받았는지까지 반영하는 새로운 평가 방식이 필요하다. 이번 시간에는 이 요구를…</p>
             <div class="post-footer"><span>2026년 7월 14일</span><span>21분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/1%EC%B0%A8%EC%8B%9C-markov-process/">
-            <h3>[1차시] Markov process</h3>
-            <p>강화학습의 목표는 “현재 상황에서 어떤 행동을 해야 미래에 더 좋은 결과를 얻을 수 있는가?” 이라고 볼 수 있다. 이 질문을 다루려면 먼저 시간에 따라 상태가 어떻게 변할지를 표현해야 한다. 하지만 미래의 상태는 정확히 정해져 있지 않고 확률적으로 변한다.(예를 들어 로봇이 앞으로 가려고 해도 바닥의</p>
+            <h2>[1차시] Markov process</h2>
+            <p>강화학습의 목표는 “현재 상황에서 어떤 행동을 해야 미래에 더 좋은 결과를 얻을 수 있는가?” 이라고 볼 수 있다. 이 질문을 다루려면 먼저 시간에 따라 상태가 어떻게 변할지를 표현해야 한다. 하지만 미래의 상태는 정확히 정해져 있지 않고 확률적으로 변한다.(예를 들어 로봇이 앞으로 가려고 해도 바닥의…</p>
             <div class="post-footer"><span>2026년 7월 13일</span><span>19분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/trpo-trust-region-policy-optimizer/">
-            <h3>TRPO - Trust Region Policy Optimizer</h3>
-            <p>기존 DDPG는 성능의 단조개선(Monotonic Improvement)가 이론적으로 보장되지 않았다.(목적함수 J(θ))가 매 iteration마다 증가한다는 보장이 없다.) 왜냐하면 Actor( μ)가 Ciritic(Q 함수)의 gradient를 따라가도록 학습하는데 critic 자체도 학습중이라 부</p>
+            <h2>TRPO - Trust Region Policy Optimizer</h2>
+            <p>기존 DDPG는 성능의 단조개선(Monotonic Improvement)가 이론적으로 보장되지 않았다.(목적함수 J(θ))가 매 iteration마다 증가한다는 보장이 없다.) 왜냐하면 Actor( μ)가 Ciritic(Q 함수)의 gradient를 따라가도록 학습하는데 critic 자체도 학습중이라…</p>
             <div class="post-footer"><span>2026년 5월 11일</span><span>3분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/ppo/">
-            <h3>PPO</h3>
-            <p>💡목표: PPO(Proximal Policy Optimization)를 논문(academic paper) 흐름(문제정의 → 방법 → 분석/실험 → 결론)으로 정리한다. 이전에 배운 TPRO는 정책의 단조 향상(Monotonic Improvement)을 이론적으로 보장한다는 강한 장점을 얻는 대가로 Tru</p>
+            <h2>PPO</h2>
+            <p>PPO(Proximal Policy Optimization)를 논문(academic paper) 흐름(문제정의 → 방법 → 분석/실험 → 결론)으로 정리한다. 이전에 배운 TPRO는 정책의 단조 향상(Monotonic Improvement)을 이론적으로 보장한다는 강한 장점을 얻는 대가로 Trust…</p>
             <div class="post-footer"><span>2026년 5월 11일</span><span>3분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/rl-dqn%EC%9D%98-action-space-%ED%95%9C%EA%B3%84/">
-            <h3>[RL] DQN의 Action Space 한계</h3>
-            <p>로봇이 잘 걸어가도록 하기 위해 DQN모델을 사용한다 해보자. 총 4개의 관절이 있고 각 관절은 (-90, 0, 90) 3개의 값 중 하나를 가질 수 있다. 이 경우 각 관절 당 3가지의 값을 가질 수 있으니 관절이 4개 임으로 3x3x3x3 = 81개의 조합이 만들어진다. 넘어지기 직전상태인 St에 대</p>
+            <h2>[RL] DQN의 Action Space 한계</h2>
+            <p>로봇이 잘 걸어가도록 하기 위해 DQN모델을 사용한다 해보자. 총 4개의 관절이 있고 각 관절은 (-90, 0, 90) 3개의 값 중 하나를 가질 수 있다. 이 경우 각 관절 당 3가지의 값을 가질 수 있으니 관절이 4개 임으로 3x3x3x3 = 81개의 조합이 만들어진다. 넘어지기 직전상태인 St에…</p>
             <div class="post-footer"><span>2026년 4월 17일</span><span>1분 분량</span></div>
           </a>
       </div>
     </main>
     <footer class="site-footer"><div class="footer-inner"><p>© <span data-year></span> Woojae Joo · ursonice</p><div class="footer-links"><a href="/">← Blog</a></div></div></footer>
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

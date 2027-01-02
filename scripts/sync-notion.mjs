@@ -171,10 +171,10 @@ const tagsFromPage = (page) => {
 };
 
 // A summary written in Notion wins; otherwise it is derived from the post body.
-const summaryFromPage = (page, html) => {
+const summaryFromPage = (page, html, category) => {
   const prop = propertyValue(page.properties, SUMMARY_PROP);
   const written = prop?.type === "rich_text" ? textFromRich(prop.rich_text) : prop?.type === "title" ? textFromRich(prop.title) : "";
-  return written.trim() || summaryFromHtml(html);
+  return written.trim() || summaryFromHtml(html, category);
 };
 
 // NFKC (composed) keeps Korean as whole syllables. The old NFKD form emitted
@@ -321,6 +321,58 @@ const downloadImage = async (url, pageSlug, blockId) => {
   await writeFile(output, Buffer.from(await response.arrayBuffer()));
   return output;
 };
+
+// Files attached to a post. Notion signs their address for one hour, so a small file is
+// copied next to the images and linked from there; a large one is only named.
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
+const sizeText = (bytes) =>
+  bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(1)}GB`
+  : bytes >= 1024 ** 2 ? `${(bytes / 1024 ** 2).toFixed(1)}MB`
+  : `${Math.max(1, Math.round(bytes / 1024))}KB`;
+const fileNote = (name, why) => `<p><span class="file-note">${escapeHtml(name)} <small>${why}</small></span></p>`;
+
+const renderUpload = async (value, pageSlug, blockId) => {
+  const url = value.file.url;
+  const fromUrl = decodeURIComponent(new URL(url).pathname.split("/").pop() || "");
+  const fileName = (value.name || fromUrl || "file").normalize("NFC");
+  const label = textFromRich(value.caption || []) || fileName;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // Stop reading at the limit, whatever size the server announced: one of the files is a
+    // disk image of several GB.
+    const announced = Number(response.headers.get("content-length")) || 0;
+    const chunks = [];
+    let size = 0;
+    if (announced <= MAX_FILE_BYTES) {
+      for await (const chunk of response.body) {
+        chunks.push(chunk);
+        size += chunk.length;
+        if (size > MAX_FILE_BYTES) break; // leaving the loop cancels the download
+      }
+    } else {
+      await response.body.cancel();
+    }
+    if (Math.max(size, announced) > MAX_FILE_BYTES) {
+      const known = announced > MAX_FILE_BYTES ? `(${sizeText(announced)})` : "";
+      return fileNote(label, `용량이 커서${known} 블로그에서는 내려받을 수 없음`);
+    }
+    const data = Buffer.concat(chunks);
+    const ext = fileName.match(/\.([a-z0-9]{1,10})$/i)?.[1].toLowerCase() || "bin";
+    const output = `${ASSET_DIR}/${pageSlug}/${blockId.replace(/[^a-zA-Z0-9-]/g, "")}.${ext}`;
+    await mkdir(dirname(output), { recursive: true });
+    await writeFile(output, data);
+    return `<p><a class="file-link" href="${escapeHtml(output)}" download="${escapeHtml(fileName)}">${escapeHtml(label)}</a> <small class="file-size">${sizeText(data.length)}</small></p>`;
+  } catch (error) {
+    // No address in the output: it changes every time and would cause a commit per sync.
+    console.warn(`file skipped (${blockId}): ${error.message}`);
+    return fileNote(label, "내려받을 수 없는 첨부 파일").replace('class="file-note"', `class="file-note" ${RETRY_FILE}`);
+  }
+};
+
+// Posts whose files still have to be copied: synced before this existed, or the copy failed.
+const RETRY_FILE = "data-retry-file";
+const needsFiles = (html = "") => html.includes('href="https://prod-files-secure') || html.includes(RETRY_FILE);
 
 const childrenOf = async (blockId) => {
   const children = [];
@@ -495,7 +547,11 @@ const renderBlocks = async (blockId, context, depth = 0) => {
       case "video":
       case "file":
       case "pdf": {
-        const src = value.external?.url || value.file?.url;
+        if (value.file?.url) {
+          html.push(await renderUpload(value, context.pageSlug, block.id));
+          break;
+        }
+        const src = value.external?.url;
         if (src) {
           const label = textFromRich(value.caption || []) || src;
           html.push(`<p><a href="${escapeHtml(src)}" target="_blank" rel="noreferrer">${escapeHtml(label)}</a></p>`);
@@ -538,18 +594,21 @@ const queryDataSource = async (source, cache) => {
 
         // Incremental: reuse the cached post if Notion's last edit hasn't changed.
         const cached = cache.get(page.id);
-        if (cached && !FORCE_FULL && cached.updated === page.last_edited_time) {
+        const unchanged = cached?.updated === page.last_edited_time;
+        if (unchanged && !FORCE_FULL && !needsFiles(cached.html)) {
           stats.reused += 1;
           // The summary is cheap and derived, so recompute it: rule changes then reach
           // already-synced posts without a full re-render.
-          posts.push({ ...cached, summary: summaryFromPage(page, cached.html) });
+          posts.push({ ...cached, summary: summaryFromPage(page, cached.html, cached.category) });
           continue;
         }
         stats.rendered += 1;
 
         const rawTitle = titleFromPage(page).trim();
         const title = rawTitle === "Untitled" ? "" : rawTitle;
-        const pageSlug = slugFromPage(page, title);
+        // An unedited post keeps its address (older ones were cut differently): comments and
+        // view counts hang on it.
+        const pageSlug = (unchanged && cached.slug) || slugFromPage(page, title);
         currentPageId = page.id;
         const rendered = await renderBlocks(page.id, { pageSlug });
 
@@ -563,7 +622,7 @@ const queryDataSource = async (source, cache) => {
 
         const tags = tagsFromPage(page);
         const category = source.name || textFromRich(sourceMeta.title || []) || "Notes";
-        const summary = summaryFromPage(page, rendered.html);
+        const summary = summaryFromPage(page, rendered.html, category);
 
         const series = seriesFromPage(page);
         posts.push({

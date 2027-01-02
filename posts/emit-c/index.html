@@ -17,7 +17,7 @@
 
     <title>Emit C — Woojae Joo</title>
     <meta name="post-slug" content="emit-c" />
-    <meta name="description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO" />
+    <meta name="description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/emit-c/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Emit C" />
-    <meta property="og:description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO" />
+    <meta property="og:description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/emit-c/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/emit-c/og.png?v=04c4af19e350699c" />
     <meta property="article:published_time" content="2022-12-29T04:50:00.000Z" />
     <meta property="article:modified_time" content="2023-06-14T09:44:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Emit C" />
-    <meta name="twitter:description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO" />
+    <meta name="twitter:description" content="MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/emit-c/og.png?v=04c4af19e350699c" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Emit C","description":"MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO","image":"https://ursonice.github.io/posts/emit-c/og.png?v=04c4af19e350699c","datePublished":"2022-12-29T04:50:00.000Z","dateModified":"2023-06-14T09:44:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/emit-c/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Emit C","description":"MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO…","image":"https://ursonice.github.io/posts/emit-c/og.png?v=04c4af19e350699c","datePublished":"2022-12-29T04:50:00.000Z","dateModified":"2023-06-14T09:44:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/emit-c/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"ONNX-MLIR","item":"https://ursonice.github.io/topics/onnx-mlir/"},{"@type":"ListItem","position":3,"name":"Emit C","item":"https://ursonice.github.io/posts/emit-c/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,11 +45,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
@@ -86,9 +82,7 @@
     </nav>
     <h1>Emit C</h1>
     <div class="article-meta">
-      <a class="meta-tag" href="/index.html?tag=MLIR">#MLIR</a>
-      <span class="dot"></span>
-      <span>작성 2022년 12월 29일</span><span class="dot"></span><span>수정 2023년 6월 14일</span>
+      <div class="meta-facts"><a class="meta-tag" href="/index.html?tag=MLIR">#MLIR</a><span>2분 분량</span><span>작성 2022년 12월 29일</span><span>수정 2023년 6월 14일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -104,7 +98,7 @@
 <ol><li><a href="#block-89cfd9ad5e9e4775a54edc456c1045a8">사전작업</a> </li><li><a href="#block-5d56099f72524abc94bf61cba5251b11">Git에서 가져오기</a> </li><li><a href="#block-b6805c2e4de1480cb42d4be34b2ccd22">빌드하기</a> </li><li><a href="#block-844b5f3c0f004efd942cc0796557347a">MobileNet 가져오기</a> </li><li><a href="#block-e762f503f75b446f8b427e3253d811a1">Saved Model pb 가져오기</a> </li></ol>
 <h2 id="block-89cfd9ad5e9e4775a54edc456c1045a8">사전작업</h2>
 <p>LLVM Project가 사전에 빌드되어있어야 한다.</p>
-<ul><li><strong><a href="/5fac9603db3e483092ed72350152ac12#be9ae73f8d3c496395382a0fdd8a072c" target="_blank" rel="noreferrer">LLVM Project 빌드는 방법</a></strong></li></ul>
+<ul><li><strong><a href="/posts/onnx-mlir-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C/#block-be9ae73f8d3c496395382a0fdd8a072c">LLVM Project 빌드는 방법</a></strong></li></ul>
 <p>ONNX-MLIR 설치부분까지는 작업할 필요없으니 그 전까지만 빌드하자.</p>
 <h3 id="block-5d56099f72524abc94bf61cba5251b11">Git에서 가져오기</h3>
 <pre data-lang="shell"><code class="language-bash">git clone https://github.com/iml130/mlir-emitc.git
@@ -161,7 +155,7 @@ python3 get_mobilenet_v2.py --output-file model_saved</code></pre>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

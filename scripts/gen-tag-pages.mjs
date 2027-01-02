@@ -22,7 +22,7 @@ posts.forEach((p) => {
 // No topic label: the page's title already says it.
 const card = (p) => `
           <a class="post-card" href="${postUrl(p)}">
-            <h3>${esc(p.title)}</h3>
+            <h2>${esc(p.title)}</h2>
             <p>${esc(p.summary || "노션에서 가져온 공부 기록입니다.")}</p>
             <div class="post-footer"><span>${fmtDate(p.created || p.updated)}</span><span>${readingMinutes(p.html)}분 분량</span></div>
           </a>`;
@@ -74,9 +74,13 @@ const page = (cat, list) => {
     </header>
     <main class="section shell" id="topic">
       <div class="section-heading">
-        <p class="eyebrow"><a href="/#topics">← Topics</a></p>
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="/">홈</a>
+          <span class="bc-sep" aria-hidden="true">›</span>
+          <a href="/#topics">주제</a>
+        </nav>
         <h1>${esc(cat)}</h1>
-        <p>${list.length} notes</p>
+        <p>글 ${list.length}개</p>
       </div>
       <div class="post-grid">${sorted.map(card).join("")}
       </div>

@@ -149,6 +149,7 @@ const linkOwnToc = (headings) => {
   const at = headings.findIndex(isOwnToc);
   if (at < 0) return;
   const after = headings.slice(at + 1);
+  const sections = headings.filter((heading) => !isOwnToc(heading)); // some lists follow the intro
   const used = new Set();
   for (let el = headings[at].nextElementSibling; el && !after.includes(el); el = el.nextElementSibling) {
     el.querySelectorAll("li").forEach((li) => {
@@ -160,10 +161,12 @@ const linkOwnToc = (headings) => {
         used.add(works);
         return;
       }
-      const target = headingFor(own.map((node) => node.textContent).join(""), after, used);
+      const target = headingFor(own.map((node) => node.textContent).join(""), sections, used);
       if (target) used.add(target);
-      if (old && target) old.setAttribute("href", `#${target.id}`);
-      else if (old) old.replaceWith(...old.childNodes); // its section was deleted in Notion
+      if (old && target) {
+        old.setAttribute("href", `#${target.id}`);
+        old.removeAttribute("target"); // same page, so no new tab
+      } else if (old) old.replaceWith(...old.childNodes); // its section was deleted in Notion
       if (old || !target) return;
       const link = document.createElement("a");
       link.href = `#${target.id}`;
@@ -311,6 +314,15 @@ const buildToc = () => {
     current = now;
     if (now) keepInView(now.link);
   };
+  // The floating button sits on top of the text, so it steps aside while the reader moves
+  // down the page and comes back as soon as they scroll up.
+  let lastY = window.scrollY;
+  const stepAside = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    tocFab.classList.toggle("is-away", y > lastY && y > 120);
+    lastY = y;
+  };
   let queued = false;
   const queue = () => {
     if (queued) return;
@@ -318,6 +330,7 @@ const buildToc = () => {
     requestAnimationFrame(() => {
       queued = false;
       mark();
+      stepAside();
     });
   };
   window.addEventListener("scroll", queue, { passive: true });
@@ -401,14 +414,19 @@ const typesetMath = () => {
   if (!el) return;
   // The TOC copies each heading's raw text, so its \(…\) needs typesetting as well.
   const targets = [el, ...document.querySelectorAll("[data-article-side] a, .toc-drawer-links a")];
+  // Posts without formulas don't load KaTeX at all (gen-post-pages.mjs).
+  if (!targets.some((target) => /\\[([]/.test(target.textContent))) return;
   const run = () => {
     targets.forEach((target) =>
       window.renderMathInElement?.(target, {
         delimiters: [
           { left: "\\[", right: "\\]", display: true },
+          { left: "$$", right: "$$", display: false }, // typed as text in Notion, mid-sentence
           { left: "\\(", right: "\\)", display: false },
         ],
         throwOnError: false,
+        // KaTeX can't hang an index on a bare space: "\\!_{6}" → "\\!{}_{6}", which looks the same.
+        preProcess: (tex) => tex.replace(/(\\[!,;:])\s*([_^])/g, "$1{}$2"),
       }),
     );
     numberEquations(el);
@@ -473,7 +491,7 @@ const decorateCodeBlocks = () => {
 
     const head = document.createElement("div");
     head.className = "code-head";
-    head.innerHTML = `<span class="code-dots"><i></i><i></i><i></i></span><span class="code-lang">${lang}</span>`;
+    head.innerHTML = `<span class="code-lang">${lang}</span>`;
 
     const copy = document.createElement("button");
     copy.type = "button";
@@ -497,6 +515,9 @@ const decorateCodeBlocks = () => {
 
     const scroll = document.createElement("div");
     scroll.className = "code-scroll";
+    scroll.tabIndex = 0; // long lines can be scrolled with the arrow keys
+    scroll.setAttribute("role", "group");
+    scroll.setAttribute("aria-label", "코드");
 
     pre.replaceWith(block);
     scroll.append(gutter, pre);
@@ -648,19 +669,43 @@ const initLightbox = () => {
     overlay = document.createElement("div");
     overlay.className = "lightbox";
     overlay.innerHTML = '<img alt="" />';
-    overlay.addEventListener("click", () => overlay.classList.remove("is-open"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") overlay.classList.remove("is-open");
-    });
+    overlay.tabIndex = -1;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "크게 본 그림");
     document.body.appendChild(overlay);
   }
   const big = overlay.querySelector("img");
   let wanted = "";
+  let opener = null;
+  const close = () => {
+    if (!overlay.classList.contains("is-open")) return;
+    overlay.classList.remove("is-open");
+    opener?.focus({ preventScroll: true });
+  };
+  overlay.addEventListener("click", close);
+  overlay.addEventListener("keydown", (e) => {
+    if (!["Escape", "Enter", " ", "Tab"].includes(e.key)) return;
+    e.preventDefault(); // Tab: the page behind is covered
+    if (e.key !== "Tab") close();
+  });
   imgs.forEach((img) => {
     img.classList.add("zoomable");
+    // Reachable without a mouse: Tab to the image, Enter to enlarge, Esc to go back.
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `${img.alt || "그림"}, 크게 보기`);
+    img.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      img.click();
+    });
     img.addEventListener("click", () => {
+      opener = img;
       big.src = wanted = img.currentSrc || img.src;
+      big.alt = img.alt;
       overlay.classList.add("is-open");
+      overlay.focus({ preventScroll: true });
       // The page shows a screen-sized copy (scripts/shrink-images.mjs); swap in the
       // original once it has arrived, unless another image was opened meanwhile.
       const full = img.dataset.full;
@@ -874,17 +919,26 @@ const initKakaoShare = (bar, payload) => {
     });
   };
   if (window.Kakao) return ready();
-  const s = document.createElement("script");
-  s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
-  s.onload = ready;
-  document.head.appendChild(s);
+  // Only readers who get near the end of the post need Kakao's script.
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      const s = document.createElement("script");
+      s.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
+      s.onload = ready;
+      document.head.appendChild(s);
+    },
+    { rootMargin: "1200px" },
+  );
+  near.observe(bar);
 };
 
 // "조회 N" view count (requires VIEW_COUNTER_URL). Counts once per browser session per post.
 const initViewCount = (post) => {
   if (!VIEW_COUNTER_URL) return;
-  const meta = $(".article-meta");
-  if (!meta) return;
+  const facts = $(".meta-facts");
+  if (!facts) return;
   const slug = (post.slug || "").normalize("NFC");
   const key = `viewed:${slug}`;
   const hit = sessionStorage.getItem(key) ? "0" : "1";
@@ -892,18 +946,9 @@ const initViewCount = (post) => {
     .then((r) => r.json())
     .then((d) => {
       if (typeof d.count !== "number") return;
-      const dot = document.createElement("span");
-      dot.className = "dot";
       const span = document.createElement("span");
       span.textContent = `조회 ${d.count.toLocaleString()}`;
-      // Keep views with the date, left of the font-size control.
-      const rs = meta.querySelector(".reading-size");
-      if (rs) {
-        meta.insertBefore(dot, rs);
-        meta.insertBefore(span, rs);
-      } else {
-        meta.append(dot, span);
-      }
+      facts.append(span);
       if (hit === "1") sessionStorage.setItem(key, "1");
     })
     .catch(() => {});
@@ -925,53 +970,6 @@ const initReadingSize = () => {
   });
 };
 
-// Words worth comparing: "MobileNetV2" → mobilenetv2, mobilenet; "1차시" → 차시; "분포를" → 분포.
-// Bare numbers, single letters and words that only name the kind of post are left out.
-const PLAIN_WORDS = new Set(
-  "논문리뷰 논문 리뷰 코드리뷰 코드 분석 번역 정리 이해 사용 방법 사용방법 대한 대해 통해 위해 있다 한다 study ml the of for to with and in on from via is are what how using by an as".split(" "),
-);
-const topicWords = (text) => {
-  const words = new Set();
-  for (const w of (text || "").normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) {
-    const stem = w.replace(/^\d+|v?\d+$/g, "").replace(/([가-힣]{2,})(?:에서|으로|[은는이가을를의에로와과도])$/, "$1");
-    for (const v of [w, stem]) if (v.length > 1 && !/^\d+$/.test(v) && !PLAIN_WORDS.has(v)) words.add(v);
-  }
-  return words;
-};
-
-// The posts closest to this one: rare words shared in the title count most, then in the summary
-// and opening text, then same category, shared tags and how near in time they were written.
-const closestPosts = (post, all, skip, count = 3) => {
-  const docs = all.map((p) => ({
-    p,
-    title: topicWords(p.title),
-    text: topicWords([p.title, ...(p.tags || []), (p.plain || p.summary || "").slice(0, 600)].join(" ")),
-  }));
-  const seenIn = new Map();
-  docs.forEach((d) => d.text.forEach((w) => seenIn.set(w, (seenIn.get(w) || 0) + 1)));
-  const rarity = (w) => Math.log(docs.length / (seenIn.get(w) || 1)) ** 2;
-  const sum = (words) => [...words].reduce((n, w) => n + rarity(w), 0) || 1;
-  const overlap = (a, b) => sum([...a].filter((w) => b.has(w))) / Math.sqrt(sum(a) * sum(b));
-
-  const me = docs.find((d) => d.p.id === post.id);
-  if (!me) return [];
-  const time = (p) => +new Date(p.created || p.updated);
-  return docs
-    .filter((d) => d !== me && !skip.includes(d.p))
-    .map((d) => {
-      const days = Math.abs(time(d.p) - time(post)) / 864e5;
-      const score =
-        2 * overlap(me.title, d.title) +
-        overlap(me.text, d.text) +
-        (d.p.category === post.category ? 0.4 : 0) +
-        0.25 / (1 + days / 30);
-      return { p: d.p, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, count)
-    .map((d) => d.p);
-};
-
 // Related posts + previous/next navigation at the end of a post.
 const renderPostNav = (post, all) => {
   const main = $(".article-shell");
@@ -984,7 +982,8 @@ const renderPostNav = (post, all) => {
   const older = i >= 0 && i < byCreated.length - 1 ? byCreated[i + 1] : null;
 
   // The previous/next links sit right below, so those two posts are not repeated here.
-  const related = closestPosts(post, all, [newer, older]);
+  // Chosen when the pages are generated (scripts/lib/related.mjs), as positions in this list.
+  const related = (post.related || []).map((at) => all[at]).filter(Boolean);
 
   const href = (p) => `/posts/${encodeURIComponent((p.slug || "").normalize("NFC"))}/`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1067,7 +1066,7 @@ const renderPost = (post) => {
     const updated = formatDate(post.updated);
     const dateMeta =
       created && updated && created !== updated
-        ? `<span>작성 ${created}</span><span class="dot"></span><span>수정 ${updated}</span>`
+        ? `<span>작성 ${created}</span><span>수정 ${updated}</span>`
         : `<span>작성 ${created || updated}</span>`;
 
     article.innerHTML = `
@@ -1078,11 +1077,9 @@ const renderPost = (post) => {
       </nav>
       <h1>${escapeHtml(post.title)}</h1>
       <div class="article-meta">
-        ${(post.tags || [])
+        <div class="meta-facts">${(post.tags || [])
           .map((tag) => `<a class="meta-tag" href="/index.html?tag=${encodeURIComponent(tag)}">#${escapeHtml(tag)}</a>`)
-          .join("")}
-        ${(post.tags || []).length ? '<span class="dot"></span>' : ""}
-        ${dateMeta}
+          .join("")}${dateMeta}</div>
         <span class="reading-size" role="group" aria-label="글자 크기">
           <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
           <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -1183,6 +1180,31 @@ const hydratePrerendered = (slug) => {
   initBackToTop();
 };
 
+// Arriving at /posts/…/#section: the browser scrolls there before the code boxes, formulas
+// and fonts take their final size, which leaves the section too low or too high. Line it up
+// again until the page has settled or the reader takes over.
+const settleOnHash = () => {
+  const arrival = performance.getEntriesByType("navigation")[0]?.type;
+  if (location.hash.length < 2 || arrival !== "navigate") return; // back and reload keep their place
+  let target = null;
+  try {
+    target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch {
+    // a malformed address: stay at the top
+  }
+  const content = $(".article-content");
+  if (!target || !content?.contains(target)) return;
+  openTogglesAround(target);
+  const align = () => target.scrollIntoView({ behavior: "instant", block: "start" });
+  const watch = new ResizeObserver(align);
+  const stop = () => watch.disconnect();
+  watch.observe(content);
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) =>
+    window.addEventListener(type, stop, { once: true, passive: true }),
+  );
+  setTimeout(stop, 4000);
+};
+
 const init = async () => {
   // Slug from the static per-post page's <meta name="post-slug"> (pretty /posts/<slug>/ URLs),
   // falling back to ?slug= (the post.html SPA). Normalize to NFC so Korean slugs always match.
@@ -1229,6 +1251,7 @@ const init = async () => {
       renderMissing();
     }
   }
+  settleOnHash();
 };
 
 init();

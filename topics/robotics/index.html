@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
   </head>
   <body>
     <a class="skip-link" href="#topic">본문으로 이동</a>
@@ -41,25 +41,29 @@
     </header>
     <main class="section shell" id="topic">
       <div class="section-heading">
-        <p class="eyebrow"><a href="/#topics">← Topics</a></p>
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="/">홈</a>
+          <span class="bc-sep" aria-hidden="true">›</span>
+          <a href="/#topics">주제</a>
+        </nav>
         <h1>Robotics</h1>
-        <p>2 notes</p>
+        <p>글 2개</p>
       </div>
       <div class="post-grid">
           <a class="post-card" href="https://ursonice.github.io/posts/z-transform/">
-            <h3>Z-transform</h3>
-            <p>연속 시스템은 변화율에 대한 관계식을 나타내는 미분방정식으로 표현되었다. 이산에서 &quot;변화율&quot;에 해당되는 가장 작은 간격이 1스텝이므로, 변화를 표현하는 최소 단위는 현재 값과 한 스텝 전 값의 차이, 즉 차분 y[n] - y[n-1] 이다. 미분이 차분으로 대체되므로, 시스템은 현재와 과거 값들 사이의</p>
+            <h2>Z-transform</h2>
+            <p>연속 시스템은 변화율에 대한 관계식을 나타내는 미분방정식으로 표현되었다. 이산에서 &quot;변화율&quot;에 해당되는 가장 작은 간격이 1스텝이므로, 변화를 표현하는 최소 단위는 현재 값과 한 스텝 전 값의 차이, 즉 차분 y[n] - y[n-1] 이다. 미분이 차분으로 대체되므로, 시스템은 현재와 과거 값들 사이의…</p>
             <div class="post-footer"><span>2026년 7월 5일</span><span>2분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/pole%EC%9D%B4-%EC%8B%9C%EA%B0%84%EC%98%81%EC%97%AD%EC%97%90%EC%84%9C-%EB%AF%B8%EC%B9%98%EB%8A%94-%EC%98%81%ED%96%A5/">
-            <h3>Pole이 시간영역에서 미치는 영향</h3>
-            <p>시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때 지</p>
+            <h2>Pole이 시간영역에서 미치는 영향</h2>
+            <p>시스템은 일반적으로 미분방정식으로 기술된다. … 이 미분방정식은 … 항의 상수배 합이 모든 t에서 0이여야 한다. 상수배 합으로 항들이 서로 지워지려면, 항들이 같은 종류의 함수여야 한다. 그런데 …는 y의 미분임으로 y와 그 미분들이 같은 종류이려면 → 미분해도 꼴이 안 변하는 함수여야 한다. 이때…</p>
             <div class="post-footer"><span>2026년 7월 5일</span><span>3분 분량</span></div>
           </a>
       </div>
     </main>
     <footer class="site-footer"><div class="footer-inner"><p>© <span data-year></span> Woojae Joo · ursonice</p><div class="footer-links"><a href="/">← Blog</a></div></div></footer>
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

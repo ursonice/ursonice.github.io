@@ -17,7 +17,7 @@
 
     <title>Swin Transformer 코드리뷰 — Woojae Joo</title>
     <meta name="post-slug" content="swin-transformer-코드리뷰" />
-    <meta name="description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear" />
+    <meta name="description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Swin Transformer 코드리뷰" />
-    <meta property="og:description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear" />
+    <meta property="og:description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/og.png?v=911a1562527bad6d" />
     <meta property="article:published_time" content="2022-12-19T04:36:00.000Z" />
     <meta property="article:modified_time" content="2024-11-21T03:55:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Swin Transformer 코드리뷰" />
-    <meta name="twitter:description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear" />
+    <meta name="twitter:description" content="이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/og.png?v=911a1562527bad6d" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Swin Transformer 코드리뷰","description":"이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm & Avgpool & Flatten → nn.Linear","image":"https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/og.png?v=911a1562527bad6d","datePublished":"2022-12-19T04:36:00.000Z","dateModified":"2024-11-21T03:55:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Swin Transformer 코드리뷰","description":"이 장은 Microsoft사의 Swin Transformer의 코드에 대해 설명한다. forward 함수 부분의 코드를 보면 다음과 같다. PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm & Avgpool & Flatten → nn.Linear…","image":"https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/og.png?v=911a1562527bad6d","datePublished":"2022-12-19T04:36:00.000Z","dateModified":"2024-11-21T03:55:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Swin Transformer 코드리뷰","item":"https://ursonice.github.io/posts/swin-transformer-%EC%BD%94%EB%93%9C%EB%A6%AC%EB%B7%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,12 +45,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
@@ -86,9 +85,7 @@
     </nav>
     <h1>Swin Transformer 코드리뷰</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2022년 12월 19일</span><span class="dot"></span><span>수정 2024년 11월 21일</span>
+      <div class="meta-facts"><span>5분 분량</span><span>작성 2022년 12월 19일</span><span>수정 2024년 11월 21일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -101,7 +98,7 @@
 <h2 id="block-50f657d397544f19b96e07e8a8f99f6f">목차</h2>
 <ol><li><a href="#block-45eb69250d27442598183c55bf813ca8">전반적인 구조</a> </li><li><a href="#block-748c57b1ca2b4e9e8a75e8480b57c394">Patch Embed</a> </li><li><a href="#block-5e84e41e6da74a91ae67e05363cccfcf">Dropout</a> </li><li><a href="#block-0ae686e363364e26b7b68ed415d1445d">BasicLayer(nn.ModuleList)</a> </li><li><a href="#block-bf7521cd6aa44537a3b32d0821caa693">Swin Transformer Block</a> </li><li><a href="#block-8bd672abffc442af914df4a6a82b2fc4">window_partion</a> </li><li><a href="#block-e92dae2a3dec4a7cabc6e9565e5ccf2a">torch.roll</a> <ol><li><a href="#block-4192b19a5b5c4f96a7f804c26e1149cb">torch.roll sample</a> </li></ol></li><li><a href="#block-3b23c78c32a34bb6a4976186904a8d4e">Patch Merging</a> </li></ol>
 <h2 id="block-45eb69250d27442598183c55bf813ca8">전반적인 구조</h2>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb-web.webp" data-full="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb.png" alt="" loading="lazy" width="2120" height="680" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb-web.webp" data-full="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb.png" alt="전반적인 구조 부분의 그림" loading="lazy" width="2120" height="680" /></figure>
 <p>forward 함수 부분의 코드를 보면 다음과 같다.</p>
 <p><strong>PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear</strong></p>
 <pre data-lang="python"><code class="language-python"># model/swin_transformer.py 의 코드
@@ -364,7 +361,7 @@ class SwinTransformer(nn.Module):
 <h2 id="block-8bd672abffc442af914df4a6a82b2fc4">window_partion</h2>
 <p>x.shape (B, 56, 56, 96), window_size=7 → (B, 8, 7, 8, 7,  96) —permute—&gt; (B, 8, 8, 7, 7, 96) —view—&gt;</p>
 <p>(Bx8x8, 7, 7, 96)</p>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/cb8e63e9-8d9f-4c20-b84d-83d1376aa8f4.png" alt="" loading="lazy" width="772" height="286" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/cb8e63e9-8d9f-4c20-b84d-83d1376aa8f4.png" alt="window_partion 부분의 그림" loading="lazy" width="772" height="286" /></figure>
 <pre data-lang="python"><code class="language-python">def window_partition(x, window_size):
     &quot;&quot;&quot;
     Args:
@@ -379,7 +376,7 @@ class SwinTransformer(nn.Module):
     windows = x.permute(0, 1, 3, 2, 4, 5).contiguous().view(-1, window_size, window_size, C)
     return windows</code></pre>
 <h2 id="block-e92dae2a3dec4a7cabc6e9565e5ccf2a">torch.roll</h2>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/fa2ad5a9-64db-43ee-907e-5d6660c45df4-web.webp" alt="" loading="lazy" width="1565" height="1077" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/fa2ad5a9-64db-43ee-907e-5d6660c45df4-web.webp" alt="torch.roll 부분의 그림" loading="lazy" width="1565" height="1077" /></figure>
 <h4 id="block-4192b19a5b5c4f96a7f804c26e1149cb">torch.roll sample</h4>
 <pre data-lang="python"><code class="language-python">import torch
 x = torch.tensor(
@@ -428,7 +425,7 @@ tensor([[7, 8, 1, 2],
         x = self.reduction(x)
 
         return x</code></pre>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/d6cba8f1-5af9-4d99-8fd4-078ceb0fb244.png" alt="" loading="lazy" width="893" height="455" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/d6cba8f1-5af9-4d99-8fd4-078ceb0fb244.png" alt="Patch Merging 부분의 그림" loading="lazy" width="893" height="455" /></figure>
 <p>[참조]</p>
 <p><a href="https://visionhong.tistory.com/31" target="_blank" rel="noreferrer">https://visionhong.tistory.com/31</a></p>
 <p><a href="https://byeongjo-kim.tistory.com/36" target="_blank" rel="noreferrer">https://byeongjo-kim.tistory.com/36</a></p>
@@ -463,7 +460,7 @@ tensor([[7, 8, 1, 2],
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

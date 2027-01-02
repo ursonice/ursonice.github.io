@@ -17,7 +17,7 @@
 
     <title>Gradient — Woojae Joo</title>
     <meta name="post-slug" content="gradient" />
-    <meta name="description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
+    <meta name="description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/gradient/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="Gradient" />
-    <meta property="og:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
+    <meta property="og:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/gradient/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c" />
     <meta property="article:published_time" content="2022-11-20T04:44:00.000Z" />
     <meta property="article:modified_time" content="2026-07-05T08:31:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Gradient" />
-    <meta name="twitter:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해" />
+    <meta name="twitter:description" content="이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gradient","description":"이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을 통해","image":"https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c","datePublished":"2022-11-20T04:44:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/gradient/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gradient","description":"이 장은 Foward 신경망에 대한 Weight(가중치)를 update하는 방법(backpropagation)에 대해 다룬다. 해석적 미분 방식으로 풀 수 없는 문제가 있을 때 수치적 접근을 통해 근사 값을 찾는 방식 컴퓨터에서는 …과 같이 무한소 형태로 계산하는 것이 불가능하다. 따라서 수치미분을…","image":"https://ursonice.github.io/posts/gradient/og.png?v=58eb83fce1fde88c","datePublished":"2022-11-20T04:44:00.000Z","dateModified":"2026-07-05T08:31:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/gradient/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"Gradient","item":"https://ursonice.github.io/posts/gradient/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,14 +45,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">본문으로 이동</a>
@@ -86,9 +83,7 @@
     </nav>
     <h1>Gradient</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2022년 11월 20일</span><span class="dot"></span><span>수정 2026년 7월 5일</span>
+      <div class="meta-facts"><span>7분 분량</span><span>작성 2022년 11월 20일</span><span>수정 2026년 7월 5일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -126,7 +121,7 @@
 <div class="math-block">\[sin(a+b*c) = sin(add(mul(b, c),\;a))\]</div>
 <p>자동 미분은 어떤 복잡한 함수의 개형이라도 연속적인 합성함수의 꼴로 나타낼 수 있다는 것을 아이디어로 도함수를 구하는 방법이다. </p>
 <p>아래는 자동미분 하나의 예로 그래프로와 수식으로보면 아래와 같다.</p>
-<div class="columns"><div class="column"><figure><img src="/assets/notion/gradient/5d376869-6fe8-4dcb-ac6b-209aa34bb67f.png" alt="" loading="lazy" width="332" height="618" /></figure></div><div class="column"><div class="math-block">\[z = x \cdot y + \sin(x)\\x=\;?,\; y=\;? \\a= x \cdot y,\; b = \sin(x),\;\;z=a+b\]</div></div></div>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/gradient/5d376869-6fe8-4dcb-ac6b-209aa34bb67f.png" alt="4. Automatic Differentiation(AD- 자동 미분) 부분의 그림 1" loading="lazy" width="332" height="618" /></figure></div><div class="column"><div class="math-block">\[z = x \cdot y + \sin(x)\\x=\;?,\; y=\;? \\a= x \cdot y,\; b = \sin(x),\;\;z=a+b\]</div></div></div>
 <p>임의의 변수 t에 대해서 편미분을 해본다.</p>
 <div class="math-block">\[\frac{\partial x}{\partial t} = \;?,\;\;\frac{\partial y}{\partial t} = ? \\\frac{\partial a}{\partial t} =y \cdot \frac{\partial x}{\partial t}+ x \cdot \frac{\partial y}{\partial t} \\\frac{\partial b}{\partial t} = \cos(x) \cdot \frac{\partial x}{\partial t}\\\frac{\partial z}{\partial t} = \frac{\partial a}{\partial t} + \frac{\partial b}{\partial t}\]</div>
 <p>만약 여기서 \(t=x?,\; t=y?\) 라면 어떻게 될까?
@@ -138,16 +133,16 @@
 </p>
 <div class="math-block">\[z = f(x, y), \;\; x= g(s,t),\;\; y=h(s,t)\]</div>
 <div class="math-block">\[\frac{\partial z}{\partial t} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial t} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial t}\]</div>
-<figure><img src="/assets/notion/gradient/b61fd636-0134-4a86-ad7d-da09a3a06c19.png" alt="" loading="lazy" width="762" height="432" /></figure>
-<figure><img src="/assets/notion/gradient/babc7dc2-8592-49ce-ba1d-b77b4c2d66a4.png" alt="" loading="lazy" width="878" height="592" /></figure>
+<figure><img src="/assets/notion/gradient/b61fd636-0134-4a86-ad7d-da09a3a06c19.png" alt="4. Automatic Differentiation(AD- 자동 미분) 부분의 그림 2" loading="lazy" width="762" height="432" /></figure>
+<figure><img src="/assets/notion/gradient/babc7dc2-8592-49ce-ba1d-b77b4c2d66a4.png" alt="4. Automatic Differentiation(AD- 자동 미분) 부분의 그림 3" loading="lazy" width="878" height="592" /></figure>
 <p>위에서 보았듯이 미분 결과는 동일하다. 그럼  forward와 backward중 어떤게 더 좋은걸까?</p>
 <p>정답은 backward의 경우 Input(입력)차원이 output(출력)차원보다 많은 경우 (n &gt; m)</p>
 <p>forward의 경우 Input(입력)차원이 output(출력)차원보다 적은경우이다. (n &lt; m)</p>
 <p>보통 최적화 문제에서는 (m &lt; n) 인 경우가 더 많다.</p>
 <p>최적화라는 것이 어떤 특정 함수 f에 대해서 이 함수가 최대 또는 최소가 되는 독립변수(x, y)값을 구하는 것이 목적이기 때문이다.</p>
-<figure><img src="/assets/notion/gradient/7c2253c1-7236-4310-a2cf-3280a1790fd6-web.webp" alt="" loading="lazy" width="798" height="726" /></figure>
+<figure><img src="/assets/notion/gradient/7c2253c1-7236-4310-a2cf-3280a1790fd6-web.webp" alt="4. Automatic Differentiation(AD- 자동 미분) 부분의 그림 4" loading="lazy" width="798" height="726" /></figure>
 <p>아래 그림을 보면 이해가 쉬울 것이다.</p>
-<figure><img src="/assets/notion/gradient/adc48dee-f186-4710-b5b5-520c7491372d-web.webp" alt="" loading="lazy" width="1388" height="772" /></figure>
+<figure><img src="/assets/notion/gradient/adc48dee-f186-4710-b5b5-520c7491372d-web.webp" alt="4. Automatic Differentiation(AD- 자동 미분) 부분의 그림 5" loading="lazy" width="1388" height="772" /></figure>
 <blockquote>https://www.youtube.com/watch?v=XG73maPwDl8<p><a href="https://towardsdatascience.com/forward-mode-automatic-differentiation-dual-numbers-8f47351064bf" target="_blank" rel="noreferrer">https://towardsdatascience.com/forward-mode-automatic-differentiation-dual-numbers-8f47351064bf</a></p></blockquote>
 <hr />
 <h3 id="block-eced0891ae8e45b590735a9cd561af50">5. Chain Rule (= 연쇄법칙 = 합성함수 미분법)</h3>
@@ -183,7 +178,7 @@
 <p>반대로 최소가 되려면 \(\theta\)값이 \(\pi\)인 \(\cos\theta\) 가 -1일 때이다.</p>
 <p>이는 방향벡터가 Gradient와 반대 방향을 보고 있을 때 최소가 된다.</p>
 <p>즉 Gradient의 크기에 <code>-</code>를 붙인 값이 특정 지점에서의 <code>미분 계수가 가장 빠르게 작아지는</code> 방향의 기울기 값이다.</p>
-<figure><img src="/assets/notion/gradient/f3512276-6261-4239-b7ee-95ca30555038-web.webp" data-full="/assets/notion/gradient/f3512276-6261-4239-b7ee-95ca30555038.jpeg" alt="" loading="lazy" width="2561" height="1000" /></figure>
+<figure><img src="/assets/notion/gradient/f3512276-6261-4239-b7ee-95ca30555038-web.webp" data-full="/assets/notion/gradient/f3512276-6261-4239-b7ee-95ca30555038.jpeg" alt="10. 방향 미분 계수의 최대 최소 부분의 그림" loading="lazy" width="2561" height="1000" /></figure>
 <p>Gradient의 반대방향이 그 지점에서 손실함수의 값을 가장 빠르게 줄이는 방향(Local Minima)이지만 손실함수의 최솟값을 가르키는건 아닐 수 있다.(Global Minina)</p>
 <hr />
 <h3 id="block-149d30cb990c4490ae1705ec03c8a3a4">11. Gradient Desent</h3>
@@ -194,7 +189,7 @@
 <p>경사 하강법의 문제점은 극소점이나 안장점[^3] 근처에서는 Gradient의 크기가 작아서 보폭도 작아진다.</p>
 <p>랜덤하게 결정된 초기 위치(시작점)에 따라 학습 결과가 달라질 수 있다.</p>
 <p>아래 그림에서는 Global Minima에 도착했을 때가 가장 Loss값이 작아지는 지점으로 모델의 학습이 가장 잘 된 경우라 볼 수 있다.</p>
-<figure><img src="/assets/notion/gradient/e1c385b9-5e6b-4dd5-8eb2-b5408cefdd03-web.webp" data-full="/assets/notion/gradient/e1c385b9-5e6b-4dd5-8eb2-b5408cefdd03.jpeg" alt="" loading="lazy" width="2561" height="1000" /></figure>
+<figure><img src="/assets/notion/gradient/e1c385b9-5e6b-4dd5-8eb2-b5408cefdd03-web.webp" data-full="/assets/notion/gradient/e1c385b9-5e6b-4dd5-8eb2-b5408cefdd03.jpeg" alt="11. Gradient Desent 부분의 그림" loading="lazy" width="2561" height="1000" /></figure>
 <hr />
 <h3 id="block-1f15f5e5e2524032865f74bfdabfbaad">12. Weight Updating</h3>
 <p>실제 어떻게 가중치 업데이트가 이루어지는지 알아보겠다.</p>
@@ -204,7 +199,7 @@
 <p>위 식에서 $$w_1=1, w_2=1$$을 대입하면 Gradient는 (2, 1)이 나온다. <code>즉 (-2, -1)방향의 기울기가 (1, 1)에서의 미분 계수가 가장 빠르게 작아지는 방향이다.</code></p>
 <p>따라서 현 지점인 (1, 1)에서 (-2, -1) 방향으로 가중치 값들을 업데이트 시켜주면 $$w_1, w_2 = (-1, 0)$$점에 도착한다.</p>
 <div class="math-block">\[w_1 =w_1 - \eta\frac{\partial f}{\partial w_1} = 1 - 2  = -1 \\\\w_2 =w_2 - \eta\frac{\partial f}{\partial w_2} = 1 - 1  = 0\]</div>
-<figure><img src="/assets/notion/gradient/4bd9edb8-c75c-4c2e-9ea1-35a2ddd81f2d-web.webp" alt="" loading="lazy" width="1182" height="1000" /></figure>
+<figure><img src="/assets/notion/gradient/4bd9edb8-c75c-4c2e-9ea1-35a2ddd81f2d-web.webp" alt="12. Weight Updating 부분의 그림 1" loading="lazy" width="1182" height="1000" /></figure>
 <p>그럼 현 지점이 (1,1)에서 (-1, 0)으로 바뀌었다.</p>
 <p>(-1, 0)에서의 Gradient는 <code>(11)</code>식에 대입하면  $$\nabla f = (-2, 0)$$가 나온다.</p>
 <p><code>즉, (2, 0)의 방향의 기울기가 (-1, 0)에서 미분계수가 빠르게 작아지는 방향이다.</code></p>
@@ -212,10 +207,10 @@
 <p>이런 작업들을 반복하며 학습을 시켜주는 방법이 경사 하강법이다.</p>
 <p>아래의 수식은 우리가 임의로 정한 Loss function이 이루는 그래프다.(실제 학습에서는 모델은 수백차원 또는 수만차원의 깊은 층으로 이루어져 있기 때문에 그래프의 개형을 알 수 없다.)</p>
 <div class="math-block">\[y = w_1^2 + \frac{1}{2}w_2^2\]</div>
-<figure><img src="/assets/notion/gradient/65ee20ef-8f52-4b93-b233-7006ca64bd83-web.webp" alt="" loading="lazy" width="1000" height="1053" /></figure>
+<figure><img src="/assets/notion/gradient/65ee20ef-8f52-4b93-b233-7006ca64bd83-web.webp" alt="12. Weight Updating 부분의 그림 2" loading="lazy" width="1000" height="1053" /></figure>
 <hr />
 <h4 id="block-0d2bdc6b9715468a9c4a1d7f032745c8">13. Back Propagation</h4>
-<figure><img src="/assets/notion/gradient/43dda2ba-08b5-4136-8a6b-57cafe24bf2c-web.webp" data-full="/assets/notion/gradient/43dda2ba-08b5-4136-8a6b-57cafe24bf2c.jpeg" alt="" loading="lazy" width="3191" height="1000" /></figure>
+<figure><img src="/assets/notion/gradient/43dda2ba-08b5-4136-8a6b-57cafe24bf2c-web.webp" data-full="/assets/notion/gradient/43dda2ba-08b5-4136-8a6b-57cafe24bf2c.jpeg" alt="13. Back Propagation 부분의 그림" loading="lazy" width="3191" height="1000" /></figure>
 <ol><li>\(w_{21}^{(2)}\) 에 대한 Loss function \(f\)의 미분</li></ol>
 <div class="math-block">\[\frac{\partial f}{\partial w_{21}^{(2)}} = \frac{\partial f}{\partial x_1^{(3)}}\frac{\partial x_1^{(3)}}{\partial s_1^{(2)}}\frac{\partial s_1^{(2)}}{\partial w_{21}^{(3)}}\]</div>
 <ol><li>\(w_{22}^{(2)}\)에 대한 Loss function \(f\)의 미분
@@ -252,7 +247,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { esc, topicSlug, postPath, fmtDateKo, assertPosts } from "./lib/shared.mjs";
 import { readingMinutes } from "./lib/reading-time.mjs";
 
-const PAGE_SIZE = 12; // matches main.js state.pageSize
+const PAGE_SIZE = 11; // matches main.js firstPage(): the newest post takes two places of twelve
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
@@ -24,14 +24,14 @@ const fmtDate = (value) =>
 // Newest-created first (matches main.js sortedByCreated).
 const sorted = [...posts].sort((a, b) => new Date(b.created || b.updated) - new Date(a.created || a.updated));
 
-// First 12 cards (mirrors main.js renderPosts).
+// The first cards (mirrors main.js renderPosts).
 const postCardsHtml = sorted
   .slice(0, PAGE_SIZE)
-  .map((post) => {
+  .map((post, i) => {
     const tags = (post.tags || []).slice(0, 2);
     const href = postPath(post);
     return `
-        <a class="post-card" href="${href}">
+        <a class="post-card${i === 0 ? " is-lead" : ""}" href="${href}">
           <div class="post-meta">
             <span class="cat">${esc(post.category || "Notes")}</span>
             ${tags
@@ -67,13 +67,22 @@ const topicCardsHtml = topicsSorted
   .join("");
 
 // Topic filter buttons (mirrors main.js renderFilters), so the cards below don't jump
-// down when the script fills them in.
-const filtersHtml = [["all", `All ${posts.length}`], ...topicsSorted.map(([topic, count]) => [topic, `${topic} ${count}`])]
-  .map(
-    ([value, label]) =>
-      `<button class="filter-button" type="button" data-filter="${esc(value)}" aria-pressed="${value === "all"}">${esc(label)}</button>`,
-  )
-  .join("");
+// down when the script fills them in. Only the biggest topics: the full list is the
+// "Browse by topic" section.
+const TOP_TOPICS = 7;
+const filtersHtml =
+  [
+    ["all", `All ${posts.length}`],
+    ...topicsSorted.slice(0, TOP_TOPICS).map(([topic, count]) => [topic, `${topic} ${count}`]),
+  ]
+    .map(
+      ([value, label]) =>
+        `<button class="filter-button" type="button" data-filter="${esc(value)}" aria-pressed="${value === "all"}">${esc(label)}</button>`,
+    )
+    .join("") +
+  (topicsSorted.length > TOP_TOPICS
+    ? `<a class="filter-more" href="#topics">주제 ${topicsSorted.length}개 모두 <span aria-hidden="true">↓</span></a>`
+    : "");
 
 // Stats.
 const latest = sorted[0];

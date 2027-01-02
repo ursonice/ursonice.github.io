@@ -45,14 +45,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">본문으로 이동</a>
@@ -86,9 +80,7 @@
     </nav>
     <h1>NAS(Neural Network Search)</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2023년 6월 11일</span><span class="dot"></span><span>수정 2026년 7월 5일</span>
+      <div class="meta-facts"><span>2분 분량</span><span>작성 2023년 6월 11일</span><span>수정 2026년 7월 5일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -103,10 +95,10 @@
 <h2 id="block-3d6e13383b7e43abbfc8deb792af4278">NAS</h2>
 <p>Neural Architecture Search(NAS)는 AutoML의 한 분야(subfield)로 정해진 목표에 대해서 최적의 신경망 구조를 탐색하는 분야로 쉽게 말하면 Artificial Neural Network(인공신경망)를 자동으로 설계하는 기술이다.</p>
 <p>NAS = Optimal Architecure + Optimize HyperParameter.</p>
-<figure><img src="/assets/notion/nas-neural-network-search/80810263-1577-4689-a933-f4f4804969ec.png" alt="" loading="lazy" width="956" height="982" /></figure>
+<figure><img src="/assets/notion/nas-neural-network-search/80810263-1577-4689-a933-f4f4804969ec.png" alt="NAS 부분의 그림 1" loading="lazy" width="956" height="982" /></figure>
 <p>대부분의 AI연구는 데이터마다 사람이 목적에 맞는 신경망 구조를 디자인한다. 하지만 매번 데이터가 바뀔 때마다, 혹은 목적이 달라질 때마다 그에 적합한 구조를 찾는 것은 어려운 일이다. 그래서 최적의 구조를 찾는 과정도 AI로 해결하려는 시도가 바로 NAS다.</p>
 <p>아래 그림은 NAS를 도식화 한 그림이다.</p>
-<figure><img src="/assets/notion/nas-neural-network-search/97d93b27-3d00-4ba9-b5ee-0563dfe0a13b.jpeg" alt="" loading="lazy" width="602" height="131" /></figure>
+<figure><img src="/assets/notion/nas-neural-network-search/97d93b27-3d00-4ba9-b5ee-0563dfe0a13b.jpeg" alt="NAS 부분의 그림 2" loading="lazy" width="602" height="131" /></figure>
 <h2 id="block-de96f374ffbe4a1384f2e953f0a1394b">Search Space</h2>
 <p>우리가 선택할 수 있는 activation function,layer 개수, node 개수 등을 정의한 것이다. 더 많은 선택 가능항을 space에 포함할수록 최적의 구조를 찾을 가능성은 높아지지만, 그 만큼 더 많은 시간과 비용을 소요하게 된다. </p>
 <h2 id="block-eb29a0193eeb45869e9892bb97d5bf6d">Search Strategy</h2>
@@ -119,7 +111,7 @@
 <p>쉽게 말하면 Search Stragey는 학습 방식이다. 비유하자면 지도학습을 선택했다면 Search Algorithm은 지도학습에 사용되는 cross-entropy와 같은 loss함수로 생각하면 된다.</p>
 <h2 id="block-f43e6dab2aaa4e08a632c15e374d78f5">Example</h2>
 <p>다양한 방법이 존재하지만 NAS의 Model Architecture중 RNN을 controller로 사용하는 경우에 대해서 알아보자. 이 경우 Search Strategy는 강화학습을 사용하고 Search Algorithm은 Policy Gradient가 된다. RNN controller는 모델의 아키텍처 생성하고, Policy Gradient 방법을 통해 아키텍처의 성능에 대한 보상을 기반으로 controller가 더 나은 아키텍처를 제안하도록 한다.</p>
-<figure><img src="/assets/notion/nas-neural-network-search/6297ce5e-9b20-465f-a198-53d96123f531.png" alt="" loading="lazy" width="647" height="180" /></figure>
+<figure><img src="/assets/notion/nas-neural-network-search/6297ce5e-9b20-465f-a198-53d96123f531.png" alt="Example 부분의 그림" loading="lazy" width="647" height="180" /></figure>
 <p>위 그림을 보면 알 수 있듯, Conv layer의 경우 filter의 height, width / stride height, width / number of filters와 같은 hyperparam들을 출력하고, 이를 다시 입력으로 예측하는 RNN 형식으로 network 구조를 형성한다.
 모든 형성이 끝나면 이 구조(child-network)로 학습하여 Validation Accuracy를 구해, RNN의 Parameter를 backward로 학습하도록 한다.</p>
 <p>[reference]</p>
@@ -155,7 +147,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

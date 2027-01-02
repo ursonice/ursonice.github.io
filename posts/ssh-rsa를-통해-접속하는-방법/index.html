@@ -17,7 +17,7 @@
 
     <title>SSH RSA를 통해 접속하는 방법 — Woojae Joo</title>
     <meta name="post-slug" content="ssh-rsa를-통해-접속하는-방법" />
-    <meta name="description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼" />
+    <meta name="description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="SSH RSA를 통해 접속하는 방법" />
-    <meta property="og:description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼" />
+    <meta property="og:description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/og.png?v=62b9125e4f1c6944" />
     <meta property="article:published_time" content="2023-10-18T02:19:00.000Z" />
     <meta property="article:modified_time" content="2024-05-16T00:39:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SSH RSA를 통해 접속하는 방법" />
-    <meta name="twitter:description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼" />
+    <meta name="twitter:description" content="아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/og.png?v=62b9125e4f1c6944" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SSH RSA를 통해 접속하는 방법","description":"아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼","image":"https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/og.png?v=62b9125e4f1c6944","datePublished":"2023-10-18T02:19:00.000Z","dateModified":"2024-05-16T00:39:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SSH RSA를 통해 접속하는 방법","description":"아래 명령어를 통해서 private, public key를 생성한다. 그냥 엔터치면 기본경로(/$USER$/.ssh/id_rsa)에 저장된다.. 기본 경로에 저장하면 아래 key에 대해서 비밀번호 설정이 나오는데 이 때 입력하면 매번 ssh 접속시 비밀번호를 입력해야 함으로 엔터를 치고 넘어간다.(그럼…","image":"https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/og.png?v=62b9125e4f1c6944","datePublished":"2023-10-18T02:19:00.000Z","dateModified":"2024-05-16T00:39:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://ursonice.github.io/topics/tools/"},{"@type":"ListItem","position":3,"name":"SSH RSA를 통해 접속하는 방법","item":"https://ursonice.github.io/posts/ssh-rsa%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%A0%91%EC%86%8D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,11 +45,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
@@ -86,9 +82,7 @@
     </nav>
     <h1>SSH RSA를 통해 접속하는 방법</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2023년 10월 18일</span><span class="dot"></span><span>수정 2024년 5월 16일</span>
+      <div class="meta-facts"><span>5분 분량</span><span>작성 2023년 10월 18일</span><span>수정 2024년 5월 16일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -116,9 +110,9 @@
 <p>먼저 나의 공개키가 접속하고자 하는 PC에 공개키가 등록되었는지 확인해야 한다.</p>
 <p>Target PC에서 아래 명령어로 키값이 들어와있는지 확인한다.</p>
 <pre data-lang="bash"><code class="language-bash">cat ~/.ssh/authorized_keys</code></pre>
-<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7-web.webp" data-full="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7.png" alt="" loading="lazy" width="2913" height="586" /></figure>
+<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7-web.webp" data-full="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7.png" alt="1. 공개키가 일치하는지 확인 부분의 그림 1" loading="lazy" width="2913" height="586" /></figure>
 <p>그리고 위 키값이 나의 로컬환경과 맞는지 비교해본다.</p>
-<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/9d4d0190-7ba0-4cbe-92b9-a865f8470ef0.png" alt="" loading="lazy" width="2792" height="298" /></figure>
+<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/9d4d0190-7ba0-4cbe-92b9-a865f8470ef0.png" alt="1. 공개키가 일치하는지 확인 부분의 그림 2" loading="lazy" width="2792" height="298" /></figure>
 <p>일치 한다면 다음 스텝으로 넘어간다.</p>
 <h3 id="block-f7db71d36d4c40808e43ca146bec58f3">2. 파일 권한 설정 확인</h3>
 <p>Target PC의 권한 설정이 옳바른지 확인한다. 옳바르지 않다면 아래와 같은 명령어로 변경해준다.</p>
@@ -129,7 +123,7 @@ chmod 600 ~/.ssh/id_rsa</code></pre>
 <p>아래 명령어를 실행하여 일부 설정을 변경해줘야한다.</p>
 <ul><li><code>PubkeyAuthentication</code> 옵션이 <code>yes</code>로 설정되어 있어야 한다.</li><li><code>AuthorizedKeysFile</code> <code>.ssh/authorized_keys</code> 로 되어있는지 확인한다.</li></ul>
 <pre data-lang="bash"><code class="language-bash">sudo vim /etc/ssh/sshd_config</code></pre>
-<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/79639d6d-fcaa-42d4-9758-f60ff96b7c2f-web.webp" alt="" loading="lazy" width="1500" height="836" /></figure>
+<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/79639d6d-fcaa-42d4-9758-f60ff96b7c2f-web.webp" alt="3. SSH 서버 설정 확인 부분의 그림" loading="lazy" width="1500" height="836" /></figure>
 <p>설정이 변경되었다면 아래 명령어를 통해 재시작한다.</p>
 <pre data-lang="bash"><code class="language-bash">sudo systemctl restart sshd</code></pre>
 <p>그래도 비밀번호를 요구하면 다음 스텝으로 넘어간다.</p>
@@ -175,7 +169,7 @@ May 14 14:40:41 ai-07 sshd[1388940]: Accepted password for groupai from 221.xxx.
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

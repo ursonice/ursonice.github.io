@@ -17,7 +17,7 @@
 
     <title>12월 3주차 코딩 테스트 — Woojae Joo</title>
     <meta name="post-slug" content="12월-3주차-코딩-테스트" />
-    <meta name="description" content="0과 1로 이루어진 이진 영상이 2차원 정수 배열 image 에 주어져 있다. x, y 좌표에 위치한 값은 image[x][y] 에 저장되어 있다. 이 이진 영상에는 1로 표기된 검은색 영역이 단 하나 존재하며, 이 영역은 서로 연결되어있다. 연결되어 있다는 것의 의미는, 검은색 픽셀들은 상하좌우로 이동" />
+    <meta name="description" content="이진 영상 · 0과 1 · 전광판 채우기 · 장대 정상에 올라가기 · 워드 스퀘어" />
     <link rel="canonical" href="https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="12월 3주차 코딩 테스트" />
-    <meta property="og:description" content="0과 1로 이루어진 이진 영상이 2차원 정수 배열 image 에 주어져 있다. x, y 좌표에 위치한 값은 image[x][y] 에 저장되어 있다. 이 이진 영상에는 1로 표기된 검은색 영역이 단 하나 존재하며, 이 영역은 서로 연결되어있다. 연결되어 있다는 것의 의미는, 검은색 픽셀들은 상하좌우로 이동" />
+    <meta property="og:description" content="이진 영상 · 0과 1 · 전광판 채우기 · 장대 정상에 올라가기 · 워드 스퀘어" />
     <meta property="og:url" content="https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/og.png?v=0177e9292b46a3c5" />
     <meta property="article:published_time" content="2024-12-18T23:54:00.000Z" />
     <meta property="article:modified_time" content="2025-01-08T01:35:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="12월 3주차 코딩 테스트" />
-    <meta name="twitter:description" content="0과 1로 이루어진 이진 영상이 2차원 정수 배열 image 에 주어져 있다. x, y 좌표에 위치한 값은 image[x][y] 에 저장되어 있다. 이 이진 영상에는 1로 표기된 검은색 영역이 단 하나 존재하며, 이 영역은 서로 연결되어있다. 연결되어 있다는 것의 의미는, 검은색 픽셀들은 상하좌우로 이동" />
+    <meta name="twitter:description" content="이진 영상 · 0과 1 · 전광판 채우기 · 장대 정상에 올라가기 · 워드 스퀘어" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/og.png?v=0177e9292b46a3c5" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"12월 3주차 코딩 테스트","description":"0과 1로 이루어진 이진 영상이 2차원 정수 배열 image 에 주어져 있다. x, y 좌표에 위치한 값은 image[x][y] 에 저장되어 있다. 이 이진 영상에는 1로 표기된 검은색 영역이 단 하나 존재하며, 이 영역은 서로 연결되어있다. 연결되어 있다는 것의 의미는, 검은색 픽셀들은 상하좌우로 이동","image":"https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/og.png?v=0177e9292b46a3c5","datePublished":"2024-12-18T23:54:00.000Z","dateModified":"2025-01-08T01:35:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"12월 3주차 코딩 테스트","description":"이진 영상 · 0과 1 · 전광판 채우기 · 장대 정상에 올라가기 · 워드 스퀘어","image":"https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/og.png?v=0177e9292b46a3c5","datePublished":"2024-12-18T23:54:00.000Z","dateModified":"2025-01-08T01:35:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"Coding Test","item":"https://ursonice.github.io/topics/coding-test/"},{"@type":"ListItem","position":3,"name":"12월 3주차 코딩 테스트","item":"https://ursonice.github.io/posts/12%EC%9B%94-3%EC%A3%BC%EC%B0%A8-%EC%BD%94%EB%94%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,11 +45,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
@@ -86,9 +82,7 @@
     </nav>
     <h1>12월 3주차 코딩 테스트</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2024년 12월 18일</span><span class="dot"></span><span>수정 2025년 1월 8일</span>
+      <div class="meta-facts"><span>21분 분량</span><span>작성 2024년 12월 18일</span><span>수정 2025년 1월 8일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -206,7 +200,7 @@ def solution(image, x, y):
     h = abs(max_y - min_y) + 1
 
     return w * h </code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d.png" alt="" loading="lazy" width="1786" height="808" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d.png" alt="풀이 부분의 그림 1" loading="lazy" width="1786" height="808" /></figure>
 <p>BFS/DFS가 아닌 다른 방법으로 풀이해보자.</p>
 <p>우리는 가장 작은 좌측 상단좌표와 가장 큰 우측 하단 좌표를 구하면 된다.</p>
 <p>이를 찾기 위해 이진 탐색을 사용한다. 예를들어 아래와 같은 image가 있고 x, y를 (2, 3)을 주었다 생각해보자.</p>
@@ -216,7 +210,7 @@ def solution(image, x, y):
 0 1 1 1
 0 0 1 1
 0 0 0 0</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360.jpeg" alt="" loading="lazy" width="1787" height="1000" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360.jpeg" alt="풀이 부분의 그림 2" loading="lazy" width="1787" height="1000" /></figure>
 <pre data-lang="python"><code class="language-python">def find_lower(left, right, dir):
         checker = vert_check if dir == 'x' else hori_check
         while left &lt; right:
@@ -338,7 +332,7 @@ max_y = find_upper(y, len(image[0]), 'y')</code></pre>
     
     return count
 </code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5.png" alt="" loading="lazy" width="1796" height="820" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5.png" alt="풀이 부분의 그림" loading="lazy" width="1796" height="820" /></figure>
 <p>최적화하는 경우 O(n)에 풀이할 수 있다.</p>
 <pre data-lang="python"><code class="language-python">def solution(nums):
     hash_table = defaultdict(int)
@@ -426,10 +420,10 @@ more^i^</code></pre>
         M += 1
     
     return count</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b.png" alt="" loading="lazy" width="1778" height="812" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b.png" alt="풀이 부분의 그림 1" loading="lazy" width="1778" height="812" /></figure>
 <p>좀 더 최적화할 수 있는 다른 방법으로 풀어보자.</p>
 <ol><li><strong>문장을 한 줄씩 배치 (N칸씩 옮김)</strong></li></ol>
-<ul><li>전광판의 한 줄에 최대 N개의 글자를 배치합니다.</li><li>문장의 현재 위치를 나타내는 <strong>인덱스 포인터</strong>는 한 번에 N만큼 이동<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d.jpeg" alt="" loading="lazy" width="4000" height="919" /></figure></li></ul>
+<ul><li>전광판의 한 줄에 최대 N개의 글자를 배치합니다.</li><li>문장의 현재 위치를 나타내는 <strong>인덱스 포인터</strong>는 한 번에 N만큼 이동<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d.jpeg" alt="풀이 부분의 그림 2" loading="lazy" width="4000" height="919" /></figure></li></ul>
 <ol><li><strong>단어가 끊기지 않도록 조정</strong></li></ol>
 <ul><li>만약 현재 인덱스 위치가 공백이 아니라면, 공백이 나올 때까지 한 칸씩 뒤로 이동합니다.</li><li>단어가 한 줄 내에서만 완전하게 포함되도록 하기 위한 조치입니다.</li><li>공백을 찾았다면, 해당 위치를 한 줄에 배치 가능한 <strong>최대 문자 수</strong>로 간주하고, 공백 다음 글자부터 새 줄을 시작</li></ul>
 <ol><li><strong>문장의 끝에 정확히 도달했을 때 최적화</strong></li></ol>
@@ -497,7 +491,7 @@ more^i^</code></pre>
         count += 1
         a = a + U - D
     return count + 1</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9.png" alt="" loading="lazy" width="1790" height="822" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9.png" alt="풀이 부분의 그림 1" loading="lazy" width="1790" height="822" /></figure>
 <p>단순히  나누기 연산을 해서 그 횟수를 반환하도록 하면 문제가 된다.</p>
 <p>그 이유는 TestCase2를 예시로 들면 목표지점이 100이고 60만큼 올라갔다가 50만큼 내려온다.</p>
 <p>이렇게 반복을하다가 현재 위치가 50이 되었을 때 60만큼 올라가면 목표지점에 도달함으로 50만큼 내려오지 않는다.</p>
@@ -526,7 +520,7 @@ more^i^</code></pre>
     pos = (prev + d - 1) // d
     return pos + 1</code></pre>
 <p>이렇게하면 효율성 테스트에서 통과된다!</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159.png" alt="" loading="lazy" width="1782" height="822" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159.png" alt="풀이 부분의 그림 2" loading="lazy" width="1782" height="822" /></figure>
 <h3 id="block-161b12c0115c8014b578cb2b73d6a99c">TestCase</h3>
 <pre data-lang="python"><code class="language-python"># Testcase 1
 입력값 〉 10, 5, 3
@@ -577,7 +571,7 @@ of</code></pre>
         self.word = '' # 문자열의 끝인 경우 문자열형태로 저장</code></pre>
 <p>아래는 [“개똥아”, “똥쌌니”, “아니오”] 문자열을 트라이에 각각 담아 알고리즘을 도식화하였다.</p>
 <p>보면 개똥아로 연결된 문자열들은 리스트 형태로 개똥아를 담고있다가 마지막 ‘아’에 도달하면 리스트가 아닌 word변수로 문자열을 담도록하여 마지막 문자임을 알려주는 역할을 한다.</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8046-bff6-f0f129561c32-web.webp" alt="" loading="lazy" width="1384" height="1000" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8046-bff6-f0f129561c32-web.webp" alt="풀이 부분의 그림 1" loading="lazy" width="1384" height="1000" /></figure>
 <p>이제 위 처럼 등록하기 위해서 트라이 자료구조를 만들어보자. insert 함수로 구현하였다.</p>
 <pre data-lang="python"><code class="language-python">class Trie:
     def __init__(self):
@@ -622,7 +616,7 @@ def search_to_string(path, index): # [개똥아, 똥쌋니 ], 2 || [개똥아, �
 <p>3개가 담겨있다면 3이된다.</p>
 <p>왜 이렇게하는지는  아래 워드 스퀘어 특성을 봐보면 된다.</p>
 <p>예를들어 path = [ball, area, lead] , index = 3 이면 path[0][3], path[1][3], path[2][3]이 lea로 시작해야 4번째에 등장할 녀석의 워드 스퀘어가 조건이 완성된다.</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8079-97fc-d0ffa48e4ad4-web.webp" alt="" loading="lazy" width="999" height="2971" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8079-97fc-d0ffa48e4ad4-web.webp" alt="풀이 부분의 그림 2" loading="lazy" width="999" height="2971" /></figure>
 <p>이제 이것을 통해 얻은 결과로 그 단어가 트라이에 있는지 확인해보면 된다. </p>
 <p>워드스퀘어를 만족하면 answer에 담도록하고 그렇지 않으면 종료한다.</p>
 <pre data-lang="python"><code class="language-python">def solution(words):
@@ -756,7 +750,7 @@ def solution(words):
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

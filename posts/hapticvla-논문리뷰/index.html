@@ -17,7 +17,7 @@
 
     <title>HapticVLA 논문리뷰 — Woojae Joo</title>
     <meta name="post-slug" content="hapticvla-논문리뷰" />
-    <meta name="description" content="1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를" />
+    <meta name="description" content="VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를 위해 SA-RWFM(Teacher…" />
     <link rel="canonical" href="https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,17 +26,17 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Woojae Joo — Developer Note" />
     <meta property="og:title" content="HapticVLA 논문리뷰" />
-    <meta property="og:description" content="1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를" />
+    <meta property="og:description" content="VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를 위해 SA-RWFM(Teacher…" />
     <meta property="og:url" content="https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/" />
     <meta property="og:image" content="https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=3e62e0098d1eedd3" />
     <meta property="article:published_time" content="2026-10-16T12:35:00.000Z" />
     <meta property="article:modified_time" content="2026-10-19T07:14:00.000Z" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HapticVLA 논문리뷰" />
-    <meta name="twitter:description" content="1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를" />
+    <meta name="twitter:description" content="VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를 위해 SA-RWFM(Teacher…" />
     <meta name="twitter:image" content="https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=3e62e0098d1eedd3" />
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"HapticVLA 논문리뷰","description":"1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를","image":"https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=3e62e0098d1eedd3","datePublished":"2026-10-16T12:35:00.000Z","dateModified":"2026-10-19T07:14:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"HapticVLA 논문리뷰","description":"VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를 위해 SA-RWFM(Teacher…","image":"https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/og.png?v=3e62e0098d1eedd3","datePublished":"2026-10-16T12:35:00.000Z","dateModified":"2026-10-19T07:14:00.000Z","author":{"@type":"Person","name":"Woojae Joo","url":"https://github.com/ursonice"},"publisher":{"@type":"Person","name":"Woojae Joo"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://ursonice.github.io/"},{"@type":"ListItem","position":2,"name":"AI/ Deep Learning","item":"https://ursonice.github.io/topics/ai-deep-learning/"},{"@type":"ListItem","position":3,"name":"HapticVLA 논문리뷰","item":"https://ursonice.github.io/posts/hapticvla-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,14 +45,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">본문으로 이동</a>
@@ -86,9 +83,7 @@
     </nav>
     <h1>HapticVLA 논문리뷰</h1>
     <div class="article-meta">
-      
-      
-      <span>작성 2026년 10월 16일</span><span class="dot"></span><span>수정 2026년 10월 19일</span>
+      <div class="meta-facts"><span>31분 분량</span><span>작성 2026년 10월 16일</span><span>수정 2026년 10월 19일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -132,7 +127,7 @@
 <h4 id="block-3feb12c0115c808d8158f89ed6d87ac5">1-2. 촉각 맵 정의</h4>
 <p>로봇 그리퍼의 왼쪽과 오른쪽에 촉각 센서가 있고, 각 센서는 물체와 접촉하는 위치 및 압력의 분포를 2차원 이미지처럼 표현한다. 각 위치의 값은 0~1로 정규화되어 있다.</p>
 <ul><li>\(M_t^L,M_t^R\in[0,1]^{H\times W}\)</li><li>\(H,\;W\)는 촉각 맵의 높이와 너비</li></ul>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80e7-a3f6-df825428f421.png" alt="" loading="lazy" width="1210" height="728" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80e7-a3f6-df825428f421.png" alt="1-2. 촉각 맵 정의 부분의 그림" loading="lazy" width="1210" height="728" /></figure>
 <h4 id="block-3feb12c0115c80838823f6e387d4321c">Normalization, activation, and calibration</h4>
 <p>촉각 센서의 원래 값은 크기가 일정하지 않을 수 있으므로 정규화가 필요하다.</p>
 <p>이때 극단적으로 큰 값 하나에 영향을 받지 않도록, 전체 데이터의 99%가 그 이하에 해당하는 값을 기준으로 스케일을 정한다.</p>
@@ -158,7 +153,7 @@
 c_t^s=\frac{p_t^s}{HW\cdot f_t^s+\varepsilon}
 \]</div>
 <p>최대 압력을 촉각 맵 전체 값의 합으로 나눈다. 전체 접촉 강도 중 가장 강한 한 지점이 차지하는 비중을 나타내며, \(\varepsilon\)은 0으로 나누는 것을 방지하는 작은 값이다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8048-ad21-cfae973c6715.png" alt="" loading="lazy" width="1412" height="918" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8048-ad21-cfae973c6715.png" alt="Contact statistics (접촉 통계량) 부분의 그림" loading="lazy" width="1412" height="918" /></figure>
 <p>1. 첫 번째: 균일한 압력</p>
 <ul><li>16개 칸 모두 압력 0.5</li><li>전체 압력 합: \(16\times0.5=8\)</li><li>최대 압력: 0.5</li></ul>
 <p>2. 두 번째: 집중된 압력</p>
@@ -180,7 +175,7 @@ c_t^s=\frac{p_t^s}{HW\cdot f_t^s+\varepsilon}
 <p>즉, 압력이 큰 위치일수록 중심 위치 계산에 더 큰 영향을 준다.</p>
 <div class="table-wrap"><table><tr><th>기호</th><th>의미</th></tr><tr><td>\(M_{t,ij}^{s}\)</td><td>시간 \(t\), 센서 \(s\)의 \((i,j)\) 칸에서 측정된 압력</td></tr><tr><td>\(X_{ij}\)</td><td>해당 칸의 X 좌표 (0~1)</td></tr><tr><td>\(Y_{ij}\)</td><td>해당 칸의 Y 좌표 (0~1)</td></tr><tr><td>\(\sum_{i,j}\)</td><td>모든 센서 칸의 값을 합산</td></tr><tr><td>\(\varepsilon\)</td><td>0으로 나누는 것을 막기 위한 매우 작은 값</td></tr><tr><td>\(s\)</td><td>왼쪽 또는 오른쪽 촉각 센서</td></tr></table></div>
 <p>간단한 예시로 가로 3칸짜리 센서로 생각해 보자.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-801c-b731-ff800c06ef89.png" alt="" loading="lazy" width="1366" height="176" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-801c-b731-ff800c06ef89.png" alt="1-6. 압력 중심 계산 부분의 그림" loading="lazy" width="1366" height="176" /></figure>
 <div class="table-wrap"><table><tr><th>칸</th><th>X 좌표</th><th>압력 M</th><th>압력 \(\times X\)</th></tr><tr><td>왼쪽</td><td>0</td><td>1</td><td>0</td></tr><tr><td>가운데</td><td>0.5</td><td>2</td><td>1</td></tr><tr><td>오른쪽</td><td>1</td><td>7</td><td>7</td></tr><tr><td>합계</td><td></td><td>10</td><td>8</td></tr></table></div>
 <p>따라서 X 방향 압력 중심은</p>
 <div class="math-block">\[\begin{aligned}
@@ -284,7 +279,7 @@ e_t=\max(0.20,\ 0.25,\ 0.50)
 \]</div>
 <p>여기서 주의할 점은 세 항목의 초과량을 모두 더하는 것이 아니라, 가장 큰 값 하나를 선택한다는 것이다.</p>
 <p>이번에는 로봇이 10초 동안 컵을 잡는 작업을 수행한다고 가정하자. 그리고 초 단위로 측정했다고하자.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80b0-9b9f-f1547fa5d0a7.png" alt="" loading="lazy" width="1356" height="248" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80b0-9b9f-f1547fa5d0a7.png" alt="2-2. 에피소드 전체 위험도 계산 부분의 그림" loading="lazy" width="1356" height="248" /></figure>
 <p>전체 에피소드 길이는 \(T=10\)이다.</p>
 <p>하지만 실제로 컵을 잡고 있었던 시점은 3~8초이다. → 따라서 \(
 |M|=6
@@ -525,7 +520,7 @@ A_i=\operatorname{clip}\left(
 \left\|\theta_p-\theta_p^0\right\|_2^2\]</div>
 <ul><li>\(\theta_p\): 현재 모델 파라미터</li><li>\(\theta_p^0\): 초기 모방학습 모델 파라미터</li><li>\(\Theta\): 정규화 대상 파라미터들의 집합</li></ul>
 <p>RWFM으로 보상항을 loss weight으로 활용해 모델을 학습시키다가 2000스탭 이후부터는 해당 모델의 가중치를 기 점으로 크게 변하지 않도록 학습한다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-802a-a7ba-cddc3eff9aff.png" alt="" loading="lazy" width="1416" height="946" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-802a-a7ba-cddc3eff9aff.png" alt="보상 가중 학습의 문제점 부분의 그림" loading="lazy" width="1416" height="946" /></figure>
 <h4 id="block-3feb12c0115c80aebf26d1e051a82486">최종 손실함수</h4>
 <p><strong>수식 (20)</strong></p>
 <div class="math-block">\[L_{\mathrm{total}}
@@ -539,7 +534,7 @@ L_{\mathrm{rwfm}}
 <p>\(\lambda_{\mathrm{anchor}}\)는 초기 정책에서 벗어나는 정도를 얼마나 강하게 제한할지 조절한다.</p>
 <p>학습 초기에는 기존 정책의 행동을 유지할 수 있도록 \(\alpha\)를 점진적으로 증가시키고, \(\lambda_{\mathrm{anchor}}\)를 조절하는 Warm-up 스케줄을 적용한다.</p>
 <ul><li>\(\alpha\): 좋은 행동과 나쁜 행동의 학습 가중치 차이를 얼마나 크게 만들지 결정</li><li>\(\lambda_{\mathrm{anchor}}\): 현재 모델이 초기 정책에서 지나치게 벗어나지 않도록 제한하는 강도</li></ul>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-800d-a4db-ed8c4b412553-web.webp" alt="" loading="lazy" width="1368" height="650" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-800d-a4db-ed8c4b412553-web.webp" alt="최종 손실함수 부분의 그림" loading="lazy" width="1368" height="650" /></figure>
 <h3 id="block-3feb12c0115c808799b6cee0d3b49d54">Tactile Distillation (촉각 증류)</h3>
 <p>SA-RWFM Teacher는 촉각 정보를 고려한 물체 조작을 수행할 수 있지만, 추론 과정에서도 실제 촉각 센서가 필요하므로 촉각 센서가 장착된 하드웨어에서만 사용할 수 있다는 제약이 있다.</p>
 <p>촉각 지식을 촉각 하드웨어와 분리하기 위해, Teacher의 촉각 인식 행동을 아키텍처 변경이 없는 기존 VLA Student에 증류하는 오프라인 Tactile Distillation(TD) 프레임워크를 제안한다.</p>
@@ -707,9 +702,9 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <div class="math-block">\[\alpha_d=0\quad\Rightarrow\quad
 \tilde a=a^{GT}\]</div>
 <h3 id="block-3feb12c0115c808ea796fa8d7ef96e92">전체 학습과정</h3>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8064-9bf3-fb2e0d74adad-web.webp" alt="" loading="lazy" width="1254" height="1288" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8064-9bf3-fb2e0d74adad-web.webp" alt="전체 학습과정 부분의 그림" loading="lazy" width="1254" height="1288" /></figure>
 <h3 id="block-3feb12c0115c80a8b0b5e66e9f5b1aa4">Hardware</h3>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80c0-a6b3-fb2fe89fe62d-web.webp" alt="" loading="lazy" width="732" height="1348" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80c0-a6b3-fb2fe89fe62d-web.webp" alt="Hardware 부분의 그림" loading="lazy" width="732" height="1348" /></figure>
 <h4 id="block-3feb12c0115c80caadafd75417fe3f03">카메라 사양</h4>
 <p>로봇 손목에 IMX335 5MP 카메라를 장착하였다.</p>
 <h4 id="block-3feb12c0115c809790a1ef9ed8ee3a60">영상 해상도</h4>
@@ -717,7 +712,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <h4 id="block-3feb12c0115c8004bc95fd3fa5a5b6d3">촉각 센서</h4>
 <p>접촉이 많은 물체 조작을 수행하기 위해, 그림 4와 같이 고밀도 촉각 센서 배열이 장착된 평행 그리퍼를 사용한다.</p>
 <p>하나의 전극에는 10 × 10 형태로 배열된 100개의 독립적인 촉각 감지 요소(Taxel)가 있다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8066-ae99-dfb4c6c5f460.png" alt="" loading="lazy" width="1310" height="626" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8066-ae99-dfb4c6c5f460.png" alt="촉각 센서 부분의 그림" loading="lazy" width="1310" height="626" /></figure>
 <p>각 측정 지점에서 감지할 수 있는 힘의 범위는 1~9 N이다.</p>
 <p>또한 초당 120번 촉각 데이터를 측정하므로, 접촉 힘이 시간에 따라 어떻게 변하는지 관측할 수 있다.</p>
 <p>이러한 높은 시간 및 공간 해상도는 힘 분포의 이동, 미끄러짐의 초기 징후, 국소적인 압력 변화 등 접촉 동역학을 정밀하게 모니터링할 수 있도록 하며, 이는 접촉이 많은 상황에서 안전하고 안정적인 조작을 수행하는 데 중요하다.</p>
@@ -750,7 +745,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <p>제안한 HapticVLA를 공정하게 평가하기 위해 세 가지 대표적인 정책인 SmolVLA, X-VLA, VLA-0와 성능을 비교한다.</p>
 <ul><li>SmolVLA와 비교하면 SA-RWFM과 Tactile Distillation을 추가했을 때 얼마나 성능이 개선되는지 확인할 수 있다.</li><li>X-VLA(9억 파라미터)는 비교적 작은 모델 크기와 대규모의 다양한 데이터셋을 통한 사전학습으로 높은 로봇 플랫폼 간 적응 능력을 갖추고 있기 때문에 비교 대상으로 선정하였다.</li><li>VLA-0를 Baseline에 포함함으로써, SO-101 로봇 팔에서 SmolVLA보다 높은 성능을 보였던 더 큰 모델과 비교할 수 있다.</li></ul>
 <p>실험에서는 모든 Baseline 모델을 HapticVLA의 미세조정에 사용한 것과 동일한 자체 구축 데이터셋으로 미세조정하였다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-805d-a751-cb26326cb901-web.webp" alt="" loading="lazy" width="1376" height="610" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-805d-a751-cb26326cb901-web.webp" alt="Main Results 부분의 그림" loading="lazy" width="1376" height="610" /></figure>
 <p>그림 5는 세 가지 접촉 중심 조작 작업에 대한 성공률을 보여준다.</p>
 <p>기본 SmolVLA는 와플과 달걀처럼 매우 깨지기 쉬운 물체를 조작하는 데 어려움을 보였지만, HapticVLA는 큰 성능 향상을 나타냈으며 특히 달걀 조작에서는 기본 모델보다 성공률이 절대적으로 45%p 향상되었다.</p>
 <p>제안한 SA-RWFM Action Expert를 SmolVLA에 통합한 경우에도 상당한 성능 향상이 나타났으며, 평균 성공률 75%를 달성하고 세 가지 작업 중 두 가지에서 85%의 성공률을 기록하였다.</p>
@@ -769,7 +764,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <p>Tactile Distillation을 적용하고, 비동기 SmolVLA 추론을 사용하는 설정이다.</p>
 <h4 id="block-3feb12c0115c8003924cdad3b75c9c16">4. With TD</h4>
 <p>Tactile Distillation을 적용하고, 동기 SmolVLA 추론을 사용하는 설정이다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80ed-a692-ee94965619f4.png" alt="" loading="lazy" width="668" height="258" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80ed-a692-ee94965619f4.png" alt="4. With TD 부분의 그림" loading="lazy" width="668" height="258" /></figure>
 <p>Table I는 Tactile Distillation이 접촉 중심 조작 성능을 상당히 개선하며, SA-RWFM과 TD를 함께 적용한 경우 세 가지 작업에서 가장 높은 평균 성공률을 달성함을 보여준다.</p>
 <h4 id="block-3feb12c0115c80e2a50ffb6c07aa7262">Async 추론의 영향</h4>
 <p>일반적으로 비동기 추론은 로봇이 행동을 수행하는 동안 다음 행동 청크를 미리 계산하여 추론 대기시간을 줄이기 위한 방법이다.</p>
@@ -810,7 +805,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=18" type="module"></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/post.js?v=19" type="module"></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

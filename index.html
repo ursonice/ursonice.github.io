@@ -55,7 +55,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=44" />
   </head>
   <body>
     <a class="skip-link" href="#posts">본문으로 이동</a>
@@ -143,25 +143,19 @@
       </section>
 
       <section class="section shell" id="posts" aria-labelledby="posts-title">
-        <div class="toolbar">
-          <div class="section-heading">
-            <h2 id="posts-title">Recent</h2>
-          </div>
-          <label class="search-box">
-            <span class="sr-only">게시글 검색</span>
-            <input type="search" data-search placeholder="논문, 키워드, 태그 검색" />
-          </label>
+        <div class="section-heading">
+          <h2 id="posts-title">Recent</h2>
         </div>
-        <div class="segmented" data-filters role="group" aria-label="토픽 필터"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All 187</button><button class="filter-button" type="button" data-filter="AI/ Deep Learning" aria-pressed="false">AI/ Deep Learning 64</button><button class="filter-button" type="button" data-filter="Kubernetes" aria-pressed="false">Kubernetes 39</button><button class="filter-button" type="button" data-filter="Coding Test" aria-pressed="false">Coding Test 20</button><button class="filter-button" type="button" data-filter="Application" aria-pressed="false">Application 16</button><button class="filter-button" type="button" data-filter="Python" aria-pressed="false">Python 12</button><button class="filter-button" type="button" data-filter="C/ C++" aria-pressed="false">C/ C++ 9</button><button class="filter-button" type="button" data-filter="Tools" aria-pressed="false">Tools 8</button><button class="filter-button" type="button" data-filter="Reinforcement Learning" aria-pressed="false">Reinforcement Learning 7</button><button class="filter-button" type="button" data-filter="ONNX-MLIR" aria-pressed="false">ONNX-MLIR 6</button><button class="filter-button" type="button" data-filter="Mathematics" aria-pressed="false">Mathematics 4</button><button class="filter-button" type="button" data-filter="Robotics" aria-pressed="false">Robotics 2</button></div>
+        <div class="segmented" data-filters role="group" aria-label="토픽 필터"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All 187</button><button class="filter-button" type="button" data-filter="AI/ Deep Learning" aria-pressed="false">AI/ Deep Learning 64</button><button class="filter-button" type="button" data-filter="Kubernetes" aria-pressed="false">Kubernetes 39</button><button class="filter-button" type="button" data-filter="Coding Test" aria-pressed="false">Coding Test 20</button><button class="filter-button" type="button" data-filter="Application" aria-pressed="false">Application 16</button><button class="filter-button" type="button" data-filter="Python" aria-pressed="false">Python 12</button><button class="filter-button" type="button" data-filter="C/ C++" aria-pressed="false">C/ C++ 9</button><button class="filter-button" type="button" data-filter="Tools" aria-pressed="false">Tools 8</button><a class="filter-more" href="#topics">주제 11개 모두 <span aria-hidden="true">↓</span></a></div>
 
         <div class="post-grid" data-posts aria-live="polite">
-        <a class="post-card" href="/posts/casual-transformer/">
+        <a class="post-card is-lead" href="/posts/casual-transformer/">
           <div class="post-meta">
             <span class="cat">AI/ Deep Learning</span>
             
           </div>
           <h3>Casual Transformer</h3>
-          <p>LLM Pretraining 단계에서는 별도의 사람이 라벨을 붙이지 않고 텍스트 데이터 자체로부터 다음 단어를 예측하도록 학습한다. 입력 데이터 자체에서 정답(다음 토큰)을 추출해 학습한다는 점에서 자기지도 학습(Self-Supervised Learning)이라고 한다. 예를 들어 “나는 오늘 학교에 간</p>
+          <p>LLM Pretraining 단계에서는 별도의 사람이 라벨을 붙이지 않고 텍스트 데이터 자체로부터 다음 단어를 예측하도록 학습한다. 입력 데이터 자체에서 정답(다음 토큰)을 추출해 학습한다는 점에서 자기지도 학습(Self-Supervised Learning)이라고 한다. 예를 들어 “나는 오늘 학교에…</p>
           <div class="post-footer">
             <span>2027년 1월 1일</span>
             <span>13분 분량</span>
@@ -173,7 +167,7 @@
             
           </div>
           <h3>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰</h3>
-          <p>Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해 제안</p>
+          <p>Lepard(Learning Partial Point Cloud Matching in Rigid and Deformable Scenes)는 실제 3차원 스캔 환경에서 빈번히 발생하는 부분 겹침(Partial Overlap)과 비강체 변형(Deformable Scenes) 문제를 동시에 해결하기 위해…</p>
           <div class="post-footer">
             <span>2026년 12월 8일</span>
             <span>42분 분량</span>
@@ -185,7 +179,7 @@
             
           </div>
           <h3>생성 모델 4장</h3>
-          <p>분포의 모양을 결정짓는 파라미터(평균, 분산 등)를 θ라고 한다면 앞으로 우리는 확률 분포 표현식을 다음과 같이 표현한다. 같은 수식이지만 무엇을 변수로 보는지에 따라 의미가 달라진다. 확률밀도(Probability Density): 파라미터 θ를 고정하고, 데이터 x를 변수로 본다. &quot;이 모델에서는 어</p>
+          <p>분포의 모양을 결정짓는 파라미터(평균, 분산 등)를 θ라고 한다면 앞으로 우리는 확률 분포 표현식을 다음과 같이 표현한다. 같은 수식이지만 무엇을 변수로 보는지에 따라 의미가 달라진다. 확률밀도(Probability Density): 파라미터 θ를 고정하고, 데이터 x를 변수로 본다. &quot;이 모델에서는…</p>
           <div class="post-footer">
             <span>2026년 11월 2일</span>
             <span>41분 분량</span>
@@ -197,7 +191,7 @@
             
           </div>
           <h3>생성 모델 3장</h3>
-          <p>우리가 가진 데이터는 어떤 확률분포에서 생성되었을 것이다. 하지만 실제로 데이터를 수집했을 때, 우리는 그 확률분포가 어떻게 생겼는지 알지 못한다. 데이터가 어떤 원인으로 생성되었는지도 알지 못한다. 그렇다면 관측된 데이터만 가지고 원래의 확률분포를 알아낼 수 있을까? 그 분포를 알아냈다면, 비슷한 데이</p>
+          <p>우리가 가진 데이터는 어떤 확률분포에서 생성되었을 것이다. 하지만 실제로 데이터를 수집했을 때, 우리는 그 확률분포가 어떻게 생겼는지 알지 못한다. 데이터가 어떤 원인으로 생성되었는지도 알지 못한다. 그렇다면 관측된 데이터만 가지고 원래의 확률분포를 알아낼 수 있을까? 그 분포를 알아냈다면, 비슷한…</p>
           <div class="post-footer">
             <span>2026년 10월 19일</span>
             <span>40분 분량</span>
@@ -209,7 +203,7 @@
             
           </div>
           <h3>FD-VLA 논문리뷰</h3>
-          <p>1. 기존 문제점 VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 2. 핵심 아이디어 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을</p>
+          <p>VLA가 정밀한 접촉 작업을 수행하려면 힘(Force) 정보가 중요하지만, 힘-토크 센서는 비용이 높고 하드웨어 복잡성을 증가시킨다. 학습 단계에서는 실제 힘 센서 정보를 활용하되, 추론 단계에서는 카메라 영상과 로봇 상태만으로 힘과 관련된 특징을 예측하는 FDM을 학습한다. 이를 위해 Force…</p>
           <div class="post-footer">
             <span>2026년 10월 16일</span>
             <span>18분 분량</span>
@@ -221,7 +215,7 @@
             
           </div>
           <h3>HapticVLA 논문리뷰</h3>
-          <p>1. 기존 문제점 VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 2. 핵심 아이디어 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를</p>
+          <p>VLA가 정교하고 안전한 접촉 작업을 수행하려면 촉각 정보가 중요하지만, 전용 촉각 센서는 비용이 높고 로봇 플랫폼 간 재현성이 떨어진다. 학습 단계에서는 촉각 센서를 활용하되, 추론 단계에서는 촉각 센서 없이도 촉각을 고려한 행동을 수행하는 VLA를 제안한다. 이를 위해 SA-RWFM(Teacher…</p>
           <div class="post-footer">
             <span>2026년 10월 16일</span>
             <span>31분 분량</span>
@@ -233,7 +227,7 @@
             
           </div>
           <h3>PFD 논문 분석</h3>
-          <p>Student가 관측하는 정보를 H Teacher와 Student의 출력차이 correction을 r Adapter를 g(·) 하자. → Student가 가진 정보 H만으로 실제 correction r을 어디까지 예측할 수 있을까? Teacher: (proprioception,depth) Student:</p>
+          <p>Student가 관측하는 정보를 H Teacher와 Student의 출력차이 correction을 r Adapter를 g(·) 하자. → Student가 가진 정보 H만으로 실제 correction r을 어디까지 예측할 수 있을까? Teacher: (proprioception,depth)…</p>
           <div class="post-footer">
             <span>2026년 10월 11일</span>
             <span>11분 분량</span>
@@ -246,7 +240,7 @@
           </div>
           <h3>Protecting Language Models Against Unauthorized Distillation through
 Trace Rewriting 논문리뷰</h3>
-          <p>Knowledge Distillation은 LLM의 능력을 더 작고 효율적인 Student 모델로 전달하기 위해 널리 사용되는 기술이다. 그러나 공격자가 Teacher API의 응답을 대량 수집하여 Student를 학습시키면, 원본 모델 개발에 투입된 비용을 부담하지 않고도 그 능력을 모방할 수 있는 U</p>
+          <p>Knowledge Distillation은 LLM의 능력을 더 작고 효율적인 Student 모델로 전달하기 위해 널리 사용되는 기술이다. 그러나 공격자가 Teacher API의 응답을 대량 수집하여 Student를 학습시키면, 원본 모델 개발에 투입된 비용을 부담하지 않고도 그 능력을 모방할 수 있는…</p>
           <div class="post-footer">
             <span>2026년 10월 10일</span>
             <span>17분 분량</span>
@@ -258,7 +252,7 @@ Trace Rewriting 논문리뷰</h3>
             
           </div>
           <h3>Distillation Robustifies Unlearning 논문리뷰</h3>
-          <p>기존 LLM의 Unlearning은 특정 지식을 잊은 것처럼 행동하도록 만들지만 내부의 잠재 능력은 여전히 남아 있어 조금의 Fine-tuning만으로도 해당 지식이 복구되는 문제가 있다. 본 논문에서는 이러한 문제를 해결하기 위해 Unlearning과 Knowledge Distillation을 결합한</p>
+          <p>기존 LLM의 Unlearning은 특정 지식을 잊은 것처럼 행동하도록 만들지만 내부의 잠재 능력은 여전히 남아 있어 조금의 Fine-tuning만으로도 해당 지식이 복구되는 문제가 있다. 본 논문에서는 이러한 문제를 해결하기 위해 Unlearning과 Knowledge Distillation을 결합한…</p>
           <div class="post-footer">
             <span>2026년 10월 10일</span>
             <span>11분 분량</span>
@@ -270,7 +264,7 @@ Trace Rewriting 논문리뷰</h3>
             
           </div>
           <h3>PFD 논문 연구 실험</h3>
-          <p>… 분모는 Student가 동일한 입력 h를 받았을 때 발생할 수 있는 모든 Teacher residual r에 대한 평균 오차. 예를 들어 Student가 입력 A를 받았다고 하자. Student는 Aa와 Ab를 구분하지 못하기 때문에 두 경우 모두 0.3을 출력 원래 분모는 두 오차의 평균 … 이것이</p>
+          <p>분모는 Student가 동일한 입력 h를 받았을 때 발생할 수 있는 모든 Teacher residual r에 대한 평균 오차. 예를 들어 Student가 입력 A를 받았다고 하자. Student는 Aa와 Ab를 구분하지 못하기 때문에 두 경우 모두 0.3을 출력 원래 분모는 두 오차의 평균 … 이것이…</p>
           <div class="post-footer">
             <span>2026년 10월 9일</span>
             <span>9분 분량</span>
@@ -282,26 +276,14 @@ Trace Rewriting 논문리뷰</h3>
             
           </div>
           <h3>PPO의 평균과 분산 해석</h3>
-          <p>학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. LCLIP = Eₜ [ min( rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ) ] 여기서 가장 중요한 정의가 … 이다. 즉, rₜ&gt;1 이면 … 이므로 현재 pol</p>
+          <p>학습도중 P1_v8(보라색) 그래프의 개형이 Reward는 상승하는데 Entropy가 감소하지 않는 것이 어떻게 발생하는지에 대해서 알아본다. LCLIP = Eₜ [ min( rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ) ] 여기서 가장 중요한 정의가 … 이다. 즉, rₜ&gt;1 이면 … 이므로 현재…</p>
           <div class="post-footer">
             <span>2026년 9월 30일</span>
             <span>5분 분량</span>
           </div>
         </a>
-        <a class="post-card" href="/posts/%EC%83%9D%EC%84%B1-%EB%AA%A8%EB%8D%B8-2%EC%9E%A5/">
-          <div class="post-meta">
-            <span class="cat">AI/ Deep Learning</span>
-            
-          </div>
-          <h3>생성 모델 2장</h3>
-          <p>1장의 문제였던 실제 데이터 분포를 학습하기 위해 신경망 fθ(x)를 도입했으나, 이를 확률분포로 만들기 위한 정규화 상수 적분을 풀 수 없어 막혔다. 따라서 이 장은 적분이 수학적으로 이미 풀려 있어 넓이가 1이 되는 강력한 도구인 '가우시안(Gaussian)'의 특성에 대해서 다룬다. 그리고 이후 3</p>
-          <div class="post-footer">
-            <span>2026년 9월 26일</span>
-            <span>12분 분량</span>
-          </div>
-        </a>
         </div>
-        <p class="empty-state" data-empty hidden>검색 결과가 없습니다. 다른 키워드로 다시 시도해보세요.</p>
+        <p class="empty-state" data-empty hidden>조건에 맞는 글이 없습니다.</p>
       </section>
 
       <section class="section shell" id="topics" aria-labelledby="topics-title">
@@ -324,7 +306,7 @@ Trace Rewriting 논문리뷰</h3>
     </footer>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="assets/js/main.js?v=5" type="module"></script>
-    <script src="assets/js/palette.js?v=10" defer></script>
+    <script src="assets/js/main.js?v=6" type="module"></script>
+    <script src="assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

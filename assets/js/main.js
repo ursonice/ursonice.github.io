@@ -1,5 +1,6 @@
-// Homepage: search / topic filters / tag filters / load-more over the post list.
-// Fetches the lightweight data/posts-index.json (list fields + text excerpt), not the
+// Homepage: topic filters / tag filters / load-more over the post list. Search is the
+// header's, on every page (palette.js).
+// Fetches the lightweight data/posts-index.json (list fields + a short excerpt), not the
 // full notion-posts.json with every post body. Theme toggle / header scroll / footer
 // year live in assets/js/theme.js (shared by every page).
 const DATA_URL = "/data/posts-index.json";
@@ -9,10 +10,14 @@ const state = {
   profile: null,
   activeTopic: "all",
   activeTag: null,
-  query: "",
   pageSize: 12,
-  visible: 12,
+  visible: 0,
 };
+
+// The unfiltered list opens with the newest post at double width, which takes two of the
+// twelve places. Mirrors scripts/gen-home-page.mjs.
+const hasLead = () => state.activeTopic === "all" && !state.activeTag;
+const firstPage = () => state.pageSize - (hasLead() ? 1 : 0);
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 
@@ -37,8 +42,6 @@ const formatDate = (value) => {
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "short", day: "numeric" }).format(date);
 };
-
-const normalize = (value = "") => value.toString().trim().toLowerCase();
 
 const esc = (value = "") =>
   value.toString().replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -68,34 +71,34 @@ const topicSlug = (s) =>
     .replace(/[^a-z0-9가-힣]+/g, "-")
     .replace(/^-+|-+$/g, "") || "topic";
 
+// The biggest topics as one line of shortcuts; the full list is "Browse by topic" below.
+// Mirrors scripts/gen-home-page.mjs.
+const TOP_TOPICS = 7;
 const renderFilters = () => {
   const container = $("[data-filters]");
   const topics = uniqueTopics(state.posts);
-  const buttons = [["all", `All ${state.posts.length}`], ...topics.map(([topic, count]) => [topic, `${topic} ${count}`])];
-  container.innerHTML = buttons
-    .map(
-      ([value, label]) =>
-        `<button class="filter-button" type="button" data-filter="${esc(value)}" aria-pressed="${value === state.activeTopic}">${esc(label)}</button>`,
-    )
-    .join("");
+  const buttons = [
+    ["all", `All ${state.posts.length}`],
+    ...topics.slice(0, TOP_TOPICS).map(([topic, count]) => [topic, `${topic} ${count}`]),
+  ];
+  container.innerHTML =
+    buttons
+      .map(
+        ([value, label]) =>
+          `<button class="filter-button" type="button" data-filter="${esc(value)}" aria-pressed="${value === state.activeTopic}">${esc(label)}</button>`,
+      )
+      .join("") +
+    (topics.length > TOP_TOPICS
+      ? `<a class="filter-more" href="#topics">주제 ${topics.length}개 모두 <span aria-hidden="true">↓</span></a>`
+      : "");
 };
 
-// Plain-text search haystack (title + summary + category + tags + body excerpt).
-const searchText = (post) => {
-  if (post._search == null) {
-    post._search = normalize([post.title, post.summary, post.category, ...(post.tags || []), post.plain || ""].join(" "));
-  }
-  return post._search;
-};
-
-const filteredPosts = () => {
-  const q = normalize(state.query);
-  return state.posts.filter((post) => {
+const filteredPosts = () =>
+  state.posts.filter((post) => {
     const topicMatch = state.activeTopic === "all" || post.category === state.activeTopic;
     const tagMatch = !state.activeTag || (post.tags || []).includes(state.activeTag);
-    return topicMatch && tagMatch && (!q || searchText(post).includes(q));
+    return topicMatch && tagMatch;
   });
-};
 
 const renderPosts = () => {
   const container = $("[data-posts]");
@@ -105,13 +108,13 @@ const renderPosts = () => {
 
   empty.hidden = posts.length > 0;
   container.innerHTML = shown
-    .map((post) => {
+    .map((post, i) => {
       const tags = (post.tags || []).slice(0, 2);
       const href = `/posts/${encodeURIComponent((post.slug || "").normalize("NFC"))}/`;
       // With one topic chosen, every card would carry the same label.
       const cat = state.activeTopic === "all" ? `<span class="cat">${esc(post.category || "Notes")}</span>` : "";
       return `
-        <a class="post-card" href="${href}">
+        <a class="post-card${i === 0 && hasLead() ? " is-lead" : ""}" href="${href}">
           <div class="post-meta">
             ${cat}
             ${tags
@@ -171,7 +174,7 @@ const renderActiveTag = () => {
 
 const setActiveTag = (tag) => {
   state.activeTag = tag || null;
-  state.visible = state.pageSize;
+  state.visible = firstPage();
   renderActiveTag();
   renderPosts();
 };
@@ -194,17 +197,11 @@ const renderStats = () => {
 };
 
 const bindEvents = () => {
-  $("[data-search]").addEventListener("input", (event) => {
-    state.query = event.target.value;
-    state.visible = state.pageSize;
-    renderPosts();
-  });
-
   $("[data-filters]").addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     state.activeTopic = button.dataset.filter;
-    state.visible = state.pageSize;
+    state.visible = firstPage();
     // Update in place: a re-render would drop focus and rewind the one-line row on phones.
     const row = event.currentTarget;
     row.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
@@ -253,6 +250,7 @@ const init = async () => {
 
   const tagParam = new URLSearchParams(location.search).get("tag");
   if (tagParam) state.activeTag = tagParam;
+  state.visible = firstPage();
 
   renderStats();
   renderFilters();

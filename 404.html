@@ -34,20 +34,34 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
   </head>
   <body>
-    <main class="shell" style="min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 80px 0;">
-      <div>
-        <p class="eyebrow">404</p>
-        <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 16px;">
-          페이지를 찾을 수 없습니다
-        </h1>
-        <p style="color: var(--muted); margin-bottom: 28px;">
-          주소가 바뀌었거나 삭제된 페이지일 수 있어요.
-        </p>
-        <a class="button" href="/">← 홈으로 돌아가기</a>
+    <a class="skip-link" href="#missing">본문으로 이동</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="/" aria-label="Woojae Joo home">
+        <span class="brand-mark"><img src="/assets/images/favicon.svg" alt="" /></span>
+        <span class="brand-text"><span class="brand-name">Woojae Joo</span><span class="brand-sub">ursonice</span></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/#posts">Writing</a>
+        <a href="/#topics">Topics</a>
+        <a href="/cv.html">CV</a>
+        <a href="/archive.html">Archive</a>
+        <a href="https://github.com/ursonice" data-profile-link="github" rel="me" target="_blank">GitHub</a>
+      </nav>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="테마 전환"><span aria-hidden="true" data-theme-icon>◐</span></button>
+    </header>
+    <main class="section shell missing-page" id="missing">
+      <p class="eyebrow">404</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 삭제된 글일 수 있어요. 제목이나 내용으로 찾아보세요.</p>
+      <div class="hero-actions">
+        <button class="button primary" type="button" data-open-search>글 검색</button>
+        <a class="button ghost" href="/archive.html">전체 글 보기</a>
       </div>
     </main>
+    <script src="/assets/js/theme.js?v=1" defer></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>

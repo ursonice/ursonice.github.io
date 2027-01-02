@@ -2,14 +2,18 @@
 // Reuses posts already loaded by main.js / post.js (window.__POSTS__), or fetches once on demand.
 (() => {
   const DATA_URL = "/data/posts-index.json";
+  const TEXT_URL = "/data/search-text.json"; // every post's whole body, by id
   let overlay = null;
   let input = null;
   let list = null;
+  let status = null;
   let emptyEl = null;
   let results = [];
   let active = 0;
   let fetching = null; // shared promise → concurrent opens fire one fetch, not several
   let lastFocused = null;
+  let bodies = null; // null until TEXT_URL has arrived
+  let fetchingBodies = null;
 
   const esc = (s = "") =>
     String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -17,7 +21,7 @@
 
   const data = async () => {
     if (Array.isArray(window.__POSTS__) && window.__POSTS__.length) return window.__POSTS__;
-    fetching ??= fetch(DATA_URL, { cache: "force-cache" })
+    fetching ??= fetch(DATA_URL)
       .then((r) => r.json())
       .then((d) => d.posts || [])
       .catch(() => {
@@ -25,6 +29,20 @@
         return [];
       });
     return fetching;
+  };
+
+  // The titles and summaries answer at once; the bodies join in when they have loaded.
+  const loadBodies = () => {
+    fetchingBodies ??= fetch(TEXT_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .catch(() => {
+        fetchingBodies = null; // allow a retry on the next open
+        return {};
+      })
+      .then((texts) => {
+        bodies = texts;
+        if (!overlay.hidden && input.value.trim()) render(input.value, results[active]?.id);
+      });
   };
 
   const build = () => {
@@ -35,16 +53,18 @@
       <div class="cmdk-backdrop" data-cmdk-close></div>
       <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="글 검색">
         <div class="cmdk-head">
-          <input class="cmdk-input" type="text" placeholder="제목·내용·태그 검색…" aria-label="글 검색" autocomplete="off" enterkeyhint="go" />
+          <input class="cmdk-input" type="text" placeholder="제목·내용·태그 검색…" aria-label="글 검색" autocomplete="off" enterkeyhint="go" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdk-list" />
+          <span class="cmdk-count" role="status"></span>
           <button class="cmdk-close" type="button" data-cmdk-close>닫기</button>
         </div>
-        <ul class="cmdk-list" role="listbox"></ul>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="검색 결과"></ul>
         <div class="cmdk-empty" hidden>결과가 없습니다</div>
       </div>`;
     document.body.appendChild(overlay);
     input = overlay.querySelector(".cmdk-input");
     list = overlay.querySelector(".cmdk-list");
     emptyEl = overlay.querySelector(".cmdk-empty");
+    status = overlay.querySelector(".cmdk-count");
     overlay.querySelectorAll("[data-cmdk-close]").forEach((el) => el.addEventListener("click", close));
     input.addEventListener("input", () => render(input.value));
     input.addEventListener("keydown", onKey);
@@ -54,6 +74,11 @@
       if (e.key === "Escape") {
         e.preventDefault();
         close();
+      }
+      // Two stops, the field and 닫기: Tab must not wander into the page underneath.
+      if (e.key === "Tab") {
+        e.preventDefault();
+        (document.activeElement === input ? overlay.querySelector(".cmdk-close") : input).focus();
       }
     });
   };
@@ -69,6 +94,7 @@
     list.innerHTML = "";
     emptyEl.textContent = "불러오는 중…";
     emptyEl.hidden = false;
+    loadBodies();
     await data();
     render(input.value); // may already hold what was typed while loading
   };
@@ -79,28 +105,47 @@
     if (lastFocused?.focus) lastFocused.focus();
   };
 
-  const render = async (q) => {
-    const query = q.trim().toLowerCase();
+  // Where the words were found, when the title doesn't show it: "…앞 문장 [찾은 말] 뒤 문장…".
+  const snippet = (p, words) => {
+    const title = p.title.toLowerCase();
+    const word = words.find((w) => !title.includes(w));
+    if (!word) return "";
+    for (const text of [p.summary, bodies?.[p.id] ?? p.plain]) {
+      const at = (text || "").toLowerCase().indexOf(word);
+      if (at < 0) continue;
+      const from = Math.max(0, at - 28);
+      const end = at + word.length;
+      return `<span class="cmdk-item-text">${from ? "…" : ""}${esc(text.slice(from, at))}<mark>${esc(text.slice(at, end))}</mark>${esc(text.slice(end, end + 90))}</span>`;
+    }
+    return "";
+  };
+
+  // Every word has to appear somewhere in the post, in any order.
+  const render = async (q, keep) => {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const all = await data();
-    // Same fields as the home page's search; posts with the words in the title come first.
-    const inTitle = (p) => p.title.toLowerCase().includes(query);
-    results = (
-      query
-        ? all
-            .filter((p) =>
-              [p.title, p.summary, p.category, ...(p.tags || []), p.plain].join(" ").toLowerCase().includes(query),
-            )
-            .sort((a, b) => inTitle(b) - inTitle(a))
-        : all.slice(0, 8)
-    ).slice(0, 20);
-    active = 0;
+    // Posts with the words in the title come first. Every match is listed: this is the
+    // site's only search.
+    const inTitle = (p) => words.every((w) => p.title.toLowerCase().includes(w));
+    const haystack = (p) =>
+      [p.title, p.summary, p.category, ...(p.tags || []), bodies?.[p.id] ?? p.plain].join(" ").toLowerCase();
+    results = words.length
+      ? all
+          .filter((p) => {
+            const text = haystack(p);
+            return words.every((w) => text.includes(w));
+          })
+          .sort((a, b) => inTitle(b) - inTitle(a))
+      : all.slice(0, 8);
     list.innerHTML = results
       .map(
         (p, i) =>
-          `<li class="cmdk-item${i === 0 ? " is-active" : ""}" role="option" data-i="${i}"><span class="cmdk-item-title">${esc(p.title)}</span><span class="cmdk-item-cat">${esc(p.category || "Notes")}</span></li>`,
+          `<li class="cmdk-item" role="option" id="cmdk-${i}" data-i="${i}"><span class="cmdk-item-title">${esc(p.title)}</span><span class="cmdk-item-cat">${esc(p.category || "Notes")}</span>${words.length ? snippet(p, words) : ""}</li>`,
       )
       .join("");
-    emptyEl.textContent = "결과가 없습니다";
+    setActive(Math.max(0, results.findIndex((p) => p.id === keep)));
+    status.textContent = words.length && results.length ? `${results.length}개` : "";
+    emptyEl.textContent = bodies || !words.length ? "결과가 없습니다" : "본문에서 찾는 중…";
     emptyEl.hidden = results.length > 0;
     list.querySelectorAll(".cmdk-item").forEach((li) => {
       li.addEventListener("click", () => go(Number(li.dataset.i)));
@@ -110,7 +155,12 @@
 
   const setActive = (i) => {
     active = i;
-    list.querySelectorAll(".cmdk-item").forEach((li, idx) => li.classList.toggle("is-active", idx === i));
+    list.querySelectorAll(".cmdk-item").forEach((li, idx) => {
+      li.classList.toggle("is-active", idx === i);
+      li.setAttribute("aria-selected", String(idx === i));
+    });
+    if (results.length) input.setAttribute("aria-activedescendant", `cmdk-${i}`);
+    else input.removeAttribute("aria-activedescendant");
   };
 
   const go = (i) => {
@@ -142,6 +192,8 @@
       overlay && !overlay.hidden ? close() : open();
     }
   });
+
+  document.querySelector("[data-open-search]")?.addEventListener("click", open); // 404 page
 
   // Without a button, search would be out of reach on phones and unknown to everyone else.
   const themeToggle = document.querySelector(".site-header [data-theme-toggle]");

@@ -12,12 +12,16 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { SITE, esc, topicSlug, cleanSlug, fmtDateKo, THEME_BOOTSTRAP, ASSET_VER, assertPosts } from "./lib/shared.mjs";
 
 import { ogCard } from "./lib/og.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
+import { fillImageAlts } from "./lib/image-alt.mjs";
+import { bodyLinkFixer } from "./lib/body-links.mjs";
 
 const data = JSON.parse(readFileSync("data/notion-posts.json", "utf8"));
 const posts = Array.isArray(data.posts) ? data.posts : [];
 assertPosts(posts, "gen-post-pages"); // never rmSync the live pages over empty data
 
 const fmtDate = fmtDateKo;
+const fixLinks = bodyLinkFixer(posts);
 
 // Prerendered article HTML — mirrors post.js renderPost so Google sees the full body in the
 // STATIC /posts/<slug>/index.html instead of an empty JS-filled shell. (Without this, the page
@@ -29,14 +33,13 @@ const articleHtml = (post) => {
   const tagsHtml = (post.tags || [])
     .map((t) => `<a class="meta-tag" href="/index.html?tag=${encodeURIComponent(t)}">#${esc(t)}</a>`)
     .join("");
-  const tagDot = (post.tags || []).length ? '<span class="dot"></span>' : "";
   const created = fmtDate(post.created);
   const updated = fmtDate(post.updated);
   const dateMeta =
     created && updated && created !== updated
-      ? `<span>작성 ${esc(created)}</span><span class="dot"></span><span>수정 ${esc(updated)}</span>`
+      ? `<span>작성 ${esc(created)}</span><span>수정 ${esc(updated)}</span>`
       : `<span>작성 ${esc(created || updated)}</span>`;
-  const bodyHtml = (post.html || "")
+  const bodyHtml = fillImageAlts(fixLinks(post.html), title)
     .normalize("NFC")
     .replace(/(src|href|data-full)="assets\//g, '$1="/assets/')
     .replace(/(src|href)="\.\//g, '$1="/');
@@ -51,9 +54,7 @@ const articleHtml = (post) => {
     </nav>
     <h1>${title}</h1>
     <div class="article-meta">
-      ${tagsHtml}
-      ${tagDot}
-      ${dateMeta}
+      <div class="meta-facts">${tagsHtml}<span>${readingMinutes(post.html)}분 분량</span>${dateMeta}</div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -77,6 +78,14 @@ const postHtml = readFileSync("post.html", "utf8");
 const bodyInner = (postHtml.match(/<body>([\s\S]*?)<\/body>/i)?.[1] || "")
   .replace(/(src|href)="assets\//g, '$1="/assets/')
   .replace(/(src|href)="\.\//g, '$1="/');
+
+// KaTeX and highlight.js, taken from post.html so the versions can't drift apart, and only
+// for the posts that have formulas or code.
+const libTags = (host) => (postHtml.match(new RegExp(`^ *<(?:link|script)[^\\n]*${host}[^\\n]*\\n`, "gm")) || []).join("");
+const KATEX = libTags("/npm/katex@");
+const HIGHLIGHT = libTags("/libs/highlight.js/");
+if (!KATEX || !HIGHLIGHT) throw new Error("gen-post-pages: KaTeX or highlight.js tags not found in post.html");
+const libs = (html = "") => (/\\[([]/.test(html) ? KATEX : "") + (html.includes("<pre") ? HIGHLIGHT : "");
 
 const head = (post, slug, url, img) => {
   const title = esc(post.title || "Woojae Joo");
@@ -155,13 +164,7 @@ const head = (post, slug, url, img) => {
     />
     <link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_VER.css}" />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
-  </head>`;
+${libs(post.html)}  </head>`;
 };
 
 // post.html's body contains an empty <article class="article" data-article>…loading…</article>

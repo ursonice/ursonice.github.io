@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+KR:wght@500..600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=43" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=44" />
   </head>
   <body>
     <a class="skip-link" href="#topic">본문으로 이동</a>
@@ -41,45 +41,49 @@
     </header>
     <main class="section shell" id="topic">
       <div class="section-heading">
-        <p class="eyebrow"><a href="/#topics">← Topics</a></p>
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="/">홈</a>
+          <span class="bc-sep" aria-hidden="true">›</span>
+          <a href="/#topics">주제</a>
+        </nav>
         <h1>ONNX-MLIR</h1>
-        <p>6 notes</p>
+        <p>글 6개</p>
       </div>
       <div class="post-grid">
           <a class="post-card" href="https://ursonice.github.io/posts/onnx-runtime%EC%97%90%EC%84%9C-custom-operator-%EA%B5%AC%ED%98%84-study/">
-            <h3>ONNX-Runtime에서 Custom Operator 구현 Study</h3>
-            <p>이 장은 ORT(ONNX-Runtime)에서 Custom Operator를 구현하는 방법에 대해 study한것을 설명한다. ONNX Operation은 하나 이상의 커널을 갖는다. 각 커널은 연산이 어떻게 실행되는지를 정의하며 커널은 특정 하드웨어에 대해 최적화되어 있다. 따라서 ORT가 다양한 하드웨어</p>
+            <h2>ONNX-Runtime에서 Custom Operator 구현 Study</h2>
+            <p>이 장은 ORT(ONNX-Runtime)에서 Custom Operator를 구현하는 방법에 대해 study한것을 설명한다. ONNX Operation은 하나 이상의 커널을 갖는다. 각 커널은 연산이 어떻게 실행되는지를 정의하며 커널은 특정 하드웨어에 대해 최적화되어 있다. 따라서 ORT가 다양한…</p>
             <div class="post-footer"><span>2023년 5월 30일</span><span>4분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/onnx-mlir-flow/">
-            <h3>ONNX-MLIR Flow</h3>
-            <p>이 장은 ONNX-MLIR의 소스코드를 분석하여 해당 코드의 역할을 파악한다. ONNX dialect가 Krnl 로 lowering되고 Krnl이 Affine과 LLVM으로 lowering된다. Conversion에 Pattern을 정의/ 구현/ 등록하고 Pass만들어준다. Pass를 진행하기 위해서는</p>
+            <h2>ONNX-MLIR Flow</h2>
+            <p>이 장은 ONNX-MLIR의 소스코드를 분석하여 해당 코드의 역할을 파악한다. ONNX dialect가 Krnl 로 lowering되고 Krnl이 Affine과 LLVM으로 lowering된다. Conversion에 Pattern을 정의/ 구현/ 등록하고 Pass만들어준다. Pass를 진행하기 위해서는…</p>
             <div class="post-footer"><span>2023년 3월 27일</span><span>4분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/emit-c/">
-            <h3>Emit C</h3>
-            <p>MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO</p>
+            <h2>Emit C</h2>
+            <p>MLIR-EmitC provides a way to translate ML models into C++ code. The repository contains scripts and tools to translate Keras and TensorFlow models into the TOSA and MHLO…</p>
             <div class="post-footer"><span>2022년 12월 29일</span><span>2분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/mlir-inference-code/">
-            <h3>MLIR Inference Code</h3>
+            <h2>MLIR Inference Code</h2>
             <p>이 장은 ONNX-MLIR을 통해 생성된 공유 라이브러리(.so)를 가지고 추론하는 코드를 공유한다. Code You need (.so) file Code Code</p>
             <div class="post-footer"><span>2022년 12월 15일</span><span>1분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/onnx-mlir-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C/">
-            <h3>ONNX-MLIR 설치 가이드</h3>
-            <p>이 장은 ONNX-MLIR 직접적인 환경설치 방법에 대해 다룬다. 사용되는 OS는 Ubuntu 20.04 LTS Amd64, Mac os M1 에서 설치가 가능하며 Raspi와 같이 Edge Device에서 사용되는 ARM architecture에서 시도해보았으나 설치가 불가능하다.(LLVM은 지원해주나</p>
+            <h2>ONNX-MLIR 설치 가이드</h2>
+            <p>이 장은 ONNX-MLIR 직접적인 환경설치 방법에 대해 다룬다. 사용되는 OS는 Ubuntu 20.04 LTS Amd64, Mac os M1 에서 설치가 가능하며 Raspi와 같이 Edge Device에서 사용되는 ARM architecture에서 시도해보았으나 설치가 불가능하다.(LLVM은…</p>
             <div class="post-footer"><span>2022년 12월 12일</span><span>7분 분량</span></div>
           </a>
           <a class="post-card" href="https://ursonice.github.io/posts/onnx-mlir-%EB%8B%A4%EB%A4%84%EB%B3%B4%EA%B8%B0-mobilenetv2-12/">
-            <h3>ONNX-MLIR 다뤄보기(MobileNetV2-12)</h3>
-            <p>이 장은 ONNX-MLIR로 모델을 컴파일 하는 방법에 대해 소개한다. Docker를 사용하거나 직접 설치해서 사용할 수 있다.(직접설치하는 방법 바로가기) 그리고 기존 onnx모델을 shared library형태에로 컴파일 한 후, Inference를 진행해본다. (환경) AMD64 Architectu</p>
+            <h2>ONNX-MLIR 다뤄보기(MobileNetV2-12)</h2>
+            <p>이 장은 ONNX-MLIR로 모델을 컴파일 하는 방법에 대해 소개한다. Docker를 사용하거나 직접 설치해서 사용할 수 있다.(직접설치하는 방법 바로가기) 그리고 기존 onnx모델을 shared library형태에로 컴파일 한 후, Inference를 진행해본다. (환경) AMD64…</p>
             <div class="post-footer"><span>2022년 12월 5일</span><span>10분 분량</span></div>
           </a>
       </div>
     </main>
     <footer class="site-footer"><div class="footer-inner"><p>© <span data-year></span> Woojae Joo · ursonice</p><div class="footer-links"><a href="/">← Blog</a></div></div></footer>
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/palette.js?v=10" defer></script>
+    <script src="/assets/js/palette.js?v=11" defer></script>
   </body>
 </html>
