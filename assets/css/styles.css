@@ -39,7 +39,7 @@
   --accent-ink: #0062c4;
   --accent-soft: #eaf3fe;
   --on-accent: #ffffff;
-  --code-ink: #d92d3a;
+  --code-ink: #a63a40;
 
   /* liquid glass */
   --glass: color-mix(in srgb, var(--surface) 62%, transparent);
@@ -82,7 +82,7 @@
   --accent-ink: #4aa3ff;
   --accent-soft: #0e1a2b;
   --on-accent: #ffffff;
-  --code-ink: #d92d3a;
+  --code-ink: #f2a7a4;
 
   --glass: color-mix(in srgb, var(--surface) 55%, transparent);
   --glass-strong: color-mix(in srgb, var(--surface) 72%, transparent);
@@ -1749,18 +1749,20 @@ p {
 .article-content :not(pre) > code {
   padding: 2px 7px;
   border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid color-mix(in srgb, var(--code-ink) 55%, #ffffff);
+  background: color-mix(in srgb, var(--code-ink) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--code-ink) 18%, transparent);
   color: var(--code-ink);
   font-family: var(--font-mono);
   font-size: 0.84em;
   font-weight: 400;
+  /* Code that wraps gets a closed box on every line, not one box cut in two. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-:root[data-theme="dark"] .article-content :not(pre) > code {
-  background: var(--surface-2);
-  border-color: color-mix(in srgb, var(--code-ink) 45%, var(--surface-2));
-  color: #ff6b76;
+/* Heading lines sit closer together than body text. */
+.article-content :is(h2, h3, h4, h5) > code {
+  padding-block: 0;
 }
 
 .article-content pre {

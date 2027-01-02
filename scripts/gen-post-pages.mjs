@@ -181,7 +181,8 @@ if (!pages.length) throw new Error("No valid post slugs");
 rmSync("posts", { recursive: true, force: true });
 for (const { post, slug, url, img, png } of pages) {
   const prerendered = `<article class="article" data-article data-prerendered>${articleHtml(post)}</article>`;
-  const bodyForPost = bodyInner.replace(ARTICLE_SHELL_RE, prerendered);
+  // A function, because in a plain string "$&" or "$$" in a post would be read as a command.
+  const bodyForPost = bodyInner.replace(ARTICLE_SHELL_RE, () => prerendered);
   mkdirSync(`posts/${slug}`, { recursive: true });
   writeFileSync(`posts/${slug}/og.png`, png);
   writeFileSync(`posts/${slug}/index.html`, `${head(post, slug, url, img)}\n  <body>${bodyForPost}</body>\n</html>\n`);
