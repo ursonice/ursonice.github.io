@@ -107,11 +107,11 @@
 <h4 id="block-21ab12c0115c80308599d6831f69a635">필요성</h4>
 <p>ConfigMap은 평문으로 데이터를 저장하므로, 민감한 정보 저장에는 적합하지 않다.</p>
 <p>따라서 Secret은 민감한 정보를 base64로 인코딩된 형태로 저장하여 기본적인 보호 기능 제공한다.</p>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80ed-ae71-d9b3cf655536.png" alt="" loading="lazy" width="2344" height="1216" /></figure>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8093-afe6-d270d4feb591.png" alt="" loading="lazy" width="2030" height="1288" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80ed-ae71-d9b3cf655536-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-80ed-ae71-d9b3cf655536.png" alt="" loading="lazy" width="2344" height="1216" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8093-afe6-d270d4feb591-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-8093-afe6-d270d4feb591.png" alt="" loading="lazy" width="2030" height="1288" /></figure>
 <h4 id="block-21ab12c0115c801d95aee1a76911df09">생성방법</h4>
 <ul><li>명령형(Imperative)<ul><li><code>--from-literal</code>을 반복하여 여러 key-value 추가 가능하다.<pre data-lang="bash"><code class="language-bash">kubectl create secret generic app-secret --from-literal=DB_HOST=mysql</code></pre>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8020-8efe-d13afaf39e64.png" alt="" loading="lazy" width="2224" height="1304" /></figure></li></ul></li><li>선언형 (Declarative)<ul><li>data 필드는 base64 인코딩 필수이다.</li><li><code>echo -n 'mysql' | base64</code> 명령어로 인코딩 가능하다.<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80d8-9685-cda621b45888.png" alt="" loading="lazy" width="2268" height="1334" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8020-8efe-d13afaf39e64-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-8020-8efe-d13afaf39e64.png" alt="" loading="lazy" width="2224" height="1304" /></figure></li></ul></li><li>선언형 (Declarative)<ul><li>data 필드는 base64 인코딩 필수이다.</li><li><code>echo -n 'mysql' | base64</code> 명령어로 인코딩 가능하다.<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80d8-9685-cda621b45888-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-80d8-9685-cda621b45888.png" alt="" loading="lazy" width="2268" height="1334" /></figure>
 <pre data-lang="yaml"><code class="language-yaml">apiVersion: v1
 kind: Secret
 metadata:
@@ -119,12 +119,12 @@ metadata:
 type: Opaque
 data:
   DB_PASSWORD: bXlzcWw=   # base64 인코딩된 'mysql'</code></pre>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80aa-b3a4-ef07b56922b6.png" alt="" loading="lazy" width="2342" height="1262" /></figure></li><li>인코딩된 값을 다시 디코딩 가능하다<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8025-887e-f27236387316.png" alt="" loading="lazy" width="2322" height="1312" /></figure></li></ul></li></ul>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80aa-b3a4-ef07b56922b6-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-80aa-b3a4-ef07b56922b6.png" alt="" loading="lazy" width="2342" height="1262" /></figure></li><li>인코딩된 값을 다시 디코딩 가능하다<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8025-887e-f27236387316-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-8025-887e-f27236387316.png" alt="" loading="lazy" width="2322" height="1312" /></figure></li></ul></li></ul>
 <h4 id="block-21ab12c0115c80789463f9640cbf4719">Type</h4>
 <p>secret 타입에는 여러가지가 존재한다.</p>
 <div class="table-wrap"><table><tr><td><strong>타입</strong></td><td><strong>용도</strong></td><td><strong>비고</strong></td></tr><tr><td>Opaque</td><td>일반적인 키-값 쌍 저장용 (기본값)</td><td>암호, API 키 등</td></tr><tr><td>kubernetes.io/service-account-token</td><td>서비스 어카운트 토큰</td><td>자동으로 생성됨</td></tr><tr><td>kubernetes.io/dockerconfigjson</td><td>Docker 이미지 풀 시크릿(JSON)</td><td>~/.docker/config.json 구조</td></tr><tr><td>kubernetes.io/basic-auth</td><td>기본 인증용 (username/password)</td><td>키 이름 username, password</td></tr><tr><td>kubernetes.io/ssh-auth</td><td>SSH 키 저장용</td><td>키 이름 ssh-privatekey</td></tr><tr><td>kubernetes.io/tls</td><td>TLS 인증서/키 저장용</td><td>tls.crt, tls.key 키 필요</td></tr></table></div>
 <h4 id="block-21ab12c0115c80d28a11e11b3a4da099">View Secret</h4>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80b0-9278-ddbc913f9072.png" alt="" loading="lazy" width="2304" height="1082" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-80b0-9278-ddbc913f9072-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-80b0-9278-ddbc913f9072.png" alt="" loading="lazy" width="2304" height="1082" /></figure>
 <h2 id="block-21ab12c0115c806c8edecc0e858f4494">Secrets in Pods</h2>
 <p>Secret을 파드에 활용하는 방법은 총 3가지가 존재한다.</p>
 <h4 id="block-21ab12c0115c80a4be06cab2b4c247c5">1. 이름으로 참조</h4>
@@ -132,7 +132,7 @@ data:
 <pre data-lang="yaml"><code class="language-yaml">envFrom:
 - secretRef:
     name: app-secret</code></pre>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8008-9763-e0646775c517.png" alt="" loading="lazy" width="2312" height="1330" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8008-9763-e0646775c517-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-8008-9763-e0646775c517.png" alt="" loading="lazy" width="2312" height="1330" /></figure>
 <h3 id="block-21ab12c0115c80659666e0c4d6068acb">2. 단일 키를 개별 주입</h3>
 <p>ConfigMap의 단일키 맵핑과 유사하다.</p>
 <pre data-lang="yaml"><code class="language-yaml">env:
@@ -152,7 +152,7 @@ data:
 volumeMounts:
 - name: secret-volume
   mountPath: &quot;/etc/secrets&quot;</code></pre>
-<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8028-a467-ef229e105609.png" alt="" loading="lazy" width="1924" height="1180" /></figure>
+<figure><img src="/assets/notion/kubernetes-secrets/21ab12c0-115c-8028-a467-ef229e105609-web.webp" data-full="/assets/notion/kubernetes-secrets/21ab12c0-115c-8028-a467-ef229e105609.png" alt="" loading="lazy" width="1924" height="1180" /></figure>
 <h3 id="block-21ab12c0115c80a9a108c081df73b140">주의사항</h3>
 <p>Secret은 암호화되지 않고 인코딩(base64)만 되어 있음으로 누구든 디코딩으로 내용확인이 가능하다.</p>
 <p>etcd에도 기본적으로 암호화되지 않다.</p>
@@ -188,7 +188,7 @@ volumeMounts:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

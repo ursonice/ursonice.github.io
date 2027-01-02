@@ -105,7 +105,7 @@
 <h2 id="block-448b12c0115c809eb06edcf77d7ce9e6">Teacher Forcing</h2>
 <p>위 표를 살펴보면 Target은 Input을 한 토큰씩 왼쪽으로 이동시킨 형태이며, 각 위치의 정답 토큰이 다음 위치의 입력 토큰으로 사용되는 것을 확인할 수 있다.</p>
 <p>예를 들어 \(t=2\)에서 모델이 “나는 오늘”을 보고 다음 토큰으로 실제 정답인 “학교에”가 아닌 “먹는다”를 예측했다고 가정해 보자.</p>
-<div class="columns"><div class="column"><figure><img src="/assets/notion/casual-transformer/449b12c0-115c-8039-b3a8-c9164638a9b9.png" alt="“학교에”가 아닌 “먹는다”를 예측한다고 가정" loading="lazy" width="1546" height="1446" /><figcaption>“학교에”가 아닌 “먹는다”를 예측한다고 가정</figcaption></figure></div><div class="column"><figure><img src="/assets/notion/casual-transformer/449b12c0-115c-80cb-b7b2-e4f838403649.png" alt="“먹는다”가 아닌 “나는 오늘 학교에”가 입력으로" loading="lazy" width="2214" height="1342" /><figcaption>“먹는다”가 아닌 “나는 오늘 학교에”가 입력으로</figcaption></figure></div></div>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/casual-transformer/449b12c0-115c-8039-b3a8-c9164638a9b9-web.webp" alt="“학교에”가 아닌 “먹는다”를 예측한다고 가정" loading="lazy" width="1546" height="1446" /><figcaption>“학교에”가 아닌 “먹는다”를 예측한다고 가정</figcaption></figure></div><div class="column"><figure><img src="/assets/notion/casual-transformer/449b12c0-115c-80cb-b7b2-e4f838403649-web.webp" data-full="/assets/notion/casual-transformer/449b12c0-115c-80cb-b7b2-e4f838403649.png" alt="“먹는다”가 아닌 “나는 오늘 학교에”가 입력으로" loading="lazy" width="2214" height="1342" /><figcaption>“먹는다”가 아닌 “나는 오늘 학교에”가 입력으로</figcaption></figure></div></div>
 <p>이 경우 \(t=3\)에서 모델에 주어지는 입력은 “나는 오늘 먹는다”가 아닌, 원본 데이터에 존재하는 “나는 오늘 학교에”가 된다.</p>
 <p>이처럼 각 시점 \(t\)에서 다음 토큰을 예측할 때, <strong>이전 시점에 모델이 직접 예측한 토큰 대신 실제 정답 토큰(Ground Truth)을 입력으로 사용하여 학습하는 방식을 Teacher Forcing이라 한다.</strong></p>
 <p>이를 통해 모델의 예측이 틀리더라도 해당 오류가 이후 시점의 입력에 연쇄적으로 영향을 미치는 것을 방지할 수 있다.</p>
@@ -705,7 +705,7 @@ V_2=X_2W^V
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

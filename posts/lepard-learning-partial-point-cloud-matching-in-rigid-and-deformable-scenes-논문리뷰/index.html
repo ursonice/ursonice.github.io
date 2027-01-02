@@ -102,7 +102,7 @@
 <p>이를 극복하기 위해 Lepard는 각 점의 3차원 좌표로부터 회전 행렬을 생성해 특징 벡터에 결합하는 3D RoPE(Rotary Positional Encoding)를 도입하여, 내적 연산 시 두 점 사이의 상대적 위치 관계가 자연스럽게 반영되도록 설계했다. 이어서 양방향 <strong>Cross-Attention</strong>과 <strong>Dual-Softmax</strong>를 통해 두 점군이 서로의 기하학적 맥락을 교환하고 양쪽 모두에서 높은 신뢰도를 얻은 쌍만 필터링함으로써, 부분 겹침으로 인한 외곽 이상치를 효과적으로 제거한다. 마지막으로 초기 정렬 오차가 커서 상대 위치 정보가 왜곡되는 문제를 해결하기 위해, 1차로 추정한 변환을 통해 Source 점군을 Target 근처로 이동시킨 뒤 매칭을 재수행하는 <strong>Repositioning</strong> 과정을 거쳐 강체 및 비강체 장면 모두에서 정밀한 대응점을 도출한다.</p>
 <p><a href="https://arxiv.org/pdf/2111.12591" target="_blank" rel="noreferrer">https://arxiv.org/pdf/2111.12591</a></p>
 <h2 id="block-430b12c0115c800bb0e2e22b1dcfd12d">Lepard 전체 구조</h2>
-<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/430b12c0-115c-800b-89ec-e87e6b3a7bfc.png" alt="" loading="lazy" width="750" height="1270" /></figure>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/430b12c0-115c-800b-89ec-e87e6b3a7bfc-web.webp" alt="" loading="lazy" width="750" height="1270" /></figure>
 <h2 id="block-430b12c0115c8070b608e998263ced77"><strong>1. 모델의 입력(Input) 및 출력(Output)</strong></h2>
 <h3 id="block-433b12c0115c80b5a837eb4ec9b1c2cc">모델의 입력 (Input)</h3>
 <p>두 개의 3차원 점군을 입력으로 받는다.</p>
@@ -364,7 +364,7 @@ B_{ji} = \frac{1}{\sqrt{d}} (W_Q x_j^{\hat{T}})^T \Theta(\hat{s}_i - \hat{t}_j) 
 <h4 id="block-433b12c0115c80da9abed0ec4af314a1">1. 점별 신뢰도 가중치(\(w_i\)) 및 가상 대응점(\(\tilde{t}_i\)) 생성:</h4>
 <p>신뢰도 행렬 \(C_{ij}\)의 행 합을 점별 신뢰도 가중치 \(w_i\)로 두고, 행 정규화된 확률 \(\tilde{C}_{ij} = C_{ij} / w_i\)를 이용해 Target 실제 좌표들의 가중합으로 목표 위치 \(\tilde{t}_i\)를 계산한다.</p>
 <div class="math-block">\[w_i = \sum_{j=1}^{10} C_{ij}, \qquad \tilde{t}_i = \sum_{j=1}^{10} \tilde{C}_{ij} \hat{t}_j\]</div>
-<details class="toggle"><summary><strong>Example</strong></summary><div class="toggle-body"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/433b12c0-115c-80c6-8dd0-e6c16fa93e49.png" alt="" loading="lazy" width="1660" height="990" /></figure>
+<details class="toggle"><summary><strong>Example</strong></summary><div class="toggle-body"><figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/433b12c0-115c-80c6-8dd0-e6c16fa93e49-web.webp" data-full="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/433b12c0-115c-80c6-8dd0-e6c16fa93e49.png" alt="" loading="lazy" width="1660" height="990" /></figure>
 <ul><li><strong>신뢰도 행렬 </strong>\(C\)</li></ul>
 <div class="math-block">\[C = \begin{bmatrix} 0.773 &amp; 0.003 &amp; 0.010 \\ 0.002 &amp; 0.828 &amp; 0.010 \\ 0.076 &amp; 0.012 &amp; 0.046 \end{bmatrix}\]</div>
 <div class="table-wrap"><table><tr><th>행 \ 열</th><th>t1 열</th><th>t2 열</th><th>t3 열</th></tr><tr><td>\(s_1\) 행</td><td>\((s_1, t_1): \mathbf{0.773}\)</td><td>\((s_1, t_2): 0.003\)</td><td>\((s_1, t_3): 0.010\)</td></tr><tr><td>\(s_2\) 행</td><td>\((s_2, t_1): 0.002\)</td><td>\((s_2, t_2): \mathbf{0.828}\)</td><td>\((s_2, t_3): 0.010\)</td></tr><tr><td>\(s_3\) 행</td><td>\((s_3, t_1): 0.076\)</td><td>\((s_3, t_2): 0.012\)</td><td>\((s_3, t_3): 0.046\)</td></tr></table></div>
@@ -401,7 +401,7 @@ w_i = \sum_{j=1}^{M} C_{ij}
 도출된 목표 위치 \(\tilde{t}_1, \tilde{t}_2\)는 신뢰할 수 있는 기준으로 취급되어 전체 정렬을 주도한다.</li><li>외곽 점 (\(s_3\)): 신뢰도 합이 \(w_3 = \mathbf{0.134}\)로 낮아 목표 위치 \(\tilde{t}_3\)는 불확실한 추정치로 간주되며, 이후 무게중심 및 회전 계산 과정에서 영향력이 억제된다.</li></ul>
 <p>먼저 신뢰도 \(w_i\)가 높은 점들에 더 큰 비중을 두어 Source의 무게중심(\(\bar{s}\))과 목표 좌표들의 무게중심(\(\bar{t}\))을 각각 구한다.</p>
 <p><strong>Source 가중 무게중심 (</strong>\(\bar{s}\)<strong>):</strong></p>
-<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-8041-bf33-ef05b861d2bf.png" alt="" loading="lazy" width="1180" height="1044" /></figure>
+<figure><img src="/assets/notion/lepard-learning-partial-point-cloud-matching-in-rigid-and-deformable-scenes-논문리뷰/436b12c0-115c-8041-bf33-ef05b861d2bf-web.webp" alt="" loading="lazy" width="1180" height="1044" /></figure>
 <div class="math-block">\[\begin{aligned} \bar{s} &amp;= \frac{w_1 \hat{s}_1 + w_2 \hat{s}_2 + w_3 \hat{s}_3}{W} \\ &amp;= \frac{0.786(0, 0, 0) + 0.840(2, 0, 0) + 0.134(0, 5, 0)}{1.760} \\ &amp;= \frac{(1.680, \; 0.670, \; 0)}{1.760} \approx \mathbf{(0.955, \; 0.381, \; 0)} \end{aligned}\]</div>
 <ul><li>\(w_1=0.786\): \(\hat s_1\)의 목표 위치 \(\tilde t_1\)를 신뢰할 수 있으므로, \(\hat s_1\)의 현재 위치도 정렬 기준점 계산에 크게 반영한다.</li><li>\(w_3=0.134\): \(\hat s_3\)의 목표 위치 \(\tilde t_3\)가 불확실하므로, \(\hat s_3\)의 현재 위치를 정렬 기준점 계산에 적게 반영한다.</li></ul>
 <details class="toggle"><summary>무게중심</summary><div class="toggle-body"><ol><li>일반 무게중심
@@ -1244,7 +1244,7 @@ t_0=\bar{t}-R_0\bar{s}\]</div>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -110,7 +110,7 @@
 <p>이 모델은 ImageNet classification, COCO detectionn, ADE20K segmentation 등 다양한 분야에서 우수한 성능을 보인다.</p>
 <p>우리는 다양한 모델 크기를 지원한다. 3.7M(370만) 파라미터부터 650M(6억 5천마)파라미터까지 다양한 사전 학습 모델을 제공하며, 각각 ImageNet에서 최고 성능(76.7%-88.9% top-1 정확도)을 달성했다.</p>
 <h2 id="block-161b12c0115c80de8c10d2a18d7a8d33">Introduction</h2>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-801b-a787-f83a5361efeb.png" alt="" loading="lazy" width="1120" height="1106" /></figure>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-801b-a787-f83a5361efeb-web.webp" alt="" loading="lazy" width="1120" height="1106" /></figure>
 <p>MAE는 Transformer 아키텍처를 위해 설계되었다.</p>
 <p>Transformer의 시퀀스 처리 방식</p>
 <ul><li>Self-Attention을 통해 각 패치(토큰)간의 관계를 학습</li><li>모든 패치 간의 상호작용을 계산하여 글로벌 패턴을 학습</li></ul>
@@ -122,11 +122,11 @@
 <h2 id="block-161b12c0115c8004a656c8474d153eca">Preliminary</h2>
 <h3 id="block-161b12c0115c8092862eda86e85d6eb5">MAE</h3>
 <ul><li>이미지를 패치 형태로 분할하고 random하게 패치들을 Masking</li><li>Encoder에서는 unmask되지 않은 visible patch만 사용하여 특징들을 학습</li><li>Decoder에서는 Encoder에서 학습한 특징들과 마스크된 패치들이 입력으로 들어가 원래 이미지를 복원</li><li>Decoder에서 마스킹된 이미지 위치 정보를 주기 위해 Positional Embeding 사용</li></ul>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-806e-8bbd-e110b92348f9.png" alt="" loading="lazy" width="1308" height="722" /></figure>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-80d6-83a0-fe33ec468d7c.png" alt="" loading="lazy" width="2298" height="1036" /></figure>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-806e-8bbd-e110b92348f9-web.webp" alt="" loading="lazy" width="1308" height="722" /></figure>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-80d6-83a0-fe33ec468d7c-web.webp" data-full="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-80d6-83a0-fe33ec468d7c.png" alt="" loading="lazy" width="2298" height="1036" /></figure>
 <h3 id="block-162b12c0115c808c9fcafc13bffd8d2d">Sparse Convolution</h3>
 <ul><li>희소 데이터를 효율적으로 처리하기 위한 합성곱 연산</li><li>Point Cloud와 같은 점 구름데이터 처럼 대부분의 공간은 비어있고 몇몇 중요한 데이터 포인트만 학습하도록 하는 기법.</li></ul>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/162b12c0-115c-807d-a27f-d2a92fe9bfee.png" alt="" loading="lazy" width="1136" height="898" /></figure>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/162b12c0-115c-807d-a27f-d2a92fe9bfee-web.webp" alt="" loading="lazy" width="1136" height="898" /></figure>
 <ul><li>따라서 데이터가 있는 위치를 탐지하고 해당 위치(Active Sites)에서만 Convolution 연산 수행</li><li>자율주행에서 물체 감지 또는 3D CT등에서 대부분의 공간이 비어있는 데이터를 처리하는데 적합</li></ul>
 <h2 id="block-161b12c0115c8095a926e6690a32c3ac">Method(FCMAE)</h2>
 <ul><li>Fully Convolutional Masked AutoEncoder framework</li><li>기존 Transformer에서 사용하던 MAE를 Convolution에서 사용하기 위해 고안된 프레임워크를 의미</li><li>Masking, </li></ul>
@@ -135,11 +135,11 @@
 <figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-80d3-959d-f3e1934e3671.png" alt="" loading="lazy" width="1160" height="672" /></figure>
 <h3 id="block-161b12c0115c806bb75ee391715c7106">Encoder Design</h3>
 <ul><li>Transformer계열에서는 마스킹된 배치를 아이에 제거하고 visible한 패치만 인코더의 입력으로 줌</li><li>그러나 CNN기반의 ConvNext는 2D이미지를 그대로 유지하며 처리하는 방식으로 마스킹된 패치를 제거하면 이미지의 구조가 깨져버림</li><li>따라서 마스킹된 영역도 같이 끼워줄 수 밖에 없는데 단순히 마스킹된 패치의 주변 정보만으로 복사하거나 쉽게 예측해서 푸는 문제가 발생함(shortcut 문제)</li><li>이를 해결하기 위해 Sparse Convolution을 사용</li><li>마스킹된 데이터를 회소 데이터(Sparse Data)로 간주하여 마스킹된 영역은 비어있고 visible patch만 남아있는 sparse한 데이터라고 생각</li></ul>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-8032-89a2-dfca0318095a.png" alt="" loading="lazy" width="1128" height="1020" /></figure>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/161b12c0-115c-8032-89a2-dfca0318095a-web.webp" alt="" loading="lazy" width="1128" height="1020" /></figure>
 <ul><li>학습단계: ConvNext의 Normal Convolution을 Sparse Convolution으로 바꿔서 사용</li><li>추론단계: 학습이 끝나면 Sparse Convolution을 Normal Convolution으로 다시 바꿈</li></ul>
 <h3 id="block-161b12c0115c8008bbeef1b5d1eaff89">Decoder Design</h3>
 <ul><li>기존 ConvNext의 블록을 디코더로 사용</li><li>인코더는 계층적 구조를 가짐으로 크고 복잡한 구조로 설계되어 decoder는 가볍게 설계</li><li>이러한 구조적 차이로 비대칭(asymmetric architecture)를 가짐</li></ul>
-<figure><img src="/assets/notion/convnextv2-논문리뷰/162b12c0-115c-808d-a59e-d5e5133129c1.png" alt="" loading="lazy" width="2324" height="676" /></figure></div>
+<figure><img src="/assets/notion/convnextv2-논문리뷰/162b12c0-115c-808d-a59e-d5e5133129c1-web.webp" data-full="/assets/notion/convnextv2-논문리뷰/162b12c0-115c-808d-a59e-d5e5133129c1.png" alt="" loading="lazy" width="2324" height="676" /></figure></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
       <button type="button" class="share-btn" data-share-copy>링크 복사</button>
@@ -169,7 +169,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

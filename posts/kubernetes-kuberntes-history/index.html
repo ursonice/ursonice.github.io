@@ -99,11 +99,11 @@
     <div class="article-content"><h2 id="block-1e8b12c0115c802d982eea5d0ce9086e">서론</h2>
 <p>이 장에서는 지금까지 쿠버네티스가 어떻게 발전해 왔는지에 대해서 설명한다.</p>
 <h2 id="block-1f0b12c0115c80b39e49d583fd482e39">History of Kubernetes</h2>
-<ul><li>초기 쿠버네티스는 Docker Engine을 직접 호출해서 컨테이너를 실행시켰다.</li><li>도커 이외의 다수의 컨테이너 런타임을 지원하기 위해 CRI(Container Runtime Interface)가 등장하면서 쿠버네티스는 CRI를 통해 컨테이너 오케스트레이션이 가능해졌다.</li><li>하지만 도커 엔진은 자체적인 고유 API를 사용했기 때문에 쿠버네티스가 설계한 CRI와 호환되지 않았다.</li><li>이 문제를 해결하기 위해 쿠버네티스는 도커 엔진을 CRI에 맞추기 위한 어댑터 모듈(Dockershim)을 내장했다.<figure><img src="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-809c-b0b1-ec2cedc7c4c8.png" alt="" loading="lazy" width="2482" height="1320" /></figure></li><li>이 모듈은 쿠버네티스와 도커 엔진이 통신을 할 때 CRI 명령을 도커 네이티브 API 형식으로 변환하는 번역계층을 수행했다.</li></ul>
+<ul><li>초기 쿠버네티스는 Docker Engine을 직접 호출해서 컨테이너를 실행시켰다.</li><li>도커 이외의 다수의 컨테이너 런타임을 지원하기 위해 CRI(Container Runtime Interface)가 등장하면서 쿠버네티스는 CRI를 통해 컨테이너 오케스트레이션이 가능해졌다.</li><li>하지만 도커 엔진은 자체적인 고유 API를 사용했기 때문에 쿠버네티스가 설계한 CRI와 호환되지 않았다.</li><li>이 문제를 해결하기 위해 쿠버네티스는 도커 엔진을 CRI에 맞추기 위한 어댑터 모듈(Dockershim)을 내장했다.<figure><img src="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-809c-b0b1-ec2cedc7c4c8-web.webp" data-full="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-809c-b0b1-ec2cedc7c4c8.png" alt="" loading="lazy" width="2482" height="1320" /></figure></li><li>이 모듈은 쿠버네티스와 도커 엔진이 통신을 할 때 CRI 명령을 도커 네이티브 API 형식으로 변환하는 번역계층을 수행했다.</li></ul>
 <blockquote>쿠버네티스가 CRI 표준을 도입하면서 컨테이너 런타임과의 통신 방식을 재정의했다.
 하지만 당시 도커 엔진은 CRI를 지원하지 않았기 때문에, dockershim을 개발한 것이다.</blockquote>
 <ul><li>그런데 도커 엔진이 업데이트될 때마다 쿠버네티스의 dockershim도 수정해야 했기 때문에 유지보수가 어려웠다.</li><li>이를 없애기 위해  dockershim 없이 쿠버네티스와 컨테이너 런타임 간 CRI만 쓰고, 런타임 내부에서 OCI Image/Runtime Spec으로 컨테이너를 실행하는 구조로 전환했다.</li></ul>
-<figure><img src="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-80a9-a7be-dc9f3e30b51c.png" alt="" loading="lazy" width="2458" height="1450" /></figure>
+<figure><img src="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-80a9-a7be-dc9f3e30b51c-web.webp" data-full="/assets/notion/kubernetes-kuberntes-history/202b12c0-115c-80a9-a7be-dc9f3e30b51c.png" alt="" loading="lazy" width="2458" height="1450" /></figure>
 <ul><li>다시 말해 containerd · CRI‑O 같은 런타임은 CRI를 구현하면 쿠버네티스와 통신이 가능했고, 자신 안에서는 OCI 표준을 따라 runc 등 저수준 런타임을 호출한다.<ul><li><strong> 컨테이너 “런타임”이란?</strong><ul><li><strong>Docker Engine</strong>: CLI·빌드·이미지 관리·컨테이너 실행 <strong>모두 포함</strong>한 “종합세트”.</li><li><strong>containerd, CRI-O</strong>: <em>빌드</em>는 빼고 <strong>실행(core runtime)</strong> 기능에 집중한 경량화 버전.</li><li><strong>Docker Engine = 런타임+@</strong></li><li><strong>containerd/CRI-O = 런타임 코어”</strong></li></ul></li></ul>
 <hr /></li><li>따라서 1.24 버전 이후에는 dockershim이 완전히 제거되면서 CRI를 직접 구현한 런타임만 지원하는 형태가 확정되었다.</li><li>crictl:  <em>CRI 소켓</em>에 붙어 쿠버네티스 시점으로 컨테이너를 들여다보는 디버그 CLI <ul><li>crictl은 <strong>Kubelet과 동일한 API</strong>를 사용해 <em>파드·컨테이너·이미지</em> 정보를 가져옴<ul><li><strong>kubectl</strong> : <strong>사용자 → API Server</strong> 통신용 CLI</li><li><strong>kubelet</strong> : <strong>API Server → 노드(런타임)</strong> 연결 담당 에이전트<ul><li>API Server의 지시에 따라 <strong>CRI</strong> 호출로 컨테이너를 만든다.</li></ul></li><li><strong>crictl</strong> : kubelet과 마찬가지로 <strong>CRI</strong>를 직접 호출하는 CLI</li></ul></li></ul></li><li>ctr·nerdctl: <em>containerd 소켓</em>에 붙어 containerd를 직접 조종하는 CLI(ctr=저수준, nerdctl=일상용).<ul><li><strong>containerd 내부 객체(Task, Snapshot 등)</strong> 를 직접 만져야 할 때 사용.
 </li></ul></li></ul>
@@ -142,7 +142,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -134,7 +134,7 @@
 <ul><li>Surface anomaly detection은 이미지내에서 위치한 비정상적인 부분을 감지한다.</li></ul>
 <p>A closely related general anomaly detection problem considers anomalies as entire images that significantly differ from the non-anomalous training set images.</p>
 <ul><li>일반적인 anomaly detection problem은 이미지 전체를 보고 비정상 이미지로 판단한다. 이는 학습에 사용된 정상 이미지와 크게 다른 경우의 이미지를 고려한다.</li><li>쉽게 말해, 이미지를 전체적으로 보았을 때 학습 데이터 셋의 '정상' 이미지와 얼마나 다른지를 기반으로 그 이미지가 비정상이미지인지 아닌지를 판단하는데 이 방법은 이상치가 이미지 내의 부분 또는 세부적인 것에 국한되지 않고, 전체 이미지 수준에서 판단된다는 것이다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/6c9446e5-6fca-4892-aa24-b516a03c9012.png" alt="" loading="lazy" width="762" height="800" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/6c9446e5-6fca-4892-aa24-b516a03c9012-web.webp" alt="" loading="lazy" width="762" height="800" /></figure>
 <p>In contrast, in surface anomaly detection problems, the anomalies occupy only a small fraction of image pixels and are typically close to the training set distribution. This is a particularly challenging task, which is common in quality control and surface defect localization applications.</p>
 <ul><li>반면에, surface anomaly detection는 이미지의 비정상적인 부분을 작은 영역의 픽셀로 나타내며 이러한 비정상 이미지는 일반적으로 학습 데이터의 분포에 가까운 아주 유사한 이미지 라는 것이다. 이는 특히 품질 관리 및 표면의 결함을 찾아내는 어려운 작업이다.</li></ul>
 <p>In practice, anomaly appearances may significantly vary, and in applications like quality control, images with anomalies present are rare and manual annotation may be overly time consuming.</p>
@@ -161,12 +161,12 @@
 <ul><li>over-fitting을 크게 줄일 수 있는 가설은 본 논문에서 제안하는데, Discriminative 네트워크를 학습시킬 때 reconstructed된 이미지와 원본 이미지를 합치는 방법을 사용하면 이상치가 있는 부분과 없는 부분의 차이가 명확히 드러날 것이고, 이미지를 복원하는 과정에서 만들어내는 고차원 특징 공간인 reconstruction subspace에는 이미지의 특징이 잘 표현되어 있으므로 두 가지 정보를 사용하여 학습시키겠다는 것이다.</li></ul>
 <p>This way the model does not overfit to resynthetic appearance, but rather learns a local-appearance-conditioned distance function between the original and reconstructed anomaly appearance, which generalizes well over a range of real anomalies (see Figure 2, bottom).</p>
 <ul><li>이 방법을 통해 모델이 resynthetic appearance(합성된 비정상 이미지에)에 overfit되지 않고, local-appearance-conditioned distance function을 사용해 원본 이미지와 reconstructed된 이미지간의 차이를 측정하겠다는 것이다. 이 차이를 측정하는 거리 함수를 학습함으로써, 모델은 다양한 실제 이상치에 대해 잘 일반화할 수 있을 것이다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/3eb4657f-5423-4bde-82f8-91d8a50f7096.png" alt="" loading="lazy" width="772" height="996" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/3eb4657f-5423-4bde-82f8-91d8a50f7096-web.webp" alt="" loading="lazy" width="772" height="996" /></figure>
 <p>To validate our hypothesis, we propose, as our main contribution, a new deep surface anomaly detection network, discriminatively trained in an end-to-end manner on synthetically generated just-out-of-distribution patterns, which do not have to faithfully represent the target-domain anomalies.</p>
 <ul><li>가설을 검증하기 위해, 본 논문에서는 인위적으로(합성) 생성된 학습 데이터의 분포에서 약간 바깥에 있는 분포 데이터들의 패턴들에 대해 end-to-end 방식을 사용하고 판별적 학습(discriminative learning)을 통해 새로운 surface anomaly detection network를 제안한다.</li><li>쉽게 말해 학습할 때 정상적인 이미지를 판별하기 위해 기존의 학습 데이터(정상이미지)도 보고 학습 데이터에서 약간 벗어난 데이터(just-out-of-distribution) 즉, 정상적인 분포에서 약간 벗어난 패턴을 학습에 사용하여 다양한 상황을 학습하도록 만든다. 따라서 실제 Target Domain에 해당하는 비정상적인 이미지를 정확하게 반영하지 않아도 어느정도 잘 감지할 수 있다는 것이 컨샙이다. </li></ul>
 <p>The network is composed of a reconstructive subnetwork, followed by a discriminative subnetwork (Figure 3).</p>
 <ul><li>이 제안하는 네트워크는 reconstructive subnetwork가 앞단에, discriminative subnetwork가 뒷단에 있다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/876d3077-b6a7-4045-b5a4-3174ab0c9d8f.png" alt="" loading="lazy" width="1546" height="598" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/876d3077-b6a7-4045-b5a4-3174ab0c9d8f-web.webp" alt="" loading="lazy" width="1546" height="598" /></figure>
 <p>The reconstructive subnetwork is trained to learn anomaly-free reconstruction, while the discriminative subnetwork learns a discriminative model over the joint appearance of the original and reconstructed images, producing a high-fidelity per-pixel anomaly detection map (Figure 1).</p>
 <ul><li>reconstructive subnetwork는 정상이미지(anomaly-free)를 reconstruction하도록 학습하고 discriminative subnetwork는 input이미지(original image)와 reconstructive subnetwork를 통해 나온 reconstruction image 사이의 차이를 학습하여 이상치를 판별한다. 그리고 두 네트워크가 연결되어 동작하면서 고해상도 픽셀 별 anomaly detection map을 출력한다.</li></ul>
 <p>In contrast to related approaches that learn surrogate generative tasks, the proposed model is trained discriminatively, yet does not require the synthetic anomaly appearances to closely match the anomalies at test time and out-performs the recent, more complex, state-of-the-art methods by a large margin</p>
@@ -262,9 +262,9 @@
 <ul><li>제안된 anomaly simulator는 이러한 패러다임을 따른다.</li></ul>
 <p>A noise image is generated by a Perlin noise generator [18] to capture a variety of anomaly shapes (Figure 4, P ) and binarized by a threshod sampled uniformly at random (Figure 4, Ma) into an anomaly map Ma. </p>
 <ul><li>먼저, Perlin noise generator를 사용하여 다양한 이상 패턴을 얻기 위해 노이즈 이미지를 생성한다(\(P\)). 그런 다음, 균일하게 무작위로 샘플링된 임계값을 하나 추출하고 랜덤 노이즈(\(P)\)에 대해 이미지를 이진화하여 이상 맵 \(M_a\)를 생성합니다.</li><li>이미지 이진화는 이미지의 각 픽셀 값을 임계값과 비교하여 0 또는 1로 변환하는 과정이다. 임계값보다 높은 픽셀 값은 1로, 임계값보다 낮은 픽셀 값은 0으로 변환된다. 예를 들어, 노이즈 이미지의 픽셀 값이 [0.1, 0.3, 0.5, 0.7, 0.9]이고, 무작위로 선택된 임계값이 0.5라면, 이진화 과정을 거친 후의 이미지의 픽셀 값은 [0, 0, 1, 1, 1]이 된다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/21b54bfc-3ab5-4b9e-b741-cc322fa1e184.png" alt="" loading="lazy" width="1462" height="1336" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/21b54bfc-3ab5-4b9e-b741-cc322fa1e184-web.webp" alt="" loading="lazy" width="1462" height="1336" /></figure>
 <p>The anomaly texture source image A is sampled from an anomaly source image dataset which is unrelated to the input image distribution (Figure 4, A). Random augmentation sampling, inspired by RandAugment [10], is then applied by a set of 3 random augmentation functions sampled from the set: {posterize, sharpness, solarize, equalize, brightness change, color change, auto-contrast}. </p>
-<ul><li>이미지 \(A\)는 입력 이미지 분포와 무관한, 입력 이미지 분포에 포함되있지 않은 데이터셋에서 샘플링 된다. 그런 다음 \(A\)에 RandAugment에서 영감을 받은 Random augmentation sampling이 적용된다.</li><li>\(A\)에 RandAugment: {posterize, sharpness, solarize, equalize, brightness change, color change, auto-contrast} 중에서 랜덤하게 3개를 sampling하여 적용한다</li><li>posterize: 사용하는 색상의 수를 강제적으로 줄여줌으로써 이미지의 색상을 단순화시키는 동시에 이로 인해 포스터로 그린 듯한 단순한 느낌이 나도록 하는 효과<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/178c9556-e7fc-439b-a4df-6b3b578db586.jpg" alt="" loading="lazy" width="658" height="894" /></figure></li><li>sharpness(선명도), solarize(과대 노출), equalize(평활화), brightness change(밝기 변경), color change (색상 변경), auto-contrast(명암 자동 조절)</li></ul>
+<ul><li>이미지 \(A\)는 입력 이미지 분포와 무관한, 입력 이미지 분포에 포함되있지 않은 데이터셋에서 샘플링 된다. 그런 다음 \(A\)에 RandAugment에서 영감을 받은 Random augmentation sampling이 적용된다.</li><li>\(A\)에 RandAugment: {posterize, sharpness, solarize, equalize, brightness change, color change, auto-contrast} 중에서 랜덤하게 3개를 sampling하여 적용한다</li><li>posterize: 사용하는 색상의 수를 강제적으로 줄여줌으로써 이미지의 색상을 단순화시키는 동시에 이로 인해 포스터로 그린 듯한 단순한 느낌이 나도록 하는 효과<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/178c9556-e7fc-439b-a4df-6b3b578db586-web.webp" alt="" loading="lazy" width="658" height="894" /></figure></li><li>sharpness(선명도), solarize(과대 노출), equalize(평활화), brightness change(밝기 변경), color change (색상 변경), auto-contrast(명암 자동 조절)</li></ul>
 <p>The augmented texture image A is masked with the anomaly map Ma and blended with I to create anomalies that are just-out-of-distribution, and thus help tighten the decision boundary in the trained network. The augmented training image Ia is therefore defined as</p>
 <figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/b943ecaa-f3db-4a58-9459-ba3e0a37ddb2.png" alt="" loading="lazy" width="1238" height="112" /></figure>
 <ul><li>Augmention과 anomaly map인 \(M_a\)가 적용된 이미지 \(A\)와 원본 이미지 \(I
@@ -275,7 +275,7 @@
 <ul><li>이 parameter는 [0.1, 1.0]에서 균일하게 랜덤으로 샘플링 된다.</li></ul>
 <p>The randomized blending and augmentation afford generating diverse anomalous images from as little as a single texture (see Figure 5).</p>
 <ul><li>랜덤으로 혼합하고 augmentation을 통해 다양한 이상 이미지를 단일 texture(\(A\))를 통해 이미지를 생성할 수 있다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/2572beab-0541-4537-acdd-03b3c45ee180.png" alt="" loading="lazy" width="1272" height="846" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/2572beab-0541-4537-acdd-03b3c45ee180-web.webp" alt="" loading="lazy" width="1272" height="846" /></figure>
 <p>The above described simulator thus generates training sample triplets containing the original anomaly-free image \(I\), the augmented image containing simulated anomalies \(I_a\) and the pixel-perfect anomaly mask \(M_a\).</p>
 <ul><li>따라서 위에서 설명한 simulator는 원본 이미지(정상) \(I\), simulator 이후 비정상 이미지 \(I_a\), 이상치 마스크 \(M_a\)를 포함하는 훈련 샘플 쌍(triplets)을 생성한다.</li></ul>
 <h3 id="block-5ab8350def844cbf87b6d25b9b1d7859">3.4. Surface anomaly localization and detection</h3>
@@ -295,38 +295,38 @@
 <p>We thus additionally report the pixel-wise average precision metric (AP), which is more appropriate for highly imbalanced classes and in particular for surface anomaly detection, where the precision plays an important role.</p>
 <h3 id="block-5c11ad24659547898ed95cbb77860d7b">Datasets</h3>
 <h4 id="block-367d900ee36f4735bcd66f1ec7bc08e5">MVTec(15 classes)</h4>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/306df6fd-3ebb-45ae-a1b9-be2fe8bfc8db.png" alt="" loading="lazy" width="1714" height="916" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/306df6fd-3ebb-45ae-a1b9-be2fe8bfc8db-web.webp" data-full="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/306df6fd-3ebb-45ae-a1b9-be2fe8bfc8db.png" alt="" loading="lazy" width="1714" height="916" /></figure>
 <h4 id="block-6c96ee093dac4e84af788bbce8831af4">DTD(Describable Textures Dataset)</h4>
 <p>Use Anomaly source dataset. Consisting of 5640 images, organized according to a list of 47 terms (categories).</p>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/84382657-a7af-4833-931c-bb746237e716.png" alt="" loading="lazy" width="1332" height="464" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/84382657-a7af-4833-931c-bb746237e716-web.webp" alt="" loading="lazy" width="1332" height="464" /></figure>
 <h3 id="block-228c2835ac154fdd85bd1147cc95b9ff">Setting</h3>
 <p>The network is trained for 700 epochs on the MVTec anomaly detection dataset. </p>
 <p>The learning rate is set to \(10^{-4}\) and is multiplied by 0.1 after 400 and 600 epochs.</p>
 <p>Image rotation in the range of (−45, 45) degrees is used as a data augmentation method on anomaly free images during training to alleviate overfitting due to the relatively small anomaly-free training set size.</p>
 <h3 id="block-5e19bfc6f999472280b81cddda62bd64">Surface Anomaly Detection</h3>
 <p>AUROC를 지표로 하여 나타난 결과로 MVTec dataset에서 15개의 class중 9개의 class에 대해서 가장 높은 성능을 달성 했다. [1] GANomaly, [26] DAGAN, [4] Student-Teacher AD, [31] RIAD, [20] Gaussian AD, [11] Padim 순으로 비교하면 된다.</p>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/ca07f4d5-4c88-4be8-982c-2ab9adc900b4.png" alt="" loading="lazy" width="948" height="872" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/ca07f4d5-4c88-4be8-982c-2ab9adc900b4-web.webp" alt="" loading="lazy" width="948" height="872" /></figure>
 <h3 id="block-2ac63fa1f7834503a08651feabcff966">Anomaly localization</h3>
 <p>Anomaly localization에서의 MVTec dataset의 결과로 평가 지표는 (AUROC/ AP) 이다.</p>
 <p>15개의 class중 11개의 class에서 가장 높은 AP(Average Precision)스코어를 얻었다.</p>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/21a36cc6-8749-4d18-b0eb-c14dcdc09042.png" alt="" loading="lazy" width="1264" height="1084" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/21a36cc6-8749-4d18-b0eb-c14dcdc09042-web.webp" alt="" loading="lazy" width="1264" height="1084" /></figure>
 <h3 id="block-a3912529cb834493849918fd7caa3263">Ablation Study</h3>
 <h4 id="block-22acb51839d14d028ba44ea22cad799b">Architecture</h4>
 <ul><li>Disc. 를 보면 Reconstruction Subnetwork를 제거한 후 Discriminative subnetwork만을 학습시켜 평가한다. 성능 하락이 보이는데 그 이유는 simulated anomalies에 discriminative subnetwork가 overfitting되기 때문이다.</li><li>Recon. -AE에서는 reconstructive subnetwork만을 남기고 discriminative subnetwork 제거하여 성능을 평가하고 있다..</li><li>Recon-AE(MSGMS)에서는 유사도 함수를 SSIM이 아닌 MS-GMS로 사용하였을 때의 성능지표이다. 그러나 기존 SSIM을 Draem에 적용한 것이 더 높은 성능을 보였다.</li><li>Bozicet al. 에서는 DRÆM의 backbone을 최신 SOTA supervised surface anomaly detection network로 대체하고, 평가했으나 성능이 크게 떨어졌다. 그 이유는 정상이나 이상치의 모습 자체를 학습하는 것보다 기존 Draem에서 소개되었던 정상이미지와 비정상이미지가 얼마나 벗어났는지를 학습하는 것이 더 효과적이다라는 것을 보여준다.</li><li>DRAEM_no_aug, DRAEM_aug에서는 크게 차이가 나지 않으나 β(the opacity parameter)를 적용한 것과는 꽤나 차이가 있음을 볼 수 있다.</li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/b540a9b4-5f7a-4d6c-9987-492bd5695f2f.png" alt="" loading="lazy" width="1734" height="598" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/b540a9b4-5f7a-4d6c-9987-492bd5695f2f-web.webp" data-full="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/b540a9b4-5f7a-4d6c-9987-492bd5695f2f.png" alt="" loading="lazy" width="1734" height="598" /></figure>
 <p>아래 색깔친 박스는 Texture source image from an anomaly source image dataset에 따른 실험한 결과를 보여준다.</p>
 <ul><li>아래 그림에서 빨강박스는 DRAEM에 Texture source dataset으로 DTD dataset을 적용한 결과</li><li>파란색 박스는 DRAEM에 Texture source dataset으로 ImageNet을 적용한 결과</li><li>초록색 박스는 DRAEM에 random하게 sampling된 색으로 적용한 결과</li><li>노란색 박스는 DRAEM에 random하게 sampling된 직사각형을 적용한 결과이고 이 결과가 Navie DRAEM과 비교해 볼 때 약간의 성능차이만 있었기 때문에 Simulated로 부터 나온 Anomaly의 모양이 실제 Anomaly모양과 비슷하지 않아도 된다는 것이다. </li></ul>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/670e88a9-2467-4fcd-87b9-626d7c24b623.png" alt="" loading="lazy" width="1114" height="500" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/670e88a9-2467-4fcd-87b9-626d7c24b623-web.webp" alt="" loading="lazy" width="1114" height="500" /></figure>
 <p>Anomaly source dataset으로 이용되는 데이터 크기에 따른 성능을 평가한 결과이다.</p>
 <p>위 결과에서 볼 수 있듯이 β(the opacity parameter)와 Augmentation의 성능에 크게 영향을 주고 있으며 적은 수의 Texture source image로도 높은 성능을 달성할 수 있다고 말한다.</p>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/9bd18658-b16e-4448-9f79-fc70393ec1b3.png" alt="" loading="lazy" width="1282" height="1018" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/9bd18658-b16e-4448-9f79-fc70393ec1b3-web.webp" alt="" loading="lazy" width="1282" height="1018" /></figure>
 <h3 id="block-ba1e943f1fba48dc821ff0731508f8cd">Comparison with supervised methods</h3>
 <p>We thus compare DRÆM with the supervised methods on the DAGM dataset [28] that contains <strong>10 textured object classes</strong>.</p>
 <h4 id="block-8e95ad8120414b909d51c3706cca78b7">DAGM dataset</h4>
-<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/7e544b08-a187-470a-bafe-fb0be299157b.png" alt="" loading="lazy" width="2066" height="486" /></figure>
+<figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/7e544b08-a187-470a-bafe-fb0be299157b-web.webp" data-full="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/7e544b08-a187-470a-bafe-fb0be299157b.png" alt="" loading="lazy" width="2066" height="486" /></figure>
 <p>Supervised Learning에서의 Draem은 surface anomaly을 대략적으로 타원의 형태로 cover하고 있는 모습을 볼 수 있다.(Bozic et al.)</p>
 <p>그 이유는 대략적으로 라벨링(coarsely annotated) 되었기 때문에, 테스트 이미지에서도 anomaly한 부분을 정확하게 segmentation하기는 어렵다. 아래 보면 Ground Truth를 정답으로 학습하여 테스트한 Bozic et al.행의 결과와 unsupervised로 학습된 DRAEM의 결과 차이를 보면 알 수 있다.</p>
-<div class="columns"><div class="column"><figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/03688fb9-5f87-44dd-9242-d574ca681eee.png" alt="" loading="lazy" width="1218" height="610" /></figure></div><div class="column"><figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/54ff6cab-001e-4db0-983b-9b0cd367ba51.png" alt="" loading="lazy" width="1290" height="1040" /></figure></div></div>
+<div class="columns"><div class="column"><figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/03688fb9-5f87-44dd-9242-d574ca681eee-web.webp" alt="" loading="lazy" width="1218" height="610" /></figure></div><div class="column"><figure><img src="/assets/notion/dræm-a-discriminatively-trained-reconstruction-embedding-for-surface-anomaly-det/54ff6cab-001e-4db0-983b-9b0cd367ba51-web.webp" alt="" loading="lazy" width="1290" height="1040" /></figure></div></div>
 <p>또한 Unsupervised Learning이 Supervised Learning과 거의 준하는 결과를 보여준다.</p></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
@@ -357,7 +357,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

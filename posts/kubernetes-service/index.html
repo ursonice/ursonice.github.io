@@ -98,9 +98,9 @@
     <hr class="article-divider" />
     <div class="article-content"><h2 id="block-1fcb12c0115c80708a66e82f1b6b2580">NodePort</h2>
 <ul><li>NodePort는 Kubernetes의 서비스 유형중 하나로 k8s 클러스터 외부에서 내부 파드에 접근할 수 있도록 해주는 서비스 타입이다.</li><li>Node의 IP와 지정된 포트(Node port)를 통해 파드로 요청을 전달한다.</li></ul>
-<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80b8-ace7-e6d440a30efa.png" alt="" loading="lazy" width="1934" height="1026" /></figure>
+<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80b8-ace7-e6d440a30efa-web.webp" data-full="/assets/notion/kubernetes-service/1fcb12c0-115c-80b8-ace7-e6d440a30efa.png" alt="" loading="lazy" width="1934" height="1026" /></figure>
 <ul><li>노드 포트 서비스 작성방식으로 서비스의 관점에서 작성된다.<ul><li>TargetPort: 파드에서 웹 서버가 실제 실행되는 포트(80)</li><li>port: 서비스 내부에서 사용하는 포트(80)</li><li>NodePort: 외부에서 접근가능한 노드의 포트 (30008, 3000 ~ 32767 범위에 있어야 함)</li><li>파드와 서비스의 연결은 파드의 레이블(label)과 셀렉터(Selector)를 서비스에 정의해주어 사용한다.</li></ul></li></ul>
-<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80f1-805e-e0b6bea7586c.png" alt="" loading="lazy" width="2276" height="1054" /></figure>
+<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80f1-805e-e0b6bea7586c-web.webp" data-full="/assets/notion/kubernetes-service/1fcb12c0-115c-80f1-805e-e0b6bea7586c.png" alt="" loading="lazy" width="2276" height="1054" /></figure>
 <pre data-lang="yaml"><code class="language-yaml">apiVersion: v1
 kind: Service
 metadata:
@@ -118,10 +118,10 @@ spec:
     type: front-end</code></pre>
 <p>특징 및 동작 방식</p>
 <ul><li><strong>자동 로드 밸런싱</strong>: 동일한 레이블을 가진 여러 파드에 랜덤으로 요청을 분산</li><li><strong>멀티 노드 지원</strong>: 클러스터 내 모든 노드에 동일한 nodePort가 매핑됨<ul><li>어떤 노드 IP를 사용하든 동일한 포트로 접근 가능</li></ul></li><li><strong>자동 업데이트</strong>: 파드가 추가/삭제되면 서비스가 자동으로 엔드포인트(파드) 목록을 갱신</li><li>별도의 추가 설정 없이, <strong>유연하고 유지보수 부담이 적은 외부 공개 방식</strong></li></ul>
-<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80b4-b68f-c1f34f51bcf0.png" alt="" loading="lazy" width="1862" height="846" /></figure>
+<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80b4-b68f-c1f34f51bcf0-web.webp" data-full="/assets/notion/kubernetes-service/1fcb12c0-115c-80b4-b68f-c1f34f51bcf0.png" alt="" loading="lazy" width="1862" height="846" /></figure>
 <h2 id="block-1fcb12c0115c801a810cec69bacca3dc">ClusterIP</h2>
 <ul><li><strong>Kubernetes 내부에서만 접근 가능한 기본 서비스 유형</strong><ul><li>ClusterIP는 파드끼리의 통신을 하기 위해서 주로사용</li></ul></li><li>여러 파드(Pod)를 하나의 그룹으로 묶고, <strong>단일 가상 IP</strong>와 <strong>이름(DNS)</strong> 으로 접근 가능</li><li>주로 <strong>파드 간 통신(예: 프론트엔드 → 백엔드, 백엔드 → Redis 등)</strong>에 사용됨</li><li>서비스는 파드들의 IP가 바뀌더라도 <strong>고정된 접근 지점</strong> 역할을 함</li><li>요청은 레이블로 연결된 여러 파드 중 하나로 <strong>랜덤하게 분산</strong></li></ul>
-<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80db-a399-eca4eb9fd774.png" alt="" loading="lazy" width="1484" height="1032" /></figure>
+<figure><img src="/assets/notion/kubernetes-service/1fcb12c0-115c-80db-a399-eca4eb9fd774-web.webp" alt="" loading="lazy" width="1484" height="1032" /></figure>
 <h3 id="block-1fcb12c0115c80c0abddd3d8fa60e2f5">Yaml 작성법</h3>
 <ul><li>Port: 클러스터 서비스의 포트</li><li>targetPort: 클러스터 서비스의 엔드포인트(접근하고자하는 파드의) 포트</li></ul>
 <pre data-lang="yaml"><code class="language-yaml">apiVersion: v1
@@ -187,7 +187,7 @@ spec:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

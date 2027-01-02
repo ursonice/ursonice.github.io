@@ -109,7 +109,7 @@
 <p>이런 경우에는 kubectl get 명령어로 Kube API 서버에서 현재 클러스터의 워크로드 정보를 추출하여 백업할 수 있다.</p>
 <pre data-lang="bash"><code class="language-bash">kubectl get all --all-namespaces -o yaml &gt; cluster-backup.yaml</code></pre>
 <p>(자동 백업을 원한다면 Velero와 같은 백업 도구를 사용하면 된다)</p>
-<figure><img src="/assets/notion/kubernetes-backup-and-restore/22fb12c0-115c-8097-89b6-ef07b6ddc024.png" alt="" loading="lazy" width="1886" height="1078" /></figure>
+<figure><img src="/assets/notion/kubernetes-backup-and-restore/22fb12c0-115c-8097-89b6-ef07b6ddc024-web.webp" data-full="/assets/notion/kubernetes-backup-and-restore/22fb12c0-115c-8097-89b6-ef07b6ddc024.png" alt="" loading="lazy" width="1886" height="1078" /></figure>
 <h2 id="block-22fb12c0115c80b491a7dbcfc4eaa2ae">ETCD Backup</h2>
 <p>etcd는 Kubernetes 클러스터의 모든 상태 정보를 저장하는 핵심 데이터베이스이다.</p>
 <p>클러스터의 노드, 네임스페이스, 리소스 구성 등이 모두 etcd에 저장되어 있기 때문에, etcd 자체를 백업하면 전체 클러스터를 한 번에 복원할 수 있다.</p>
@@ -176,7 +176,7 @@ etcdctl snapshot status /backup/etcd-snapshot.db \
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

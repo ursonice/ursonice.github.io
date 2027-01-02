@@ -105,7 +105,7 @@
 <ol><li><strong>시간 0분</strong>: <strong><code>a</code></strong>라는 커밋(push)이 발생했다. 이때부터 Quiet Period가 시작되며, Jenkins는 10분 동안 추가 커밋(푸쉬)을 기다린다.</li><li><strong>시간 2분</strong>: <strong><code>b</code></strong><strong>하</strong>는 커밋(push)가 발생한다. 8분이 남았음으로 여전히 추가 커밋(푸쉬)을 기다린다.</li><li><strong>시간 7분</strong>: <strong><code>c</code></strong>라는 커밋(push)이 발생한다. 3분이 남았음으로 여전히 추가 커밋(푸쉬)을 기다린다.</li><li><strong>시간 11분</strong>: <strong><code>d</code></strong>라는 커밋(push)이 발생한다. 이미 10분이 지났음으로 <code>d</code>라는 커밋(푸쉬)는 다시 10분을 카운팅하기 시작하며 <code>c</code>커밋은 <code>a</code>와 <code>b</code>커밋을 포함한 가장 최신 상태의 커밋일 것임으로 <code>c</code>푸쉬 시점 코드 상태를 기반으로 파이프라인을 실행한다.(따라서 a와 b의 커밋은 빌드는 실행되지 않는다)</li></ol>
 <h2 id="block-d892364aeac14b5293cf273fb910c5cf">적용 방법</h2>
 <p>나는 Quiet Period를 적용했으며 사용방법은 아래와 같다. 120초를 설정했음으로 2분안에 여러 커밋이 왔을때 가장 최신의 커밋을 빌드후 실행한다.</p>
-<figure><img src="/assets/notion/jenkins-build-scheduling-방법/61496357-3f51-460d-bb27-a5ba2438f0f3.png" alt="" loading="lazy" width="2258" height="1344" /></figure></div>
+<figure><img src="/assets/notion/jenkins-build-scheduling-방법/61496357-3f51-460d-bb27-a5ba2438f0f3-web.webp" data-full="/assets/notion/jenkins-build-scheduling-방법/61496357-3f51-460d-bb27-a5ba2438f0f3.png" alt="" loading="lazy" width="2258" height="1344" /></figure></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
       <button type="button" class="share-btn" data-share-copy>링크 복사</button>
@@ -135,7 +135,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

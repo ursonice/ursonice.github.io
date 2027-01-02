@@ -128,37 +128,37 @@
 <p>이때 FC Layer만을 따로 학습시켜 마치 classification 처럼 사용하는 것이다.</p>
 <h2 id="block-144b12c0115c80d8b541ef05904af8f1">Method</h2>
 <ol><li>하나의 이미지에 대해 Augmentation을 적용해 2개의 이미지로 만든다.(Crop, Color, Blur 등)</li><li>Encoder를 통과</li><li>MLP 통과</li><li>Contrastive loss 계산(비슷한 이미지에 대해서는 가깝게 서로 다른 이미지에 대해서는 멀어지도록)</li></ol>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-8072-99ee-ec57e35d1bef.png" alt="" loading="lazy" width="1280" height="346" /></figure>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-804c-8831-d2b468b2d4f2.png" alt="" loading="lazy" width="848" height="796" /></figure>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-807c-9ee6-c69d384c1902.png" alt="" loading="lazy" width="841" height="933" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-8072-99ee-ec57e35d1bef-web.webp" alt="" loading="lazy" width="1280" height="346" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-804c-8831-d2b468b2d4f2-web.webp" alt="" loading="lazy" width="848" height="796" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-807c-9ee6-c69d384c1902-web.webp" alt="" loading="lazy" width="841" height="933" /></figure>
 <h3 id="block-144b12c0115c806ba945c0c6cba10611">Data Augmentation</h3>
 <p>diagonal부분은 1개의 증강만을 사용한 점수이고 diagonal 부분을 제외한 영역은 2가지 증강이 적용되어 진 점수이다. 그리고 맨 마지막 부분은 각 행들의 평균 점수이다.</p>
 <p>여기서 알 수 있는 점은</p>
 <ul><li>단일 augmentation만을 적용하면 성능이 안 좋다는 것</li><li>Crop과 Color Distortion을 같이 구성할 때 성능이 좋다는 것</li></ul>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-8011-ade7-f29e35f0fcbd.png" alt="" loading="lazy" width="1408" height="1252" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-8011-ade7-f29e35f0fcbd-web.webp" alt="" loading="lazy" width="1408" height="1252" /></figure>
 <p>Augmentation정도에 따른 SimCLR과 Supervised Learning 방식의 성능을 비교한 그림이다.</p>
 <p>SimCLR은 Color Distortion이 강해질 수록 성능이 좋아지는 걸 볼 수 있다.</p>
 <p>반면에 Supervised learning은 오히려 성능이 감소한다는 것을 볼 수 있다.</p>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80e1-975f-f9d8384f4530.png" alt="" loading="lazy" width="1398" height="628" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80e1-975f-f9d8384f4530-web.webp" alt="" loading="lazy" width="1398" height="628" /></figure>
 <p>한 행에 포함된 히스토그램 들은 같은 이미지의 Raondom Crop된 이미지의 픽셀 분포인데 Color distortion을 적용하지 않은 (a)는 크롭된 결과들의 픽셀 분포가 유사하다는 것을 보여준다.</p>
 <p>반면 Coolor distortion을 적용하면 모델이 단순히 색상 조합에 의존하는 것을 방지하고 본질적인 Representation을 학습할 수 있게 해준다.</p>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80db-9827-c2e106097caf.png" alt="" loading="lazy" width="1384" height="968" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80db-9827-c2e106097caf-web.webp" alt="" loading="lazy" width="1384" height="968" /></figure>
 <h3 id="block-144b12c0115c80b199dfe1ec7c2a7d27">Unsupervised Contrastive learning Benefits from bigger networks</h3>
 <p>파란 점과 빨간 점은 각각 100epoch, 1000epoch로 unsupervised contrastive learning을 진행한 결과이다.</p>
 <p>초록색 점은 90 epochs의 supervised learning을 진행하였다. </p>
 <p>모델의 크기가 점점 증가함에 따라 비지도 학습이 지도 학습(ResNet)보다 큰 모델에서 더 많은 향상을 얻을 수 있다는 것을 알 수 있다.</p>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80f3-9229-ded85874eacb.png" alt="" loading="lazy" width="1356" height="1442" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80f3-9229-ded85874eacb-web.webp" alt="" loading="lazy" width="1356" height="1442" /></figure>
 <h3 id="block-144b12c0115c80c3bdaccd206112bb9e">Non-linear projection</h3>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-802b-99df-ca4a91f5f57c.png" alt="" loading="lazy" width="1408" height="892" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-802b-99df-ca4a91f5f57c-web.webp" alt="" loading="lazy" width="1408" height="892" /></figure>
 <h3 id="block-144b12c0115c802ca937c55579e3f69c">Large batch-size</h3>
-<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80ac-8ba9-e849f28a4cb2.png" alt="" loading="lazy" width="1406" height="1082" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/144b12c0-115c-80ac-8ba9-e849f28a4cb2-web.webp" alt="" loading="lazy" width="1406" height="1082" /></figure>
 <h2 id="block-144b12c0115c8069a609e8a71eb50502">Evaluation</h2>
 <h4 id="block-145b12c0115c80b08a58f4d1e66fccc0">Semi-Supervsied Learning에 대한 실험 결과</h4>
 <ul><li>Supervised baseline은 라벨 데이터만을 사용하여 학습 </li><li>label-propagation: 소수의 라벨 데이터를 가지고 라벨이 없는 데이터의 라벨을 추정하여 학습하는 방법<ul><li>FixMatch: 라벨이 있는 데이터로 먼저 학습 후 신뢰도 점수가 높은 경우에 대해서만 가짜 라벨을 생성하여 학습하는 방법</li></ul></li><li>일부 라벨 데이터를 사용할 경우 supervised learning 보다 성능이 더 향상 됨</li></ul>
-<figure><img src="/assets/notion/simclr-논문-리뷰/145b12c0-115c-80d9-9eb8-ea14f4053953.png" alt="" loading="lazy" width="1376" height="1708" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/145b12c0-115c-80d9-9eb8-ea14f4053953-web.webp" alt="" loading="lazy" width="1376" height="1708" /></figure>
 <h4 id="block-145b12c0115c8061a376ecc31e0792ff">Transfer Learning에 대한 실험 결과</h4>
 <p>MLP 헤드 쪽만 학습시킨 Linear evaluation에서는 Supervsied가 우세하지만 Encoder와 MLP헤드 둘다 학습시킨 것에서는 self-supervsied Contrastive learning이 우세했다.</p>
-<figure><img src="/assets/notion/simclr-논문-리뷰/145b12c0-115c-80c3-abbd-d3ddb17b3f76.png" alt="" loading="lazy" width="2808" height="992" /></figure>
+<figure><img src="/assets/notion/simclr-논문-리뷰/145b12c0-115c-80c3-abbd-d3ddb17b3f76-web.webp" data-full="/assets/notion/simclr-논문-리뷰/145b12c0-115c-80c3-abbd-d3ddb17b3f76.png" alt="" loading="lazy" width="2808" height="992" /></figure>
 <p>[reference]</p>
 <p><a href="https://davidlds.tistory.com/39#google_vignette" target="_blank" rel="noreferrer">https://davidlds.tistory.com/39#google_vignette</a></p>
 <p><a href="https://dongwoo-im.github.io/papers/review/2022-11-12-SimCLR/" target="_blank" rel="noreferrer">https://dongwoo-im.github.io/papers/review/2022-11-12-SimCLR/</a></p></div>
@@ -191,7 +191,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -116,7 +116,7 @@
 <p>먼저 나의 공개키가 접속하고자 하는 PC에 공개키가 등록되었는지 확인해야 한다.</p>
 <p>Target PC에서 아래 명령어로 키값이 들어와있는지 확인한다.</p>
 <pre data-lang="bash"><code class="language-bash">cat ~/.ssh/authorized_keys</code></pre>
-<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7.png" alt="" loading="lazy" width="2913" height="586" /></figure>
+<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7-web.webp" data-full="/assets/notion/ssh-rsa를-통해-접속하는-방법/c93ff13c-b4c4-4162-a4d2-aee1757b83c7.png" alt="" loading="lazy" width="2913" height="586" /></figure>
 <p>그리고 위 키값이 나의 로컬환경과 맞는지 비교해본다.</p>
 <figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/9d4d0190-7ba0-4cbe-92b9-a865f8470ef0.png" alt="" loading="lazy" width="2792" height="298" /></figure>
 <p>일치 한다면 다음 스텝으로 넘어간다.</p>
@@ -129,7 +129,7 @@ chmod 600 ~/.ssh/id_rsa</code></pre>
 <p>아래 명령어를 실행하여 일부 설정을 변경해줘야한다.</p>
 <ul><li><code>PubkeyAuthentication</code> 옵션이 <code>yes</code>로 설정되어 있어야 한다.</li><li><code>AuthorizedKeysFile</code> <code>.ssh/authorized_keys</code> 로 되어있는지 확인한다.</li></ul>
 <pre data-lang="bash"><code class="language-bash">sudo vim /etc/ssh/sshd_config</code></pre>
-<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/79639d6d-fcaa-42d4-9758-f60ff96b7c2f.png" alt="" loading="lazy" width="1500" height="836" /></figure>
+<figure><img src="/assets/notion/ssh-rsa를-통해-접속하는-방법/79639d6d-fcaa-42d4-9758-f60ff96b7c2f-web.webp" alt="" loading="lazy" width="1500" height="836" /></figure>
 <p>설정이 변경되었다면 아래 명령어를 통해 재시작한다.</p>
 <pre data-lang="bash"><code class="language-bash">sudo systemctl restart sshd</code></pre>
 <p>그래도 비밀번호를 요구하면 다음 스텝으로 넘어간다.</p>
@@ -175,7 +175,7 @@ May 14 14:40:41 ai-07 sshd[1388940]: Accepted password for groupai from 221.xxx.
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

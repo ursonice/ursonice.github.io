@@ -206,7 +206,7 @@ def solution(image, x, y):
     h = abs(max_y - min_y) + 1
 
     return w * h </code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d.png" alt="" loading="lazy" width="1786" height="808" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-805d-aee2-f17ea000854d.png" alt="" loading="lazy" width="1786" height="808" /></figure>
 <p>BFS/DFS가 아닌 다른 방법으로 풀이해보자.</p>
 <p>우리는 가장 작은 좌측 상단좌표와 가장 큰 우측 하단 좌표를 구하면 된다.</p>
 <p>이를 찾기 위해 이진 탐색을 사용한다. 예를들어 아래와 같은 image가 있고 x, y를 (2, 3)을 주었다 생각해보자.</p>
@@ -216,7 +216,7 @@ def solution(image, x, y):
 0 1 1 1
 0 0 1 1
 0 0 0 0</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360.jpeg" alt="" loading="lazy" width="1787" height="1000" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16db12c0-115c-8054-8391-fa92217d0360.jpeg" alt="" loading="lazy" width="1787" height="1000" /></figure>
 <pre data-lang="python"><code class="language-python">def find_lower(left, right, dir):
         checker = vert_check if dir == 'x' else hori_check
         while left &lt; right:
@@ -338,7 +338,7 @@ max_y = find_upper(y, len(image[0]), 'y')</code></pre>
     
     return count
 </code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5.png" alt="" loading="lazy" width="1796" height="820" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-807d-a2d8-e16aff6adbb5.png" alt="" loading="lazy" width="1796" height="820" /></figure>
 <p>최적화하는 경우 O(n)에 풀이할 수 있다.</p>
 <pre data-lang="python"><code class="language-python">def solution(nums):
     hash_table = defaultdict(int)
@@ -426,10 +426,10 @@ more^i^</code></pre>
         M += 1
     
     return count</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b.png" alt="" loading="lazy" width="1778" height="812" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-806d-bee2-f11ea7af921b.png" alt="" loading="lazy" width="1778" height="812" /></figure>
 <p>좀 더 최적화할 수 있는 다른 방법으로 풀어보자.</p>
 <ol><li><strong>문장을 한 줄씩 배치 (N칸씩 옮김)</strong></li></ol>
-<ul><li>전광판의 한 줄에 최대 N개의 글자를 배치합니다.</li><li>문장의 현재 위치를 나타내는 <strong>인덱스 포인터</strong>는 한 번에 N만큼 이동<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d.jpeg" alt="" loading="lazy" width="4000" height="919" /></figure></li></ul>
+<ul><li>전광판의 한 줄에 최대 N개의 글자를 배치합니다.</li><li>문장의 현재 위치를 나타내는 <strong>인덱스 포인터</strong>는 한 번에 N만큼 이동<figure><img src="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/16eb12c0-115c-80e1-9328-d1107a39730d.jpeg" alt="" loading="lazy" width="4000" height="919" /></figure></li></ul>
 <ol><li><strong>단어가 끊기지 않도록 조정</strong></li></ol>
 <ul><li>만약 현재 인덱스 위치가 공백이 아니라면, 공백이 나올 때까지 한 칸씩 뒤로 이동합니다.</li><li>단어가 한 줄 내에서만 완전하게 포함되도록 하기 위한 조치입니다.</li><li>공백을 찾았다면, 해당 위치를 한 줄에 배치 가능한 <strong>최대 문자 수</strong>로 간주하고, 공백 다음 글자부터 새 줄을 시작</li></ul>
 <ol><li><strong>문장의 끝에 정확히 도달했을 때 최적화</strong></li></ol>
@@ -497,7 +497,7 @@ more^i^</code></pre>
         count += 1
         a = a + U - D
     return count + 1</code></pre>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9.png" alt="" loading="lazy" width="1790" height="822" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-8031-ad38-f8f66779daa9.png" alt="" loading="lazy" width="1790" height="822" /></figure>
 <p>단순히  나누기 연산을 해서 그 횟수를 반환하도록 하면 문제가 된다.</p>
 <p>그 이유는 TestCase2를 예시로 들면 목표지점이 100이고 60만큼 올라갔다가 50만큼 내려온다.</p>
 <p>이렇게 반복을하다가 현재 위치가 50이 되었을 때 60만큼 올라가면 목표지점에 도달함으로 50만큼 내려오지 않는다.</p>
@@ -526,7 +526,7 @@ more^i^</code></pre>
     pos = (prev + d - 1) // d
     return pos + 1</code></pre>
 <p>이렇게하면 효율성 테스트에서 통과된다!</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159.png" alt="" loading="lazy" width="1782" height="822" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159-web.webp" data-full="/assets/notion/12월-3주차-코딩-테스트/163b12c0-115c-80b7-8d00-da6cbf7d2159.png" alt="" loading="lazy" width="1782" height="822" /></figure>
 <h3 id="block-161b12c0115c8014b578cb2b73d6a99c">TestCase</h3>
 <pre data-lang="python"><code class="language-python"># Testcase 1
 입력값 〉 10, 5, 3
@@ -577,7 +577,7 @@ of</code></pre>
         self.word = '' # 문자열의 끝인 경우 문자열형태로 저장</code></pre>
 <p>아래는 [“개똥아”, “똥쌌니”, “아니오”] 문자열을 트라이에 각각 담아 알고리즘을 도식화하였다.</p>
 <p>보면 개똥아로 연결된 문자열들은 리스트 형태로 개똥아를 담고있다가 마지막 ‘아’에 도달하면 리스트가 아닌 word변수로 문자열을 담도록하여 마지막 문자임을 알려주는 역할을 한다.</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8046-bff6-f0f129561c32.jpeg" alt="" loading="lazy" width="1384" height="1000" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8046-bff6-f0f129561c32-web.webp" alt="" loading="lazy" width="1384" height="1000" /></figure>
 <p>이제 위 처럼 등록하기 위해서 트라이 자료구조를 만들어보자. insert 함수로 구현하였다.</p>
 <pre data-lang="python"><code class="language-python">class Trie:
     def __init__(self):
@@ -622,7 +622,7 @@ def search_to_string(path, index): # [개똥아, 똥쌋니 ], 2 || [개똥아, �
 <p>3개가 담겨있다면 3이된다.</p>
 <p>왜 이렇게하는지는  아래 워드 스퀘어 특성을 봐보면 된다.</p>
 <p>예를들어 path = [ball, area, lead] , index = 3 이면 path[0][3], path[1][3], path[2][3]이 lea로 시작해야 4번째에 등장할 녀석의 워드 스퀘어가 조건이 완성된다.</p>
-<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8079-97fc-d0ffa48e4ad4.jpeg" alt="" loading="lazy" width="999" height="2971" /></figure>
+<figure><img src="/assets/notion/12월-3주차-코딩-테스트/175b12c0-115c-8079-97fc-d0ffa48e4ad4-web.webp" alt="" loading="lazy" width="999" height="2971" /></figure>
 <p>이제 이것을 통해 얻은 결과로 그 단어가 트라이에 있는지 확인해보면 된다. </p>
 <p>워드스퀘어를 만족하면 answer에 담도록하고 그렇지 않으면 종료한다.</p>
 <pre data-lang="python"><code class="language-python">def solution(words):
@@ -756,7 +756,7 @@ def solution(words):
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

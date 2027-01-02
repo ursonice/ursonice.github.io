@@ -99,11 +99,11 @@
     <div class="article-content"><h2 id="block-16ab12c0115c80c2a214cdbc50278adb">목차</h2>
 <ul><li>원 그리기</li><li>배열의 최솟값</li></ul>
 <h2 id="block-16ab12c0115c804ebe9fffbbbeb01a5a">1. 원 그리기</h2>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80c3-8719-ff95172d9921.png" alt="" loading="lazy" width="2172" height="1228" /></figure>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80a0-be31-dfbc5902a01b.png" alt="" loading="lazy" width="2068" height="1386" /></figure>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8039-bb20-d3b45a673692.png" alt="" loading="lazy" width="2140" height="1116" /></figure>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-800b-8f9f-d04f8ff8c648.png" alt="" loading="lazy" width="2148" height="986" /></figure>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8060-acd3-fdf5875aaa17.png" alt="" loading="lazy" width="2122" height="1398" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80c3-8719-ff95172d9921-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80c3-8719-ff95172d9921.png" alt="" loading="lazy" width="2172" height="1228" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80a0-be31-dfbc5902a01b-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-80a0-be31-dfbc5902a01b.png" alt="" loading="lazy" width="2068" height="1386" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8039-bb20-d3b45a673692-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8039-bb20-d3b45a673692.png" alt="" loading="lazy" width="2140" height="1116" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-800b-8f9f-d04f8ff8c648-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-800b-8f9f-d04f8ff8c648.png" alt="" loading="lazy" width="2148" height="986" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8060-acd3-fdf5875aaa17-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8060-acd3-fdf5875aaa17.png" alt="" loading="lazy" width="2122" height="1398" /></figure>
 <h3 id="block-16ab12c0115c806ab3d9ca96e1a3beeb">풀이</h3>
 <p>이 문제는 원의 중심좌표와 탐색하고자하는 픽셀좌표와의 거리를 구한다.</p>
 <p>만약 원의 반지름보다거리가 작거나 같으면 원을 그리는데 포함되는 픽셀이고 원의 반지름 보다 크다면 원을 그리는데 포함되지 않는다. </p>
@@ -114,7 +114,7 @@
 <pre data-lang="python"><code class="language-python">a' = | x - cx | - 0.5
 b' = | y - cy | - 0.5</code></pre>
 <div class="math-block">\[a^{'2} + b^{'2} = c^{'2} \leq r^2\]</div>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-802f-affb-c5422f54b67d.jpeg" alt="" loading="lazy" width="1962" height="1000" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-802f-affb-c5422f54b67d-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-802f-affb-c5422f54b67d.jpeg" alt="" loading="lazy" width="1962" height="1000" /></figure>
 <p>조건이 만족하면 해당 픽셀에 색깔을 칠하고 그렇지 않으면 칠하지 않는다.</p>
 <ol><li>인덱스가 높은 원부터 렌더링 하기</li></ol>
 <p>효율적으로 동작하기 위해 문제에서 shapes는 인덱스가 낮은원부터 렌더링하다가 인덱스가 높은 원이 색을 덮어 씌운다. 따라서 shapes를 거꾸로 탐색해 인덱스 높은원이 렌더링을 하게되면 다른 원을 렌더링하지 않고 바로 다음 좌표 탐색으로 넘어간다.</p>
@@ -192,7 +192,7 @@ def is_inside(x, y, cx, cy, r):
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 70, 70, 70, 70],
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 70, 70, 70, 70]]</code></pre>
 <h2 id="block-16ab12c0115c80bf8909fc3b0a70ecb4">5. 배열의 최솟값</h2>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8057-81d8-fbe82070c28e.png" alt="" loading="lazy" width="2292" height="1240" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8057-81d8-fbe82070c28e-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8057-81d8-fbe82070c28e.png" alt="" loading="lazy" width="2292" height="1240" /></figure>
 <figure><img src="/assets/notion/12월-4주차-코딩-테스트/16ab12c0-115c-8064-a1a6-d9310cdc63de.png" alt="" loading="lazy" width="1872" height="798" /></figure>
 <h3 id="block-16ab12c0115c80469c28edbf046ec74c">풀이</h3>
 <p>처음에는 문제를 읽고 이해가 잘 안 되었다.</p>
@@ -224,8 +224,8 @@ def is_inside(x, y, cx, cy, r):
 	dfs(0, [])
 	return min_total</code></pre>
 <p>위 처럼 모든 경우에 대해서 탐색하게 했더니 기본적인 테스트 케이스는 통과하지만 그외는 전부 시간초과가 발생한다.</p>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80bf-961f-f479c9654dae.png" alt="" loading="lazy" width="1808" height="752" /></figure>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80a6-a832-e77e420b5836.png" alt="" loading="lazy" width="1776" height="718" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80bf-961f-f479c9654dae-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80bf-961f-f479c9654dae.png" alt="" loading="lazy" width="1808" height="752" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80a6-a832-e77e420b5836-web.webp" data-full="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-80a6-a832-e77e420b5836.png" alt="" loading="lazy" width="1776" height="718" /></figure>
 <p>이를 최적화 해보자.</p>
 <p>예를들어 길이가 3n 배열이 있다면 n개를 제외하고 총 2n개의 배열에서 앞쪽 n개의 배열의 합과 뒤쪽 n개의 배열의 차가 가장 작아야 한다. 즉 앞쪽 n개의 배열의 합은 되도록 작아야 하고 뒤쪽 n개의 배열의 합은 되도록 커야 한다.</p>
 <p>예를들어 nums = [7, 9, 1, 5, 8, 3] 이라 해보자.</p>
@@ -243,7 +243,7 @@ def is_inside(x, y, cx, cy, r):
 <ol><li>그리고 거꾸로 3(2n-1) 부터 2(n)까지 하나씩 힙큐로 최솟값을 뽑고 그 값을 빼줌으로서 최대값을 만들어나간다.</li></ol>
 <ul><li>right[3]: nums의 3 ~ 5번 인덱스까지의 최대값 보장 → 3 ~ 5번중에서 가장 작은 값을 빼고 3번인덱스를 더한다. → 8 + 3 + 5 - 3 = 13 </li><li>right[2]: nums의 2 ~ 5번 인덱스까지의 최대값 보장 → 2 ~ 5번중에서 가장 작은 값을 빼고 2번 인덱스를 더한다. → 13 + 1 -1 = 13</li></ul>
 <p>right = [0, 0, 13, 13, 11, 0]</p>
-<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-8081-9adb-c9dca565c613.jpeg" alt="" loading="lazy" width="1000" height="1890" /></figure>
+<figure><img src="/assets/notion/12월-4주차-코딩-테스트/178b12c0-115c-8081-9adb-c9dca565c613-web.webp" alt="" loading="lazy" width="1000" height="1890" /></figure>
 <p>이렇게 만들었으면 이상태에서 left[i]와 right[i + 1]값을 빼주면서 최솟값을 구한다.</p>
 <p>전체 코드는 아래와 같다.</p>
 <pre data-lang="python"><code class="language-python">import heapq
@@ -316,7 +316,7 @@ def solution(nums):
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

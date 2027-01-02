@@ -115,9 +115,9 @@ Diffusion Model은 하나의 데이터를 생성하기 위해 노이즈 이미�
 이를 해결하기 위해 One-step denosing(한 번에 노이즈를 제거하는)방법을 사용함으로써 속도를 향상 시켰다.</p>
 <h2 id="block-8b2542d146a94089972026a2124c8039">Introduction</h2>
 <h3 id="block-8b7571c07e6b42f088829d3b4b88d8ca">DRAEM과 Diffusion AD 비교</h3>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/c95cfc5c-caa5-4582-860f-14078dfa9080.png" alt="" loading="lazy" width="1000" height="1012" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/c95cfc5c-caa5-4582-860f-14078dfa9080-web.webp" alt="" loading="lazy" width="1000" height="1012" /></figure>
 <p>위 이미지는 MVTec, Vis A 데이터셋으로 구성되어졌으며 Input을 DREAM과 Diffusion AD이 재구성한 이미지 그리고 그리고 비정상 이미지를 재구성 했을 때 어디가 이상 영역인지를 보여주는 그림이다.</p>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/403d3fdb-f106-4330-a71e-c4742561784b.png" alt="" loading="lazy" width="1551" height="1000" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/403d3fdb-f106-4330-a71e-c4742561784b-web.webp" alt="" loading="lazy" width="1551" height="1000" /></figure>
 <p>X축은 속도, Y축은 정확도를 나타냅니다.</p>
 <p>본 논문에서 제한하는 모델은 DREAM보다는 느리지만 높은 정확도를 보이는걸 볼 수 있으며 PatchCore보다 2.5배가량 빠르며 정확도 또한 높은 것을 볼 수 있습니다.</p>
 <h2 id="block-8772c2b2f3ae4ed8b012f8b0c677df45">Preliminary</h2>
@@ -134,12 +134,12 @@ Diffusion Model은 하나의 데이터를 생성하기 위해 노이즈 이미�
 <h4 id="block-34a4191c62714735abb8ebd57ad13551"><strong>4. 단점</strong></h4>
 <p>느린 처리 속도: 노이즈를 점진적으로 제거하는 과정이 반복되기 때문에, 데이터 생성과 복원이 느리게 진행됩니다.</p>
 <h2 id="block-27523675f9184da88d51a92d77a71607"><strong>Proposed Method</strong></h2>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/b083d586-92da-4cfd-bb05-e07555a6cbb4.png" alt="" loading="lazy" width="3800" height="2082" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/b083d586-92da-4cfd-bb05-e07555a6cbb4-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/b083d586-92da-4cfd-bb05-e07555a6cbb4.png" alt="" loading="lazy" width="3800" height="2082" /></figure>
 <p>위 이미지는 논문에서 제안하는 전체 모델의 개요입니다.</p>
 <h3 id="block-d02d8c7c06ce42f1bfb865c57cdb854d"><strong>Reconstruction Sub-network</strong></h3>
 <p>Diffusion모델을 기반으로 작동하며, noise-to-norm(노이즈를 정상 상태로 변환)방법을 사용합니다.</p>
 <p>먼저, Diffusion 모델의 forward process를 통해 원본 이미지(\(x_0\))에 임의의 시간 \(t\)에 대해서 노이즈를 추가합니다. 이렇게 노이즈가 섞인 이미지 \(x_t\)를 만드는 역할을 합니다.</p>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/bf6d2f84-e4d4-4615-8895-c50491e1918c.png" alt="" loading="lazy" width="2062" height="1048" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/bf6d2f84-e4d4-4615-8895-c50491e1918c-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/bf6d2f84-e4d4-4615-8895-c50491e1918c.png" alt="" loading="lazy" width="2062" height="1048" /></figure>
 <p>위 이미지에서는 Two-scale Diffusion Forward Process를 통해 서로다른 시간 \(t_s, t_b\) 에서의 노이즈를 추가한 이미지를 생성합니다.</p>
 <ul><li><strong>첫 번째 스케일(</strong>\(t_s\)<strong>)</strong>: 작은 노이즈 스케일이 적용된 시간 단계입니다. 이 단계에서 원본 이미지에 상대적으로 적은 노이즈가 추가되며, 이는 미세한 디테일을 더 잘 보존하는 역할을 합니다.</li><li><strong>두 번째 스케일(</strong>\(t_b\)<strong>)</strong>: 큰 노이즈 스케일이 적용된 시간 단계입니다. 이 단계에서는 더 많은 노이즈가 이미지에 추가되며, 이는 더 큰 결함이나 이상을 효과적으로 처리할 수 있도록 합니다.</li></ul>
 <p>시간 \(t\)가 증가함에 따라 \(x_0\)는 점진적으로 원래의 특징을 잃어가며, 결국 노이즈 형태의 이미지로 바뀌게 됩니다.</p>
@@ -153,7 +153,7 @@ Diffusion Model은 하나의 데이터를 생성하기 위해 노이즈 이미�
 <p>One-step denoising을 사용하면 Diffusion 모델의 느린 추론 속도 문제를 해결할 수 있습니다.</p>
 <p>이 과정에서 모든 이미지에 대해 두 가지 다른 노이즈 스케일을 적용합니다. 작은 결함 영역에는 작은 노이즈 스케일을, 큰 결함 영역에는 큰 노이즈 스케일을 사용합니다.</p>
 <p>작은 노이즈를 적용한 시간은 \(t_s\), 큰 노이즈를 적용한 시간은 \(t_b\)로 설정합니다. (\(t_b &gt; t_s)\)</p>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/d2ba81c4-8d2a-4151-97be-bc3aa62cc8c5.png" alt="" loading="lazy" width="1894" height="1410" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/d2ba81c4-8d2a-4151-97be-bc3aa62cc8c5-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/d2ba81c4-8d2a-4151-97be-bc3aa62cc8c5.png" alt="" loading="lazy" width="1894" height="1410" /></figure>
 <p>(b) 이미지를 보면, One-step denoising을 적용했을 때, 상대적으로 노이즈가 적게 적용된 \(t_s\)시점에서 생성된 \(\hat{x}_{0s}\)는 (a)에서 반복적으로 denoising한 결과와 유사하게 고품질의 이미지(Fine-grained recosntruction)를 생성한 것을 확인할 수 있습니다.</p>
 <p>반면, 노이즈가 많이 적용된 \(t_b\)시점에서 생성된 이미지는 오히려 반복적으로 denoising 한 결과(a)보다 품질이 떨어지는 것을 볼 수 있습니다. 이는 \(t\)가 증가할수록 이미지 품질이 더 저하된다는 것을 의미합니다.</p>
 <h4 id="block-1bc5a696c88d490e9bbd5bf60c4e1740">작은 결함 영역</h4>
@@ -163,19 +163,19 @@ Diffusion Model은 하나의 데이터를 생성하기 위해 노이즈 이미�
 <h4 id="block-d5c4fdbfe09e4667afadd0f7120efb76">Norm-guided Denosing</h4>
 <p>이를 설명하기 위해 먼저 기호에 정리하겠습니다.</p>
 <ul><li>\(x_{ts}\): 원본 이미지에 대해 노이즈 스케일을 적게 사용한 이미지</li><li>\(x_{tb}\): 원본 이미지에 대해 노이즈 스케일을 많이 사용한 이미지</li><li>\(\epsilon_{\theta}(x_{ts})\): 이미지를 복원하기 위해 노이즈 스케일이 적게 사용한 이미지의 예측 노이즈</li><li>\(\epsilon_{\theta}(x_{tb})\): 이미지를 복원하기 위해 노이즈 스케일을 많이 사용한 이미지의 예측 노이즈</li><li>\(\hat{x}_{0s}\): 작은 노이즈(\(t_s\)) 스케일이 적용된 이미지를 복원한 이미지</li><li>\(\hat{x}_{0b}\): 큰 노이즈(\(t_b\)) 스케일을 적용한 이미지를 복원한 이미지</li><li>\(\hat{x}_{0g}\): reconstructed-subnetwork에서 최종적으로 복원한 이미지</li></ul>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/37f9c510-0935-4952-b9de-9194ae9d1c66.png" alt="" loading="lazy" width="1216" height="1562" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/37f9c510-0935-4952-b9de-9194ae9d1c66-web.webp" alt="" loading="lazy" width="1216" height="1562" /></figure>
 <ul><li>\(x_{0b}\)와 예측된 노이즈 \(\epsilon_{\theta}(x_{tb})\)를 사용해 이미지를 복원합니다. 이 복원된 이미지를 \(\hat{x}_{0b}\)라 하고, 이를 간단히 \(n\)이라고 표현합니다.</li><li>생성된 \(n\)은 작은 노이즈 스케일로 복원될 이미지 \(\hat{x}_{0s}\)을 잘 생성하도록 가이드하는 역할을 합니다.</li><li>그 다음, \(n\)에 \(t_s\)에서 예측된 노이즈 \(\epsilon_{\theta}(x_{ts})\)를 추가하여 이미지를 변형합니다. 이를 \(n_{ts}\)라고 표현합니다.</li><li>\(x_{ts}\)와 \(n_{ts}\)두 이미지를 활용하여 최종적으로 고퀄리티의 이미지를 생성합니다.</li><li>\(\epsilon_{\theta}(x_{ts}, n_{ts})\)는 두 이미지 간의 관계(차이)를 고려하여, 이를 바탕으로 노이즈를 예측하기 때문에 더 정교한 노이즈 제거를 가능하게 합니다.</li><li>마지막으로 이렇게 생성된 이미지는 입력 이미지와 채널 단위로 결합되어, 정상과 비정상을 판단하게 됩니다.</li></ul>
 <h3 id="block-2a4746eaeabc4829b27f2b118237093b"><strong>Segmentation Sub-network</strong></h3>
 <ul><li>U-Net 아키텍처 기반를 활용합니다.</li><li>원본 이미지(\(x_0\))와 Reconstruction Sub-network를 통해 얻은(\(\hat{x}_{0g}\))을 가까운 이미지를 채널 단위로 연결(channel-wise concatenation)하여 모델은 두 입력간의 불일치(inconsistencies)와 공통점(commonalities)을 활용해 픽셀 단위(pixel-wise)로 이상 점수(anomaly score)를 예측하도록 학습합니다.</li></ul>
 <h2 id="block-31432a0bdaf54444a481621e7806c3df">Anomaly Synthetic Strategy</h2>
 <p>일반적으로 이상 감지 모델을 훈련할 때, 실제 이상 데이터가 많이 부족하거나 아예 없는 경우가 많습니다.</p>
 <p>이를 해결하기 위해 가짜 이상(pseudo-anomalies)을 학습중에 실시간으로 생성해 활용합니다.</p>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/8325d27e-d40c-4f1b-ba19-43e0b647cb14.png" alt="" loading="lazy" width="1808" height="1320" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/8325d27e-d40c-4f1b-ba19-43e0b647cb14-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/8325d27e-d40c-4f1b-ba19-43e0b647cb14.png" alt="" loading="lazy" width="1808" height="1320" /></figure>
 <ul><li>이상 영역의 위치를 지정하기 위해 불규칙하게 생성된 Perlin Noise P와 이미지의 오브젝트(object foreground) F와 element-wise product하여 Noise Mask M을 구합니다.</li><li>Texture Dataset에 대해서는 이미지의 오브젝트가 없음으로 무작위로 영역(Random part)을 F로 설정하여 Noise Mask M을 구합니다.</li><li>이상 영역의 패턴(A)을 주기 위해 self-augmentation과 DTD Dataset에서 뽑은 샘플을 사용한다.</li><li>M과 A 그리고 정상 샘플(N)을 활용해 합성 이상 샘플(S)을 만든다. </li></ul>
 <h2 id="block-3183af89804341428fcc5efa8bca857e">Experiments</h2>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/2b0b1447-8e0c-43b1-a5f9-3d175b4e9911.png" alt="" loading="lazy" width="3850" height="2504" /></figure>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/e9d81e93-caef-4164-9d2a-ecacbceaca36.png" alt="" loading="lazy" width="1850" height="1536" /></figure>
-<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/f931b622-68e9-4eba-934f-f27a9820c81a.png" alt="" loading="lazy" width="1902" height="896" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/2b0b1447-8e0c-43b1-a5f9-3d175b4e9911-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/2b0b1447-8e0c-43b1-a5f9-3d175b4e9911.png" alt="" loading="lazy" width="3850" height="2504" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/e9d81e93-caef-4164-9d2a-ecacbceaca36-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/e9d81e93-caef-4164-9d2a-ecacbceaca36.png" alt="" loading="lazy" width="1850" height="1536" /></figure>
+<figure><img src="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/f931b622-68e9-4eba-934f-f27a9820c81a-web.webp" data-full="/assets/notion/diffusionad-norm-guided-one-step-denoising-diffusion-for-anomaly-detection-논무/f931b622-68e9-4eba-934f-f27a9820c81a.png" alt="" loading="lazy" width="1902" height="896" /></figure>
 <p>[ref]</p>
 <p><a href="https://kingnamji.tistory.com/66" target="_blank" rel="noreferrer">https://kingnamji.tistory.com/66</a></p></div>
     <div class="share-bar" data-share>
@@ -207,7 +207,7 @@ Diffusion Model은 하나의 데이터를 생성하기 위해 노이즈 이미�
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

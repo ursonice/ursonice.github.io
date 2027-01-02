@@ -77,6 +77,7 @@ GitHub Pages로 운영하는 개인 기술 개발 블로그이자 포트폴리�
 - **PWA** — `manifest.json` + 서비스 워커(`sw.js`).
 - **Google Analytics(GA4)** — 모든 페이지 `<head>`에 gtag.
 - **이미지 레이아웃 안정화(CLS)** — 동기화 때 이미지 크기를 읽어 `<img>`에 `width`/`height`를 박아(`scripts/add-image-dims.mjs`) 로딩 중 화면 덜컹임을 없앱니다.
+- **화면용 이미지 사본** — 100KB가 넘는 이미지는 폭 1648px 이하의 WebP 사본(`<이름>-web.webp`)을 옆에 만들어 글에 쓰고(`scripts/shrink-images.mjs`), 원본은 그대로 둡니다. 이미지를 눌러 크게 볼 때는 원본을 불러옵니다(4MB 이하, 화면용보다 클 때).
 - **캐시 버스팅** — CSS/JS에 `?v=` 버전을 붙여 배포마다 갱신.
 
 ## 로컬 확인

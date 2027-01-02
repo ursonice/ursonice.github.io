@@ -269,7 +269,7 @@ D=\{x_1,x_2,\ldots,x_{5000}\}
 <p>예를 들어 밝기를 10개의 구간으로 나누고, 각 구간에 사진이 몇 장 존재하는지 세어 볼 수 있다.</p>
 <div class="table-wrap"><table><tr><th>밝기 구간</th><th>사진 수</th><th>전체 비율</th></tr><tr><td>0.0~0.1</td><td>200장</td><td>4%</td></tr><tr><td>0.1~0.2</td><td>700장</td><td>14%</td></tr><tr><td>0.2~0.3</td><td>1,000장</td><td>20%</td></tr><tr><td>0.3~0.4</td><td>400장</td><td>8%</td></tr><tr><td>0.4~0.5</td><td>200장</td><td>4%</td></tr><tr><td>0.5~0.6</td><td>300장</td><td>6%</td></tr><tr><td>0.6~0.7</td><td>900장</td><td>18%</td></tr><tr><td>0.7~0.8</td><td>800장</td><td>16%</td></tr><tr><td>0.8~0.9</td><td>400장</td><td>8%</td></tr><tr><td>0.9~1.0</td><td>100장</td><td>2%</td></tr></table></div>
 <p>이렇게 각 구간에 존재하는 데이터의 개수를 세면 히스토그램을 만들 수 있다.</p>
-<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-80cf-8145-c06834a169f8.png" alt="" loading="lazy" width="2666" height="782" /></figure>
+<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-80cf-8145-c06834a169f8-web.webp" data-full="/assets/notion/생성-모델-3장/3ffb12c0-115c-80cf-8145-c06834a169f8.png" alt="" loading="lazy" width="2666" height="782" /></figure>
 <p>히스토그램을 통해 우리는 어느 밝기 구간에 사진이 많이 존재하는지, 어느 구간에는 적게 존재하는지를 관찰할 수 있다.</p>
 <p>예를 들어 0.2~0.3 구간에는 전체 사진의 20%가 존재한다. 반면 0.9~1.0 구간에는 2%만 존재한다.</p>
 <p>여기서 중요한 사실이 하나 있다.</p>
@@ -316,7 +316,7 @@ p(x)=\sum_{k=1}^{K}w_k\mathcal N(x;\mu_k,\sigma_k^2)
 <p>예를 들어 첫 번째 구간에 데이터가 160개 존재한다면, 전체 데이터 중 16%가 이 구간에 들어 있다는 의미이다.</p>
 <div class="math-block">\[P(\text{첫 번째 구간})=\frac{160}{1000}=0.16\]</div>
 <p>같은 방법으로 모든 구간의 비율을 구하면 다음과 같이 데이터가 분포하는 모습을 확인할 수 있다.</p>
-<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-801c-953e-eb0c3da2037f.png" alt="" loading="lazy" width="1492" height="496" /></figure>
+<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-801c-953e-eb0c3da2037f-web.webp" alt="" loading="lazy" width="1492" height="496" /></figure>
 <p>결국 우리는 관측된 데이터를 이용하여 어느 구간에 데이터가 많이 몰려 있고, 어느 구간에는 거의 존재하지 않는지 파악한 것이다.</p>
 <p>우리가 궁극적으로 알고 싶은 것은 이 데이터들을 만들어낸 원래의 확률분포이다.</p>
 <p>하지만 원래 분포의 모양과 공식은 알지 못하기 때문에, 데이터가 관측된 형태를 바탕으로 가장 그럴듯한 분포를 추정해야 한다.</p>
@@ -724,7 +724,7 @@ x\mid z\sim\mathcal N\left(\mu(z),\sigma^2(z)\right)\]</div>
 <p>이러한 현상이 반복되면 특정 구간에 데이터가 많이 모이게 되고, 그 구간에서 확률밀도가 높아질 수 있다.</p>
 <p>따라서 표준정규분포에서 \(z\)를 뽑더라도, 변환 함수 \(g\)의 형태에 따라 실제 \(x\)의 분포는 전혀 다른 모습을 가질 수 있다.</p>
 <p>앞에서 다뤘던 밤, 낮 분포처럼 양쪽 끝에서 값들이 모이도록 변환하면, 원래 봉우리가 하나였던 정규분포에서 봉우리가 두 개인 분포를 만들 수도 있다.</p>
-<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-8034-ac7f-cf8846ecb4a2.png" alt="" loading="lazy" width="832" height="652" /></figure>
+<figure><img src="/assets/notion/생성-모델-3장/3ffb12c0-115c-8034-ac7f-cf8846ecb4a2-web.webp" alt="" loading="lazy" width="832" height="652" /></figure>
 <p>위 그림처럼 표준정규분포에서 값을 샘플링하고 \(g(z)\)의 함수를 적용해 \(x\)를 뽑으면 위와 같이 봉우리가 두개인 분포로 나타나진다.</p>
 <p>이처럼 무한한 가우시안 혼합 모델을 잘 추정한다는 것은, 결국 복잡한 데이터 분포를 잘 표현할 수 있도록 ‭\(z\)‬를 변환하는 함수 ‭\(g\)‬를 정교하게 찾아내는 과정과 같다.</p>
 <h4 id="block-3ffb12c0115c807fb094f580e928c451">변환 함수에 따라 다양한 확률분포를 만들 수 있다</h4>
@@ -862,7 +862,7 @@ z=2.84&amp;\Rightarrow x=3.408+0.592
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

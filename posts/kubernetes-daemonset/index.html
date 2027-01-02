@@ -100,7 +100,7 @@
 <p>DaemonSet은 클러스터의 모든 노드에 파드가 항상 하나씩 존재하도록 보장한다.</p>
 <p>새로운 노드가 클러스터에 추가되면, 해당 노드에 자동으로 파드 복제본이 추가되고 반대로 노드가 제거되면, 해당 노드의 파드도 자동으로 제거된다.</p>
 <p>데몬셋에 대해서 알아보자.</p>
-<figure><img src="/assets/notion/kubernetes-daemonset/207b12c0-115c-80c8-a4df-d0e7708cadb0.png" alt="" loading="lazy" width="2308" height="1108" /></figure>
+<figure><img src="/assets/notion/kubernetes-daemonset/207b12c0-115c-80c8-a4df-d0e7708cadb0-web.webp" data-full="/assets/notion/kubernetes-daemonset/207b12c0-115c-80c8-a4df-d0e7708cadb0.png" alt="" loading="lazy" width="2308" height="1108" /></figure>
 <h2 id="block-207b12c0115c80c0ba6ddaf5946ac058">Daemonset</h2>
 <h4 id="block-207b12c0115c802996c1c8fd64d04b33">동작방식</h4>
 <ul><li>Kubernetes 1.12 이전에는 nodeName을 직접 지정해서 스케줄러를 우회하여 각 노드에 수동 배포하였다.</li></ul>
@@ -127,7 +127,7 @@ nodeAffinity:
 <ul><li>클러스터의 각 노드에 모니터링 에이전트나 로그 수집기를 배포하여 클러스터를 모니터링하고 싶은 경우 사용된다.</li><li>앞서 Kubernetes 아키텍처에서, 클러스터의 모든 노드에 반드시 존재해야 하는 컴포넌트 중 하나가 kube-proxy이다. 이 컴포넌트 또한 데몬셋으로 배포된다.</li><li>네트워크 CNI 등도 이에 해당된다.</li></ul>
 <h4 id="block-207b12c0115c80918ba0e44199a11db3">Yaml 작성법</h4>
 <ul><li>Replicaset과 유사하다.</li></ul>
-<figure><img src="/assets/notion/kubernetes-daemonset/207b12c0-115c-8017-912d-e10c9625d823.png" alt="" loading="lazy" width="2318" height="1086" /></figure>
+<figure><img src="/assets/notion/kubernetes-daemonset/207b12c0-115c-8017-912d-e10c9625d823-web.webp" data-full="/assets/notion/kubernetes-daemonset/207b12c0-115c-8017-912d-e10c9625d823.png" alt="" loading="lazy" width="2318" height="1086" /></figure>
 <pre data-lang="yaml"><code class="language-yaml">apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -173,7 +173,7 @@ spec:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

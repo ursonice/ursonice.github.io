@@ -113,7 +113,7 @@
 <ul><li>파란 파드<ul><li>빨강 노드, 초록 노드에는 가지 못하고 파란 노드, 회색(다른) 노드에 배포될 수 있다.</li></ul></li><li>빨강 파드<ul><li>파랑 노드, 초록 노드에는 가지 못하고 빨강 노드, 회색(다른) 노드에 배포될 수 있다.</li></ul></li><li>초록 파드<ul><li>파랑 노드, 빨강 노드에는 가지 못하고 초록 노드, 회색(다른) 노드에 배포될 수 있다.</li></ul></li></ul>
 <p>다시말해 파란, 빨강, 초록 파드들은 같은 색상끼리의 파란, 빨강, 초록 노드에 배포될 수 있지만 회색(다른) 노드에도 배포될 수 있다. </p>
 <p>이것은 우리가 달성하고자 하는 목표가 아니다.</p>
-<figure><img src="/assets/notion/kubernetes-taints-toleration-vs-node-affinity/203b12c0-115c-8011-ba2e-f424ab559668.png" alt="" loading="lazy" width="1386" height="748" /></figure>
+<figure><img src="/assets/notion/kubernetes-taints-toleration-vs-node-affinity/203b12c0-115c-8011-ba2e-f424ab559668-web.webp" alt="" loading="lazy" width="1386" height="748" /></figure>
 <p>그럼 Taints &amp; Toleration이 아닌 NodeAffinity를 활용해보자.</p>
 <p>NodeAffinity를 각 파드와 노드에 적용시켰다. </p>
 <p>그랬더니 각 초록, 파란, 빨강 파드는 초록, 파란, 빨강 노드에만 배포되는 것이 보장되었다.</p>
@@ -125,7 +125,7 @@
 <p>이렇게 되면 Toleration이 없는 회색 파드들이 색상이 있는 파드들에 배포될 수 없게 된다.</p>
 <p>Taint, Toleration의 문제였던 색상파드들이 회색 노드에 배포될 수 있는 문제를 해결하기 위해 추가적으로 Node Affinity를 사용하여 자신의 색상의 노드들에 배포되도록 강제하게 되면 해결이 된다.</p>
 <p>NodeAffinity의 문제였던 회색 파드들이 색상 노드들로 배포되는 문제점은 Taint, Toleration을 통해 해결이 된다.</p>
-<figure><img src="/assets/notion/kubernetes-taints-toleration-vs-node-affinity/203b12c0-115c-8007-9186-cc4226e0b554.png" alt="" loading="lazy" width="1248" height="710" /></figure></div>
+<figure><img src="/assets/notion/kubernetes-taints-toleration-vs-node-affinity/203b12c0-115c-8007-9186-cc4226e0b554-web.webp" alt="" loading="lazy" width="1248" height="710" /></figure></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
       <button type="button" class="share-btn" data-share-copy>링크 복사</button>
@@ -155,7 +155,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

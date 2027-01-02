@@ -308,14 +308,14 @@ Arena configuration 3: 큰 공간
 <ul><li>RPLIDAR S2 2D LiDAR 장착 for teacher model</li><li>실제 LiDAR scan을 n_scan = 3000개의 고정 각도 위치로 rebinned</li></ul>
 <h3 id="block-36ab12c0115c8024b5f2d362687cd45b">Simulation Asset</h3>
 <p>시뮬레이션에서는 실제 DJI RoboMaster S1 로봇을 그대로 단순 모델로 사용하지 않고, 실제 로봇의 동역학 특성이 반영되도록 simulation asset을 구성하였다.</p>
-<figure><img src="/assets/notion/learning-vision-based-omnidirectional-navigation-a-teacher-student-approach-usin/36ab12c0-115c-80d6-be11-e406a05ba383.png" alt="" loading="lazy" width="824" height="596" /></figure>
+<figure><img src="/assets/notion/learning-vision-based-omnidirectional-navigation-a-teacher-student-approach-usin/36ab12c0-115c-80d6-be11-e406a05ba383-web.webp" alt="" loading="lazy" width="824" height="596" /></figure>
 <ul><li>메카넘 휠의 롤러 형상은 실제로는 복잡한 곡면 구조를 가지지만, 시뮬레이션에서 이를 그대로 충돌 계산에 사용하면 연산량이 커지고 접촉 계산이 불안정해질 수 있다. </li><li>따라서 논문에서는 각 롤러를 7개의 sphere collider로 근사하였다. 즉, 눈에 보이는 바퀴 형상은 실제와 유사하게 유지하되, 물리 엔진이 바닥과의 접촉 및 충돌을 계산할 때는 여러 개의 작은 구 형태 collider를 사용하도록 단순한다.</li></ul>
 <p>또한 시뮬레이션 로봇이 실제 로봇처럼 움직이도록 하기 위해 마찰, joint damping과 같은 물리 파라미터를 실제 로봇의 움직임 데이터를 바탕으로 추정했다.</p>
 <ul><li>이를 위해 실제 로봇의 ground-truth motion data를 기록하고, system identification 방법을 사용하여 시뮬레이션 모델의 물리 파라미터를 실제 로봇의 움직임에 맞게 최적화하였다.</li><li>System identification은 실제 시스템의 입력과 출력을 보고, 그 시스템을 잘 설명하는 모델 파라미터를 찾는 과정</li></ul>
 <p>마지막으로 RoboMaster 모터는 매우 낮은 속도 명령에서는 실제로 잘 움직이지 못한다.
 이러한 저속 구동 한계를 반영하기 위해 각 바퀴에 deadzone을 적용하였다. 이는 작은 속도 명령이 들어왔을 때 실제 로봇처럼 시뮬레이션 상에서도 움직이지 않거나 반응이 제한되도록 만드는 설정이다.</p>
 <h3 id="block-36ab12c0115c80ac818cc654296e6e08"><strong>Simulation Results: Teacher Policy</strong></h3>
-<figure><img src="/assets/notion/learning-vision-based-omnidirectional-navigation-a-teacher-student-approach-usin/36ab12c0-115c-808d-89cd-f74f0b065963.png" alt="" loading="lazy" width="826" height="1238" /></figure>
+<figure><img src="/assets/notion/learning-vision-based-omnidirectional-navigation-a-teacher-student-approach-usin/36ab12c0-115c-808d-89cd-f74f0b065963-web.webp" alt="" loading="lazy" width="826" height="1238" /></figure>
 <p>Teacher policy는 시뮬레이션 환경에서 PPO 알고리즘을 사용하여 300 epoch 동안 학습되었고, 전체 학습은 약 120분 정도 소요되었다.</p>
 <p>학습 결과, 평균 episode reward는 초기 25 epoch 안에서 급격히 증가하였다.
 이후 50 epoch 이후에는 reward가 약 14.5 부근에서 안정화되었으며, 이는 policy가 비교적 빠르고 안정적으로 수렴했음을 보여준다.</p>
@@ -372,7 +372,7 @@ Depth Anything V2와 Student policy 추론 과정에서 발생하는 inference l
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

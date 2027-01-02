@@ -102,28 +102,28 @@
 <ol><li><a href="#block-f97ae7dda1264b03b3163bb9c846116f">Parameter</a> </li><li><a href="#block-06cce35bcef64131a872e562fa62f04b">first_conv</a> </li><li><a href="#block-d191f24297854d408b88e587d3586d50">features</a> </li><li><a href="#block-44f3a0a1ed254c13874f5765056f41c3">ShuffleV1Block</a> <ol><li><a href="#block-d4aa9b5cb1c2400c802589e5967d958e">branch_main_1</a> </li><li><a href="#block-89bbbb8ca766439f9267614fe3fd3b57">branch_main_2</a> </li><li><a href="#block-baae1b847536470a9817694469ca7943">forward</a> </li><li><a href="#block-88812d000dd7462fb83372caae07c69a">torch.cat</a> </li><li><a href="#block-abddbe9e053a4215b5c443ffc22ce9b5">Channel Shuffle</a> <ol><li><a href="#block-a42ae5bf24f64758ad9f14c08f99d608">shape (h, w, c)</a> </li><li><a href="#block-f288dc3683bb40aeb8b80b89eba49328">(h, w, c) → (c, h, w)</a> </li><li><a href="#block-a9312795f7224bdcb7c988b2207ba5a8">(c, h, w) → (group_channels, group, h, w)</a> </li><li><a href="#block-afc6754fd93b4c4094ec914511d2f2c2">(group, group_channels, h, w) → (c, h, w)</a> </li><li><a href="#block-185673b1e3a44c078abad92af28f9334">Summery</a> </li></ol></li><li><a href="#block-024f6281a2c1425889470748b31bf495">forward</a> </li><li><a href="#block-fa09c661e45944fcaebafc8da992b2f0">weight initialize</a> </li><li><a href="#block-17b10b3b124d44dc9255aa6ca3b6ac74">Permute 와 reshape 차이</a> </li></ol></li><li><a href="#block-55af00fad93a45568607b5c4696bf6f7">Conclusion</a> </li><li><a href="#block-c3dd5d14892141efa61f4fa79db5f5dd">전체 코드</a> </li></ol>
 <h2 id="block-f97ae7dda1264b03b3163bb9c846116f">Parameter</h2>
 <p>아래는 <code>group</code>과 <code>model_size</code>에 따라 channel 수를 설정한다.  <code>group=3</code>, <code>model_size=2.0x</code>로 설정한다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/9075ee58-6daa-420f-a128-ea541480e244.png" alt="" loading="lazy" width="1780" height="1395" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/9075ee58-6daa-420f-a128-ea541480e244-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/9075ee58-6daa-420f-a128-ea541480e244.png" alt="" loading="lazy" width="1780" height="1395" /></figure>
 <h2 id="block-06cce35bcef64131a872e562fa62f04b">first_conv</h2>
 <p>초기 네트워크를 설정한다. ( Conv → Batch → ReLU → MaxPool)</p>
 <p>3-channel이 입력으로, out_channels=48, kernel_size=3, stride=2, padding=1이다.</p>
 <p>따라서 Input으로 <code>(3, 224, 224)</code> 가 들어와 Conv통해 <code>(48, 112, 112)</code> 되고 MaxPool2d를 통해  <code>(48, 112, 112) → (48, 56, 56)</code> 될 것이다.</p>
 <p>❗ kernel_size=3, padding=1인 경우 이미지의 크기는 유지되며 stride=2일 경우 이미지의 크기가 절반으로 줄어든다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/766ea38d-311d-43e6-ba38-79fd66427d17.png" alt="" loading="lazy" width="2422" height="424" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/766ea38d-311d-43e6-ba38-79fd66427d17-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/766ea38d-311d-43e6-ba38-79fd66427d17.png" alt="" loading="lazy" width="2422" height="424" /></figure>
 <h2 id="block-d191f24297854d408b88e587d3586d50">features</h2>
 <p>이후 <code>self.features</code>라는 리스트에 <code>ShuffleV1Block</code>을 append해준다.</p>
 <p><code>self.stage_repeats = [4, 8, 4]</code> 의 길이 만큼 반복해주기 때문에 첫번째 for문은 3번을 반복,</p>
 <p>그리고 두번째 for문은 <code>stage_repeats</code>의 첫번째 리스트 요소인 4번을 반복한다.</p>
 <p>이때 두번째 반문의 <code>i=0</code>일때만 <code>stride=2</code>로 설정하고 나머지는 1로 설정한다.</p>
 <p><code>first_group</code>은 초기만 <code>True</code>를 이후에는 <code>False</code>가 된다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/0f57a296-bfce-4190-92be-4beeb9d5108e.png" alt="" loading="lazy" width="2514" height="609" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/0f57a296-bfce-4190-92be-4beeb9d5108e-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/0f57a296-bfce-4190-92be-4beeb9d5108e.png" alt="" loading="lazy" width="2514" height="609" /></figure>
 <p>이후 <code>ShuffleNetV1Block</code> 을 봐보자.</p>
 <p>처음에는 <code>ShuffleV1Block(in_channels=48, out_channels=480, group=3, first_group=True, mid_channels= 480 //4 , ksize=3, stide=2)</code> 값으 들어간다.</p>
 <h2 id="block-44f3a0a1ed254c13874f5765056f41c3">ShuffleV1Block</h2>
 <ul><li><code>mid_channel</code>은 <u>output channel // 4</u></li><li><code>self.ksize</code>는 <u>kernel size</u>를 의미</li><li><code>self.pad</code>는 kernel size //2 를 통해 커널에 따른 <u>이미지의 크기 줄어들지 않는 만큼의 패딩</u>을 부여한다.</li><li><code>self.group</code>은 <u>3으로 변하지 않는다</u>.</li><li><code>stride=2</code>인 경우 output_channels은 input channel을 subtract 한다.<ul><li>이렇게 하는 이유는 Residual connection때 차원을 input channel을 <code>torch.cat</code>해주기 때문이다. </li></ul></li></ul>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/c987047c-0edc-4070-a951-46d3385824b9.png" alt="" loading="lazy" width="2576" height="829" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/c987047c-0edc-4070-a951-46d3385824b9-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/c987047c-0edc-4070-a951-46d3385824b9.png" alt="" loading="lazy" width="2576" height="829" /></figure>
 <h4 id="block-d4aa9b5cb1c2400c802589e5967d958e">branch_main_1</h4>
 <ul><li><code>Pointwise Convolution</code><ul><li>처음에만 first_group=True임으로 groups=1로 설정되어 일반 <code>pointwise convolution</code>이 된다.</li><li>이때 output_channels의 1/4를 입력과 출력 채널로 사용한다.</li><li>BatchNorm2d → Relu</li></ul></li><li><code>Depthwise Convolution</code><ul><li>첫 반복에는 stride=2를 가지는 depthwise convolution이 만들어져 이미지의 크기가 절반으로 작아진다. </li><li>BatchNorm2d</li></ul></li></ul>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/67a76744-05e7-4390-8e44-2b166e86eb75.png" alt="" loading="lazy" width="2804" height="447" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/67a76744-05e7-4390-8e44-2b166e86eb75-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/67a76744-05e7-4390-8e44-2b166e86eb75.png" alt="" loading="lazy" width="2804" height="447" /></figure>
 <h4 id="block-89bbbb8ca766439f9267614fe3fd3b57">branch_main_2</h4>
 <ul><li><code>Pointwise linear Convolution</code><ul><li><code>Relu</code>를 적용하지 않은 <code>pointwise convolution</code>를 사용한다.</li><li>out_channels는 mid_channels의 4배가 되서 나온다.</li></ul></li></ul>
 <figure><img src="/assets/notion/shufflenetv1-코드리뷰/6b53d425-7627-4055-956c-41cacd058b3e.png" alt="" loading="lazy" width="2015" height="340" /></figure>
@@ -134,17 +134,17 @@
 <p>초기에만 first_group=True임으로 처음에만 셔플링하지 않는다.</p>
 <figure><img src="/assets/notion/shufflenetv1-코드리뷰/5ff8fa43-09d6-45b1-97d1-72f5eb59a3e0.png" alt="" loading="lazy" width="1988" height="604" /></figure>
 <p>아래 그림은 위 코드에 대한 flow이다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/14da8f1c-f793-4b3c-8c12-957a963c374d.png" alt="" loading="lazy" width="2860" height="693" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/14da8f1c-f793-4b3c-8c12-957a963c374d-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/14da8f1c-f793-4b3c-8c12-957a963c374d.png" alt="" loading="lazy" width="2860" height="693" /></figure>
 <ul><li><code>old_x</code>, <code>x_proj</code>: Input값을 저장한다.</li><li><code>x = self.branch_main_1(x)</code>: branch_main_1인 sequential layer를 통과하고 x에 저장</li><li><code>x = self.channel_shuffle(x)</code> : 채널 dimension을 shuffle한다.</li><li><code>x = self.branch_main_2(x)</code> : branch_main_2인 sequential layer를 통과하고 x에 저장</li><li><code>F.relu(x+xproj)</code>: stride=1인 경우 입력과 출력의 크기가 같음으로 residual connection 이후 relu 을 적용 relu(<code>x_proj</code> +<code>x</code>)</li><li><code>torch.cat((self.branch_proj(x_proj), F.relu(x)), 1</code>: stride=2인 경우 <code>x_proj</code>의 <code>(h, w)</code>를 절반으 줄인다. 이후 <code>x</code>값에만 <code>relu</code>를 취하고 <code>concat</code>한다.</li></ul>
 <h4 id="block-88812d000dd7462fb83372caae07c69a">torch.cat</h4>
 <p>눈 여겨 볼 점은 dim=1인 부분인데 텐서의 shape은 <code>(batch_size, channel, h, w)</code>로 되어있을 것임으로 <code>channel</code> 뒤에 이어 붙어진다. </p>
 <p>예를들어 <code>in_channels=48</code> 이고 <code>out_channels=480</code>이라면 최종 <code>output channel</code>은 <code>out_channels - in_channels</code> 임으로 <code>480-48=432</code>값을 갖는다.</p>
 <p>이후 432channel을 갖는 최종 결과에 <code>Residual connecton</code>을 적용할 때 <code>stride=2</code>인 경우 <code>in_channels</code>와 <code>output channel</code>을 <code>torch.cat</code>하여 <code>432+48=480</code>으로 복원된다. 이 이유 때문에 위에서 <code>outputs = oup - inp if stride==2</code> 조건을 넣은 것이다. </p>
 <figure><img src="/assets/notion/shufflenetv1-코드리뷰/c19996d7-1843-4a5c-9784-1af72b3e3067.png" alt="" loading="lazy" width="1892" height="204" /></figure>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/1d56d446-33a9-454e-8704-693af3c3cf1b.png" alt="" loading="lazy" width="1460" height="835" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/1d56d446-33a9-454e-8704-693af3c3cf1b-web.webp" alt="" loading="lazy" width="1460" height="835" /></figure>
 <h3 id="block-abddbe9e053a4215b5c443ffc22ce9b5">Channel Shuffle</h3>
 <p>아래 channel shuffle을 적용하는 경우 어떻게 작동되는지 알아본다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/eb4d009c-477f-494c-9ddc-2e835844e73b.png" alt="" loading="lazy" width="1586" height="446" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/eb4d009c-477f-494c-9ddc-2e835844e73b-web.webp" alt="" loading="lazy" width="1586" height="446" /></figure>
 <p>x는 (batch_size, c, h, w)인 4차원의 dimension으로 이뤄져 있다. 이해를 쉽게 하기 위해 batch를 고려하지 않고 설명한다.</p>
 <p>예를들어 (48, 112, 112) 로 구성되어 있다면 channel을 groups의 약수로 쪼개는 것이다.</p>
 <p>groups=3이라 해보자. </p>
@@ -246,7 +246,7 @@ tensor([[[0, 4, 3, 6, 8, 7, 8],
          [4, 1, 9, 1, 1, 0, 9],
          [0, 7, 9, 7, 4, 0, 8]]])</code></pre>
 <p>아래 그림과 같이 하나의 열이 채널을 의미하는데(6채널이기 때문에 6열) 이 열이 하나의 Matrix로 형성되는 것을 볼 수 있다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/8d290db8-3c1a-4b8d-b995-7b95240b4045.png" alt="" loading="lazy" width="1626" height="1642" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/8d290db8-3c1a-4b8d-b995-7b95240b4045-web.webp" alt="" loading="lazy" width="1626" height="1642" /></figure>
 <h4 id="block-a9312795f7224bdcb7c988b2207ba5a8">(c, h, w) → (group_channels, group, h, w)</h4>
 <p><code>group=3</code>으로 설정하고 <code>group_channel = c // group</code>을 진행한다. </p>
 <p><code>c=6</code>이였음으로 <code>group_channel=2</code>가 되어 <code>(2, 3, 5, 7)</code> 형태의 shape이 만들어진다.</p>
@@ -294,7 +294,7 @@ tensor([[[[0, 4, 3, 6, 8, 7, 8],
           [4, 1, 9, 1, 1, 0, 9],
           [0, 7, 9, 7, 4, 0, 8]]]])</code></pre>
 <p>기존 <code>(6, 5, 7) → (2, 3, 5, 7)</code> 로 reshape한 경우의 모습이다</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/bcc7b532-5d6b-4f9f-b927-31469e1b1849.png" alt="" loading="lazy" width="2002" height="1582" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/bcc7b532-5d6b-4f9f-b927-31469e1b1849-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/bcc7b532-5d6b-4f9f-b927-31469e1b1849.png" alt="" loading="lazy" width="2002" height="1582" /></figure>
 <h4 id="block-e28f251e9e984758884496c47e4b454f"> (group_channels, group, h, w) → (group, group_channels, h, w)</h4>
 <p>permute 함수를 사용해 <code>(2, 3, 5, 7) → (3, 2, 5, 7)</code> 의 형태로 만들준다.</p>
 <pre data-lang="python"><code class="language-python">dst_transpose_arr2 = dst_transpose_arr.permute(1, 0, 2, 3) # (3, 2, 5, 7)
@@ -339,24 +339,24 @@ tensor([[[[0, 4, 3, 6, 8, 7, 8],
           [4, 1, 9, 1, 1, 0, 9],
           [0, 7, 9, 7, 4, 0, 8]]]])</code></pre>
 <p><code>(3, 2, 5, 7)</code> 의 변환된 결과는 아래와 같다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/e283fe4d-7e84-4feb-889e-a4e7507c9b6e.png" alt="" loading="lazy" width="2474" height="1620" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/e283fe4d-7e84-4feb-889e-a4e7507c9b6e-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/e283fe4d-7e84-4feb-889e-a4e7507c9b6e.png" alt="" loading="lazy" width="2474" height="1620" /></figure>
 <h4 id="block-afc6754fd93b4c4094ec914511d2f2c2">(group, group_channels, h, w) → (c, h, w)</h4>
 <p><code>(3, 2, 5, 7)</code>로 된 상태에서 다시 <code>(6, 5, 7)</code>로 변경해준다.</p>
 <pre data-lang="python"><code class="language-python">dst_transpose_arr3 = dst_transpose_arr2.reshape(group_channels*group, 5, 7)
 print(f&quot;(group*group_channel, h, w)_image:{dst_transpose_arr3.shape}&quot;)
 print(dst_transpose_arr3)</code></pre>
 <p>아래는 변경한 결과이다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/b42d94f1-b144-4f18-b8e9-b6ff18cd975c.png" alt="" loading="lazy" width="2456" height="1744" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/b42d94f1-b144-4f18-b8e9-b6ff18cd975c-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/b42d94f1-b144-4f18-b8e9-b6ff18cd975c.png" alt="" loading="lazy" width="2456" height="1744" /></figure>
 <h4 id="block-185673b1e3a44c078abad92af28f9334">Summery</h4>
 <p>6개의 채널을 가진 5x7 크기의 입력 텐서를 가지고 있다 하자.</p>
 <p>이 텐서의 각 채널을 <code>C1</code>, <code>C2</code>, <code>C3</code>, <code>C4</code>, <code>C5</code>, <code>C6</code>라고 하자</p>
 <ol><li>원래 채널: [C1, C2, C3, C4, C5, C6]</li><li>그룹화: [[C1, C2, C3], [C4, C5, C6]]</li><li>채널 셔플: [[C1, C4], [C2, C5], [C3, C6]]</li><li>결과: [C1, C4, C2, C5, C3, C6]</li></ol>
 <p>Flow: [C1, C2, C3, C4, C5, C6] → [C1, C2, C3], [C4, C5, C6] → [C1, C4], [C2, C5], [C3, C6] →
  [C1, C4, C2, C5, C3, C6]</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/33421556-a04b-49b3-a18b-beb7c2467bc5.png" alt="" loading="lazy" width="1235" height="1367" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/33421556-a04b-49b3-a18b-beb7c2467bc5-web.webp" alt="" loading="lazy" width="1235" height="1367" /></figure>
 <p>[C1, C2, C3], [C4, C5, C6] → [C1, C4], [C2, C5], [C3, C6] → [C1, C4, C2, C5, C3, C6]</p>
 <p><code>(2, 3, 5, 7) → (3, 2, 5, 7) → (6, 5, 7)</code></p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/8fefb14e-f983-4320-8a6d-eb05935806a3.png" alt="" loading="lazy" width="2287" height="1510" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/8fefb14e-f983-4320-8a6d-eb05935806a3-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/8fefb14e-f983-4320-8a6d-eb05935806a3.png" alt="" loading="lazy" width="2287" height="1510" /></figure>
 <p>위 최종 결과를 보면 처음과 비교했을 때 채널의 순서가 바뀜을 볼 수 있다.</p>
 <details class="toggle"><summary><strong>예시 전체 코드</strong></summary><div class="toggle-body"><pre data-lang="python"><code class="language-python">import numpy as np
 import torch
@@ -396,7 +396,7 @@ print(dst_transpose_arr3)</code></pre></div></details>
 <p><code>x = self.first_conv(x)</code> 를 적용해 처음에 input_size를 절반으로 줄인다. → (1, 48, 112, 112)</p>
 <p><code>x = self.maxpool(x)</code>: stride=2를 적용해 한번 더 input_size를 절반으로 줄인다. → (1, 48, 56, 56)</p>
 <p><code>x = self.features(x)</code>: 4block → 8block→ 4block 을 지나게되면 → (1, 1920, 7, 7)</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/3e0b0a90-dc6d-4e6c-b99f-7d1901f868d5.png" alt="" loading="lazy" width="1870" height="1014" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/3e0b0a90-dc6d-4e6c-b99f-7d1901f868d5-web.webp" data-full="/assets/notion/shufflenetv1-코드리뷰/3e0b0a90-dc6d-4e6c-b99f-7d1901f868d5.png" alt="" loading="lazy" width="1870" height="1014" /></figure>
 <p><code>x = self.globalpool(x)</code> : 7x7kernel을 적용해 (1, 1920, 1, 1)로 줄인다.</p>
 <p><code>x = x.contiguous().view(-1, self.stage_out_channels[-1]</code>: (1, 1920)</p>
 <p><code>x = self.classifier(x)</code> : 1920개의 노드가 input으로, output feature가 1000개가 나오도록 한다.</p>
@@ -407,7 +407,7 @@ print(dst_transpose_arr3)</code></pre></div></details>
 <p><code>nn.init.normal_(m.weight, 0, 0.01):</code> layer의 가중치를 평균이 0 표준편차가 0.01인 정규분포로 초기화한다.</p>
 <p><code>nn.init.normal_(m.weight, 0, 0.01/ m.weight.shape[1]):</code> 표준편차를 채널 dimension으로 나눈다.</p>
 <p><code>nn.init.constant(m.bias, 0):</code> m.bias의 값을 상수 0의 값으로 초기화한다.</p>
-<figure><img src="/assets/notion/shufflenetv1-코드리뷰/de4fa4d0-b5c2-4e56-a02a-338f23274d73.png" alt="" loading="lazy" width="1570" height="1053" /></figure>
+<figure><img src="/assets/notion/shufflenetv1-코드리뷰/de4fa4d0-b5c2-4e56-a02a-338f23274d73-web.webp" alt="" loading="lazy" width="1570" height="1053" /></figure>
 <p>아래 몇가지 혼동 요소에 대해서 설명한다.</p>
 <h4 id="block-17b10b3b124d44dc9255aa6ca3b6ac74">Permute 와 reshape 차이</h4>
 <p><code>permute</code>는 차원 간의 순서를 바꿀 때 사용하고, <code>reshape</code>는 텐서의 형상 자체를 바꿀 때 사용한다.</p>
@@ -454,7 +454,7 @@ print(dst_transpose_arr3)</code></pre></div></details>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

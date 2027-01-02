@@ -38,7 +38,7 @@ const articleHtml = (post) => {
       : `<span>작성 ${esc(created || updated)}</span>`;
   const bodyHtml = (post.html || "")
     .normalize("NFC")
-    .replace(/(src|href)="assets\//g, '$1="/assets/')
+    .replace(/(src|href|data-full)="assets\//g, '$1="/assets/')
     .replace(/(src|href)="\.\//g, '$1="/');
   const body = post.html
     ? `<div class="article-content">${bodyHtml}</div>`

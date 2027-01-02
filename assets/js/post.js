@@ -548,11 +548,21 @@ const initLightbox = () => {
     document.body.appendChild(overlay);
   }
   const big = overlay.querySelector("img");
+  let wanted = "";
   imgs.forEach((img) => {
     img.classList.add("zoomable");
     img.addEventListener("click", () => {
-      big.src = img.currentSrc || img.src;
+      big.src = wanted = img.currentSrc || img.src;
       overlay.classList.add("is-open");
+      // The page shows a screen-sized copy (scripts/shrink-images.mjs); swap in the
+      // original once it has arrived, unless another image was opened meanwhile.
+      const full = img.dataset.full;
+      if (!full) return;
+      const original = new Image();
+      wanted = original.src = full;
+      original.onload = () => {
+        if (wanted === full) big.src = full;
+      };
     });
   });
 };

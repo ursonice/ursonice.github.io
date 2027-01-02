@@ -102,26 +102,26 @@
 <h2 id="block-219b12c0115c80d69f4bec9095cf1377">Pod</h2>
 <p>Pod 정의 파일에서 spec.containers.env 항목을 사용하여 환경 변수 설정 가능하다.</p>
 <p>env는 배열 형식이며, 각 항목은 - name과 value 키로 구성된다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8003-b873-d9ef50ba3259.png" alt="" loading="lazy" width="2216" height="1330" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8003-b873-d9ef50ba3259-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8003-b873-d9ef50ba3259.png" alt="" loading="lazy" width="2216" height="1330" /></figure>
 <h2 id="block-219b12c0115c80c7b91fcb2bc35f26a2">ConfigMaps</h2>
 <p>많은 Pod 정의 파일에서 환경변수 설정을 하게되면, 그 안에 저장된 환경 변수들을 관리하기가 어려워진다.</p>
 <p>이 정보를 Pod정의 파일에서 분리하여 ConfigMap을 이용해 관리할 수 있다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80f6-b6c8-daa695f44720.png" alt="" loading="lazy" width="1710" height="932" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80f6-b6c8-daa695f44720-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80f6-b6c8-daa695f44720.png" alt="" loading="lazy" width="1710" height="932" /></figure>
 <p>위 이미지에서 환경변수 설정을 직접 key-value 형태로 작성했더라면 아래 처럼 ConfigMap을 따로 만들고 파드 정의 파일에 넣어주면 위와 동일한 효과가 나타난다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8063-8dc4-ece3dad72eb6.png" alt="" loading="lazy" width="1700" height="962" /></figure>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80a0-b09e-d70eae412199.png" alt="" loading="lazy" width="1720" height="978" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8063-8dc4-ece3dad72eb6-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-8063-8dc4-ece3dad72eb6.png" alt="" loading="lazy" width="1700" height="962" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80a0-b09e-d70eae412199-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80a0-b09e-d70eae412199.png" alt="" loading="lazy" width="1720" height="978" /></figure>
 <p>ConfigMap파일을 만드는 방법은 정의 파일을 만들고 아래 처럼 구성해주면된다.</p>
 <p>기존 설정과 달리 spec필드대신에 data 필드로 들어간다는 것에 유념하자</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-800d-98fa-f63ead515274.png" alt="" loading="lazy" width="1726" height="998" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-800d-98fa-f63ead515274-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-800d-98fa-f63ead515274.png" alt="" loading="lazy" width="1726" height="998" /></figure>
 <p>또는 파일을 만들지 않고 명령어로 한번에 구성해주고 싶다면 :</p>
 <p><code>—-from-literal=APP_COLOR=blue</code> </p>
 <p>위 옵션을 통해 작성해줄 수 있으며 여러 개가 있는 경우 반복적으로 옵션을 추가해 아래와 같이 작성해주면 된다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-803a-8283-cbae606365f1.png" alt="" loading="lazy" width="1624" height="950" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-803a-8283-cbae606365f1-web.webp" alt="" loading="lazy" width="1624" height="950" /></figure>
 <p>이렇게 아래 그림처럼 하나는 애플리케이션용, 하나는 MySQL용, 또 하나는 Redis용으로 용도에 맞게 설정 파일을 만들어줄 수 있다.</p>
 <p>나중에 Pod에 연결할 때 이 이름들을 사용하게 되므로 ConfigMap 이름을 잘 짓는 것이 중요하다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80e4-a0d7-cd46ff73d592.png" alt="" loading="lazy" width="1766" height="580" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80e4-a0d7-cd46ff73d592-web.webp" data-full="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-80e4-a0d7-cd46ff73d592.png" alt="" loading="lazy" width="1766" height="580" /></figure>
 <p>Configmap을 보려면 아래 명령어를 통해 볼 수 있으며 describe를 사용하면 설정되어있는 configmap들의 상세정보들과 함께 볼 수 있다.</p>
-<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-808b-94c6-cd5a73a25ad4.png" alt="" loading="lazy" width="1000" height="1004" /></figure>
+<figure><img src="/assets/notion/kubernetes-configure-environment-variables-in-applications/219b12c0-115c-808b-94c6-cd5a73a25ad4-web.webp" alt="" loading="lazy" width="1000" height="1004" /></figure>
 <p>파드에 ConfigMap을 넣는 방법에는 몇가지가 더 있다.</p>
 <h4 id="block-21ab12c0115c801ca92fd5f1191ff50e">단일 환경변수 주입</h4>
 <p>단일 환경 변수로 주입이 가능하다.</p>
@@ -217,7 +217,7 @@ production</code></pre></div>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

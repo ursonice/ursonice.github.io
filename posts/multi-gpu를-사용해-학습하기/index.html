@@ -122,7 +122,7 @@ world_size:  4</p></div></div>
 <h2 id="block-aa57211e90a249aa88a1ddacc4b66782">torch.nn.Dataparallel</h2>
 <p>설명을 위해 GPU 4개를 순서대로 GPU0, GPU1, GPU2, GPU3 라고 부르겠다. 각 GPU 뒤의 숫자는 GPU 번호이다. 그리고 기준이 되는 GPU0(GPU를 0번)이라하겠다.</p>
 <h3 id="block-588085b04d264c7a9ae9937d96cbdff4">Forward pass</h3>
-<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/4a90ce78-b938-4d5c-87fd-caf655486428.png" alt="" loading="lazy" width="1418" height="494" /></figure>
+<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/4a90ce78-b938-4d5c-87fd-caf655486428-web.webp" alt="" loading="lazy" width="1418" height="494" /></figure>
 <ol><li>(Scatter) GPU0에 올라온 batch_size를 GPU갯수인 4개로 나눈다. 그리고 GPU1, GPU2, GPU3에 전달한다.<ul><li>예를들어 batch_size가 100이라하자. 그러면 GPU0에 100만큼의 데이터가 올라오고 GPU0, GPU1, GPU2, GPU3에 각 25씩 전달하게 된다.</li></ul></li></ol>
 <pre data-lang="python"><code class="language-python">inputs = nn.parallel.scatter(inputs, device_ids)</code></pre>
 <ol><li>(Replicate) 여러개의 GPU를 사용해 모델을 학습하려면 모델을 각 GPU에 복사해줘야 한다.<ul><li>GPU0에 올라와 있는 model parameter를 GPU0, GPU1, GPU2, GPU3에 전달한다.</li></ul></li></ol>
@@ -133,7 +133,7 @@ world_size:  4</p></div></div>
 <pre data-lang="python"><code class="language-python">logit = nn.parallel.gather(outputs, output_device)</code></pre>
 <ol><li>하나의 Device(GPU0)에서 모아진 출력과 Loss Function을 통해 Loss값을 계산한다.</li></ol>
 <h3 id="block-c571285aee2b4de8b73d863705f03252">Backward pass</h3>
-<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/951b369b-e126-4d39-a45e-c16ce8dd07e7.png" alt="" loading="lazy" width="1422" height="736" /></figure>
+<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/951b369b-e126-4d39-a45e-c16ce8dd07e7-web.webp" alt="" loading="lazy" width="1422" height="736" /></figure>
 <ol><li>(Scatter) 하나의 Device(GPU0)에서 계산된 loss를 GPU갯수인 4개로 나눈다. 그리고 GPU1, GPU2, GPU3에 전달한다.</li><li>(Backward) 각 Device는 전달 받은 loss를 사용하여 독립적으로 gradient를 계산한다.</li><li>(Reduce) 계산된 모든 gradient를 GPU0에서 모두 더해준다.</li><li>(Update) 모아진 gradient를 이용해 GPU0에 있는 모델에 가중치를 업데이트한다.</li></ol>
 <pre data-lang="python"><code class="language-python">data_loader = DataLoader(datasets, batch_size=128, 
                          num_workers=4)
@@ -145,7 +145,7 @@ model = nn.DataParallel(model, device_ids=[0, 1, 2, 3],
 <h2 id="block-b510dfb7babc4e08be9878847d4e2fd3">torch.nn.parallel.DistributedDataParallel (DDP)</h2>
 <p>DDP는 기존 DataParallel의 문제점을 계선한다.</p>
 <p>Single Node(한 대의 컴퓨터)에서 Multi-GPU를 사용할 수도 있고 Multi Node(여러대의 컴퓨터)에서도 Multi-GPU를 사용할 수 있다.</p>
-<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/d0292145-7ff3-44ba-9691-c4cf6a930d3e.png" alt="" loading="lazy" width="1336" height="638" /></figure>
+<figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/d0292145-7ff3-44ba-9691-c4cf6a930d3e-web.webp" alt="" loading="lazy" width="1336" height="638" /></figure>
 <ol><li>데이터 Scatter<ul><li>만약 batch_size가 100이라면 DP처럼 GPU갯수 만큼 나눠지지 않고 GPU0, GPU1, GPU2, GPU3처럼 각각 100씩 할당받는다 따라서 global_batch_size는 400이된다.</li></ul></li><li>Forward 수행<ul><li>각 Device(GPU)내에서 forward연산을 수행하여 모델의 출력을 계산한다.</li></ul></li><li>Backward 수행<ul><li>각 Device에서 연산된 출력값을 가지고 Loss Function을 통해 Loss값을 계산하여 gradient를 구한다.</li></ul></li><li>Gradient All-Reduce<ul><li>gradient를 효율적인방식(Ring All-Reduce 등)을 통해 각 Device(GPU0, GPU1, GPU2, GPU3)들과 동기화한다.</li></ul></li></ol>
 <p> 5. Weight Update</p>
 <figure><img src="/assets/notion/multi-gpu를-사용해-학습하기/39a4533a-9f0c-46bb-b26d-b6516f516ee0.gif" alt="4번, 5번의 gradient All-Reduce방식의 동기화 과정과 Weight Update" loading="lazy" width="599" height="299" /><figcaption>4번, 5번의 gradient All-Reduce방식의 동기화 과정과 Weight Update</figcaption></figure>
@@ -301,7 +301,7 @@ for epoch in range(num_epochs):
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

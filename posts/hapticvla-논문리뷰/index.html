@@ -539,7 +539,7 @@ L_{\mathrm{rwfm}}
 <p>\(\lambda_{\mathrm{anchor}}\)는 초기 정책에서 벗어나는 정도를 얼마나 강하게 제한할지 조절한다.</p>
 <p>학습 초기에는 기존 정책의 행동을 유지할 수 있도록 \(\alpha\)를 점진적으로 증가시키고, \(\lambda_{\mathrm{anchor}}\)를 조절하는 Warm-up 스케줄을 적용한다.</p>
 <ul><li>\(\alpha\): 좋은 행동과 나쁜 행동의 학습 가중치 차이를 얼마나 크게 만들지 결정</li><li>\(\lambda_{\mathrm{anchor}}\): 현재 모델이 초기 정책에서 지나치게 벗어나지 않도록 제한하는 강도</li></ul>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-800d-a4db-ed8c4b412553.png" alt="" loading="lazy" width="1368" height="650" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-800d-a4db-ed8c4b412553-web.webp" alt="" loading="lazy" width="1368" height="650" /></figure>
 <h3 id="block-3feb12c0115c808799b6cee0d3b49d54">Tactile Distillation (촉각 증류)</h3>
 <p>SA-RWFM Teacher는 촉각 정보를 고려한 물체 조작을 수행할 수 있지만, 추론 과정에서도 실제 촉각 센서가 필요하므로 촉각 센서가 장착된 하드웨어에서만 사용할 수 있다는 제약이 있다.</p>
 <p>촉각 지식을 촉각 하드웨어와 분리하기 위해, Teacher의 촉각 인식 행동을 아키텍처 변경이 없는 기존 VLA Student에 증류하는 오프라인 Tactile Distillation(TD) 프레임워크를 제안한다.</p>
@@ -707,9 +707,9 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <div class="math-block">\[\alpha_d=0\quad\Rightarrow\quad
 \tilde a=a^{GT}\]</div>
 <h3 id="block-3feb12c0115c808ea796fa8d7ef96e92">전체 학습과정</h3>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8064-9bf3-fb2e0d74adad.png" alt="" loading="lazy" width="1254" height="1288" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-8064-9bf3-fb2e0d74adad-web.webp" alt="" loading="lazy" width="1254" height="1288" /></figure>
 <h3 id="block-3feb12c0115c80a8b0b5e66e9f5b1aa4">Hardware</h3>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80c0-a6b3-fb2fe89fe62d.png" alt="" loading="lazy" width="732" height="1348" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-80c0-a6b3-fb2fe89fe62d-web.webp" alt="" loading="lazy" width="732" height="1348" /></figure>
 <h4 id="block-3feb12c0115c80caadafd75417fe3f03">카메라 사양</h4>
 <p>로봇 손목에 IMX335 5MP 카메라를 장착하였다.</p>
 <h4 id="block-3feb12c0115c809790a1ef9ed8ee3a60">영상 해상도</h4>
@@ -750,7 +750,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
 <p>제안한 HapticVLA를 공정하게 평가하기 위해 세 가지 대표적인 정책인 SmolVLA, X-VLA, VLA-0와 성능을 비교한다.</p>
 <ul><li>SmolVLA와 비교하면 SA-RWFM과 Tactile Distillation을 추가했을 때 얼마나 성능이 개선되는지 확인할 수 있다.</li><li>X-VLA(9억 파라미터)는 비교적 작은 모델 크기와 대규모의 다양한 데이터셋을 통한 사전학습으로 높은 로봇 플랫폼 간 적응 능력을 갖추고 있기 때문에 비교 대상으로 선정하였다.</li><li>VLA-0를 Baseline에 포함함으로써, SO-101 로봇 팔에서 SmolVLA보다 높은 성능을 보였던 더 큰 모델과 비교할 수 있다.</li></ul>
 <p>실험에서는 모든 Baseline 모델을 HapticVLA의 미세조정에 사용한 것과 동일한 자체 구축 데이터셋으로 미세조정하였다.</p>
-<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-805d-a751-cb26326cb901.png" alt="" loading="lazy" width="1376" height="610" /></figure>
+<figure><img src="/assets/notion/hapticvla-논문리뷰/3feb12c0-115c-805d-a751-cb26326cb901-web.webp" alt="" loading="lazy" width="1376" height="610" /></figure>
 <p>그림 5는 세 가지 접촉 중심 조작 작업에 대한 성공률을 보여준다.</p>
 <p>기본 SmolVLA는 와플과 달걀처럼 매우 깨지기 쉬운 물체를 조작하는 데 어려움을 보였지만, HapticVLA는 큰 성능 향상을 나타냈으며 특히 달걀 조작에서는 기본 모델보다 성공률이 절대적으로 45%p 향상되었다.</p>
 <p>제안한 SA-RWFM Action Expert를 SmolVLA에 통합한 경우에도 상당한 성능 향상이 나타났으며, 평균 성공률 75%를 달성하고 세 가지 작업 중 두 가지에서 85%의 성공률을 기록하였다.</p>
@@ -810,7 +810,7 @@ v_\theta(x_t,t)-(\tilde a-x_0)
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

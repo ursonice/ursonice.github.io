@@ -101,7 +101,7 @@
 <h2 id="block-50f657d397544f19b96e07e8a8f99f6f">목차</h2>
 <ol><li><a href="#block-45eb69250d27442598183c55bf813ca8">전반적인 구조</a> </li><li><a href="#block-748c57b1ca2b4e9e8a75e8480b57c394">Patch Embed</a> </li><li><a href="#block-5e84e41e6da74a91ae67e05363cccfcf">Dropout</a> </li><li><a href="#block-0ae686e363364e26b7b68ed415d1445d">BasicLayer(nn.ModuleList)</a> </li><li><a href="#block-bf7521cd6aa44537a3b32d0821caa693">Swin Transformer Block</a> </li><li><a href="#block-8bd672abffc442af914df4a6a82b2fc4">window_partion</a> </li><li><a href="#block-e92dae2a3dec4a7cabc6e9565e5ccf2a">torch.roll</a> <ol><li><a href="#block-4192b19a5b5c4f96a7f804c26e1149cb">torch.roll sample</a> </li></ol></li><li><a href="#block-3b23c78c32a34bb6a4976186904a8d4e">Patch Merging</a> </li></ol>
 <h2 id="block-45eb69250d27442598183c55bf813ca8">전반적인 구조</h2>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb.png" alt="" loading="lazy" width="2120" height="680" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb-web.webp" data-full="/assets/notion/swin-transformer-코드리뷰/0c7fc403-1a1e-4158-801d-d91a98296dcb.png" alt="" loading="lazy" width="2120" height="680" /></figure>
 <p>forward 함수 부분의 코드를 보면 다음과 같다.</p>
 <p><strong>PatchEmbedding → Dropout → BasicLayer(nn.ModuleList) → Norm &amp; Avgpool &amp; Flatten → nn.Linear</strong></p>
 <pre data-lang="python"><code class="language-python"># model/swin_transformer.py 의 코드
@@ -379,7 +379,7 @@ class SwinTransformer(nn.Module):
     windows = x.permute(0, 1, 3, 2, 4, 5).contiguous().view(-1, window_size, window_size, C)
     return windows</code></pre>
 <h2 id="block-e92dae2a3dec4a7cabc6e9565e5ccf2a">torch.roll</h2>
-<figure><img src="/assets/notion/swin-transformer-코드리뷰/fa2ad5a9-64db-43ee-907e-5d6660c45df4.png" alt="" loading="lazy" width="1565" height="1077" /></figure>
+<figure><img src="/assets/notion/swin-transformer-코드리뷰/fa2ad5a9-64db-43ee-907e-5d6660c45df4-web.webp" alt="" loading="lazy" width="1565" height="1077" /></figure>
 <h4 id="block-4192b19a5b5c4f96a7f804c26e1149cb">torch.roll sample</h4>
 <pre data-lang="python"><code class="language-python">import torch
 x = torch.tensor(
@@ -463,7 +463,7 @@ tensor([[7, 8, 1, 2],
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

@@ -102,7 +102,7 @@
 <p>이 컨트롤러들은 모두 Kubernetes Controller Manager라는 하나의 프로세스에 포함되어 있다.</p>
 <p>따라서 Kubernetes Controller Manager를 설치하면, 여러 컨트롤러도 함께 설치된다.</p>
 <p>이 장에서는 Kube Controller Manager가 무었인지 그리고 이에 속해있는 Node Controller와 Replication 컨트롤러에 대해 알아본다.</p>
-<figure><img src="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/202b12c0-115c-8049-a0f1-fe55874455dd.png" alt="" loading="lazy" width="2049" height="1342" /></figure>
+<figure><img src="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/202b12c0-115c-8049-a0f1-fe55874455dd-web.webp" data-full="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/202b12c0-115c-8049-a0f1-fe55874455dd.png" alt="" loading="lazy" width="2049" height="1342" /></figure>
 <h2 id="block-202b12c0115c8088abb0e541f534b10b">Node Controller</h2>
 <ul><li>Kube API server를 통해 노드 상태를 감시하고, 애플리케이션이 계속 실행되도록 필요한 조치를 취한다.</li></ul>
 <h4 id="block-202b12c0115c80eea446e93a33416865">동작방식</h4>
@@ -149,7 +149,7 @@ spec:
 		  containers:
 		    - name: nginx-container
 		      image: nginx</code></pre>
-<figure><img src="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/1f7b12c0-115c-807f-8ddd-f7957f61f400.png" alt="" loading="lazy" width="1902" height="998" /></figure>
+<figure><img src="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/1f7b12c0-115c-807f-8ddd-f7957f61f400-web.webp" data-full="/assets/notion/kubernetes-controller-replication-controller-replicationcontroller-replicaset-de/1f7b12c0-115c-807f-8ddd-f7957f61f400.png" alt="" loading="lazy" width="1902" height="998" /></figure>
 <ul><li>replicaset: 파드(레블리카셋) 갯수를 설정해줘야한다.</li></ul>
 <pre data-lang="yaml"><code class="language-yaml">apiVersion: v1
 kind: ReplicationController
@@ -287,7 +287,7 @@ spec:
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

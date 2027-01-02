@@ -105,11 +105,11 @@
 <p>last-applied-configuration를 통해 apply명령어는 로컬 파일에서 어떤 필드가 삭제되었는지 식별하고 변경, 삭제, 추가된 부분이 있으면 create, replace 등 구체적인 명령어를 입력해줄 필요없이 그에 맞게 알아서 자동으로 동작하게 되는 것이다.</p>
 <h3 id="block-203b12c0115c801bb35fe4841be3f382">Last applied configuration</h3>
 <ul><li>예를 들어 Local file에서 nginx이미지 버전을 1.19로 변경한 후 kubectl apply를 실행하면,</li><li>이 값은 live configuration에 있는 값과 비교를 시도하고 값이 다르다면 live object configuration은 새로운 값으로 업데이트 된다.</li><li>변경이 이루어지면, last applied JSON도 최신 상태로 업데이트되어 항상 동기화된다.</li></ul>
-<figure><img src="/assets/notion/kuberenetes-kubectl-apply/203b12c0-115c-8073-b7e9-f07f5b338aa5.jpg" alt="" loading="lazy" width="1600" height="808" /></figure>
+<figure><img src="/assets/notion/kuberenetes-kubectl-apply/203b12c0-115c-8073-b7e9-f07f5b338aa5-web.webp" alt="" loading="lazy" width="1600" height="808" /></figure>
 <h4 id="block-201b12c0115c80ce9090c1c7f6f038db"><strong>kubectl apply는 세 가지 설정 정보를 비교하여 오브젝트를 갱신</strong></h4>
 <ul><li><strong>Local configuration</strong>: 현재 작성한 YAML 파일</li><li><strong>Last applied configuration</strong>: 이전에 apply로 반영한 YAML을 JSON으로 변환해 오브젝트의 annotation으로 저장한 것이다.</li><li><strong>Live configuration</strong>: 클러스터에 존재하는 실제 오브젝트 상태이다.</li></ul>
 <p>이 세 가지를 비교해 변경, 추가, 삭제 여부를 판단한다.</p>
-<ul><li>Apply 명령어만 last-applied configuration을 저장하며, create/replace는 저장하지 않는다.</li><li>kubectl apply명령어는 Live object configuration에 <strong>kubectl.kubernetes.io/last-applied-configuration annotation</strong>을 생성한다.<figure><img src="/assets/notion/kuberenetes-kubectl-apply/203b12c0-115c-8088-96b2-f143f7837076.jpg" alt="" loading="lazy" width="1600" height="895" /></figure></li><li>선언형 방식(apply)을 쓰기 시작하면, 이후에는 명령형(create, replace)과 혼용하지 말아야 한다.</li></ul></div>
+<ul><li>Apply 명령어만 last-applied configuration을 저장하며, create/replace는 저장하지 않는다.</li><li>kubectl apply명령어는 Live object configuration에 <strong>kubectl.kubernetes.io/last-applied-configuration annotation</strong>을 생성한다.<figure><img src="/assets/notion/kuberenetes-kubectl-apply/203b12c0-115c-8088-96b2-f143f7837076-web.webp" alt="" loading="lazy" width="1600" height="895" /></figure></li><li>선언형 방식(apply)을 쓰기 시작하면, 이후에는 명령형(create, replace)과 혼용하지 말아야 한다.</li></ul></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
       <button type="button" class="share-btn" data-share-copy>링크 복사</button>
@@ -139,7 +139,7 @@
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

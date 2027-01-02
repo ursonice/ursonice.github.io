@@ -118,7 +118,7 @@
 <p>teacher가 Depth Anything V2를 사용하여 RGB image로부터 pseudo-depth map을 생성한다.</p>
 <p>Student는 Inference에서 RGB입력만을 사용해야 함으로 따로 깊이 맵을 사용하지 않는다.</p>
 <p>전체 플로우는 아래 그림과 같다.</p>
-<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36bb12c0-115c-8075-bf9a-ef16f389edca.png" alt="" loading="lazy" width="1292" height="1348" /></figure>
+<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36bb12c0-115c-8075-bf9a-ef16f389edca-web.webp" alt="" loading="lazy" width="1292" height="1348" /></figure>
 <h3 id="block-36bb12c0115c80958395dca6e3e1432b">Input</h3>
 <p>\(o_{t-H+1:t}\): 최근 H개의 RGB Frame을 사용한다.</p>
 <p>이 입력은 teacher branch와 student branch로 동시에 들어간다.</p>
@@ -135,7 +135,7 @@
 <p>이후 두 feature를 Dual-path Cross-modal Fusion에 넣는다.</p>
 <div class="math-block">\[F^T_{\text{spa},\;t} = \text{Fusion}(F^T_{\text{rgb}, t},\;F^T_{\text{dep}, t})\]</div>
 <p>이 레이어에서 두 feature를 결합하여 teacher의 최종 spatial feature를 만든다.</p>
-<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36bb12c0-115c-8064-bbb0-ef35db3c047d.png" alt="" loading="lazy" width="810" height="1468" /></figure>
+<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36bb12c0-115c-8064-bbb0-ef35db3c047d-web.webp" alt="" loading="lazy" width="810" height="1468" /></figure>
 <p>Teacher는 같은 시점 t에서 두 종류의 feature를 가진다.</p>
 <div class="math-block">\[F^{T}_{\text{rgb},\;t} \;,\; F^{T}_{\text{dep},\;t}\]</div>
 <p>그림에서는 H개의 frame임으로 각 데이터 값을 간단하게 다음과 같이 표현한다.</p>
@@ -178,7 +178,7 @@ Concat = [R1, R2, R3, R4, D1, D2, D3, D4]</code></pre>
 <p>이 부분에서는 Student가 RGB만 보고도 Teacher처럼 시간에 따른 상태 변화를 이해하도록 만드는 것이다.</p>
 <p>RGB 한 장만 보면 예를들어 “컵이 있다” 정도는 알 수 있지만, 시간 흐름을 보면 “gripper가 컵에 가까워지고 있다”, “손잡이와 정렬되고 있다”, “이제 잡아야 한다” 같은 상태 전이를 알 수 있다.</p>
 <p>monocular RGB만으로는 이런 temporal variation이 충분하지 않기 때문에, teacher의 3D-aware temporal feature 변화량을 student가 따라가도록 학습한다.</p>
-<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36eb12c0-115c-80c4-9420-c074c3f3b6d6.png" alt="" loading="lazy" width="1598" height="1814" /></figure>
+<figure><img src="/assets/notion/monolift-learning-3d-manipulation-policies-from-monocular-rgb-via-distillation/36eb12c0-115c-80c4-9420-c074c3f3b6d6-web.webp" alt="" loading="lazy" width="1598" height="1814" /></figure>
 <h3 id="block-36bb12c0115c80308287c6ed4f5fa382">Input</h3>
 <p>입력은 순서대로 연결된 Spatial Token, Learnable action token,  Language token 세 가지 종류가 입력으로 들어간다.</p>
 <h4 id="block-36bb12c0115c80d592dce005a34286fd">Spatial Token</h4>
@@ -283,7 +283,7 @@ G_t^S &amp;= \nabla_t F_{\text{tem}}^S
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

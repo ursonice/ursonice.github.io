@@ -106,7 +106,7 @@
 <p>kubelet은 API server로부터 명령을 받아 파드를 실행시키며, 내부에 cAdvisor(Container Advisor)라는 하위 컴포넌트를 포함하고 있다.</p>
 <p>cAdvisor는 각 컨테이너의 성능 메트릭(CPU, 메모리 등)을 수집하고, 이를 kubelet API를 통해 외부에 노출한다. </p>
 <p>Metrics Server는 이 API로부터 메트릭을 받아 집계한다.</p>
-<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-809a-b1cc-c05ada0ddf1d.png" alt="" loading="lazy" width="1062" height="894" /></figure>
+<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-809a-b1cc-c05ada0ddf1d-web.webp" alt="" loading="lazy" width="1062" height="894" /></figure>
 <h3 id="block-215b12c0115c80808993ee022eae91c4"><strong>
 Metrics Server</strong></h3>
 <p>오늘날 모니터링 솔루션에는 Metrics Server, Prometheus, Elastic Stack 등이 있다. </p>
@@ -119,15 +119,15 @@ Metrics Server</strong></h3>
 <p>kubectl 명령어로 리소스(Pod, service, role 등)를 배포한다</p>
 <pre data-lang="python"><code class="language-python">kubectl create -f deploy/1.8+/</code></pre>
 <p>Metrics Server가 데이터를 수집할 시간을 약간 기다린 후, kubectl top 명령으로 확인한다.</p>
-<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80ec-8806-ea4385575b59.png" alt="" loading="lazy" width="1548" height="892" /></figure>
+<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80ec-8806-ea4385575b59-web.webp" alt="" loading="lazy" width="1548" height="892" /></figure>
 <h4 id="block-215b12c0115c80efba74ede6d245b25b">사용 방법</h4>
-<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80b5-877c-e806c55acdfe.png" alt="" loading="lazy" width="1244" height="740" /></figure>
+<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80b5-877c-e806c55acdfe-web.webp" alt="" loading="lazy" width="1244" height="740" /></figure>
 <h2 id="block-215b12c0115c80b39c94dce889fd9421">Logs</h2>
 <p>쿠버네티스에서 파드의 로그를 보기 위해서는 아래와 같은 명령어를 사용하면된다.</p>
 <pre data-lang="python"><code class="language-python">kubectl logs -f {pod-name}</code></pre>
-<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-801d-9927-eb083e356c36.png" alt="" loading="lazy" width="1586" height="900" /></figure>
+<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-801d-9927-eb083e356c36-web.webp" alt="" loading="lazy" width="1586" height="900" /></figure>
 <p>만약 파드내에 두개의 컨테이너가 들어가 있다면 파드이름과 함께 컨테이너 이름도 같이 적어 명령어를 실행하면된다.</p>
-<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80f4-ba19-e0e9ccc0639d.png" alt="" loading="lazy" width="1580" height="876" /></figure></div>
+<figure><img src="/assets/notion/kubernetes-cluster-monitoring-logs/215b12c0-115c-80f4-ba19-e0e9ccc0639d-web.webp" alt="" loading="lazy" width="1580" height="876" /></figure></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
       <button type="button" class="share-btn" data-share-copy>링크 복사</button>
@@ -157,7 +157,7 @@ Metrics Server</strong></h3>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

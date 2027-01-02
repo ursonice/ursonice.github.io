@@ -122,7 +122,7 @@
 <ul><li>특정지점에서 다른지점까지 얼마나 많은 데이터가 흘러갈 수 있는지 측정하는 방법으로 네트워크에서 흐를 수 있는 유량(flow)를 정의하고 이것을 최대화/최소화 등을 해결하는 알고리즘</li></ul>
 <h4 id="block-18bb12c0115c8016b34fccdebc3b3b58">최대유량 문제(Maximum Flow)</h4>
 <ul><li>주어진 네트워크에서 시작점에서 도착점으로 흐를 수 있는 유량의 최대값을 구하는 문제</li><li>BFS기반의 에드몬드 카프(Edmond-Karp)알고리즘을 사용한다.</li><li>유량(Flow): 네트워크 상의 각 간선들을 통해 실제로 흐르고 있는 값(유량)을 타나낸다.<ul><li>ex) 아래 그림에서 7과 5가 유량</li></ul></li><li>용량(Capacity): 간선이 처리할 수 있는 최대 한도(유량은 용량의 범위 내에서만 존재한다)<ul><li>ex) 아래 그림에서 10, 5가 용량</li></ul>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8015-a58b-eddb3ec53768.jpeg" alt="" loading="lazy" width="4000" height="920" /></figure></li></ul>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8015-a58b-eddb3ec53768-web.webp" data-full="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8015-a58b-eddb3ec53768.jpeg" alt="" loading="lazy" width="4000" height="920" /></figure></li></ul>
 <p>그림 설명</p>
 <ul><li>용량<ul><li>0 → 1 간선용량: 10</li><li>1 → 2 간선용량: 5</li></ul></li><li>유량<ul><li>0 → 1 간선을 통해 7이 흐른다</li><li>1 → 2 간선을 통해 5가 흐른다</li><li>1 →2 간선을 통해 7을 보낼 수 없다. 왜냐하면 1 → 2의 용량이 5이기 때문이다.</li></ul></li></ul>
 <p>아래는 에드몬드 카프(Edmond-Karp) 알고리즘을 사용하여 네트워크의 최대 유량을 계산하는 알고리즘이다.</p>
@@ -202,22 +202,22 @@ if __name__ == &quot;__main__&quot;:
     max_flow = edmonds_karp(capacity, source, sink)
     print(&quot;최대 유량:&quot;, max_flow)</code></pre>
 <p>노드들 용량과 함께 예시로 그리면 아래와 같다.</p>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-808b-a8bd-e12bf6f79ca9.jpeg" alt="" loading="lazy" width="3771" height="1000" /></figure>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-808b-a8bd-e12bf6f79ca9-web.webp" data-full="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-808b-a8bd-e12bf6f79ca9.jpeg" alt="" loading="lazy" width="3771" height="1000" /></figure>
 <p>위 코드를 통해 아래 그램처럼 총 4개의 경로를 탐색하여 최대 유량을 계산한다.</p>
 <p>따라서 while True 조건을 4번반복한다.</p>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-80aa-8c3c-e542d3e64deb.jpeg" alt="" loading="lazy" width="1000" height="1432" /></figure>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-80aa-8c3c-e542d3e64deb-web.webp" alt="" loading="lazy" width="1000" height="1432" /></figure>
 <p>따라서 최대 유량은 시작노드(Source)의 총 합인 19가 된다.</p>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8004-8879-d489b84187f1.jpeg" alt="" loading="lazy" width="3619" height="999" /></figure>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8004-8879-d489b84187f1-web.webp" data-full="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8004-8879-d489b84187f1.jpeg" alt="" loading="lazy" width="3619" height="999" /></figure>
 <h4 id="block-18bb12c0115c80449f87f2e75bcdf941">이분 매칭(Bipartite Matching)</h4>
 <ul><li>매칭: 이분 그래프에서 한 정점이 다른 하나의 정점과만 짝지어진 것(한 정점이 여러 정점과 짝지어질 수 없음)<ul><li>한 사람은 여러 사람과 동시에 짝을 이룰 수 없다.</li></ul></li><li>최대 매칭: 그러한 매칭중 간선의 수가 가장 많은 매칭<ul><li>가장 많이  둘씩 짝을 이룰 수 있는 방법</li></ul></li></ul>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8050-a9de-d86c129ba1aa.jpeg" alt="" loading="lazy" width="2377" height="1000" /></figure>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8050-a9de-d86c129ba1aa-web.webp" data-full="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8050-a9de-d86c129ba1aa.jpeg" alt="" loading="lazy" width="2377" height="1000" /></figure>
 <p>이제 바둑돌 문제로 들어가보자.</p>
 <p>바둑돌 문제는 최대 이분 매칭으로 풀 수 있다.</p>
 <p>만약 바둑돌이 아래와 같을 때 이를 시각화하면 다음과 같다.</p>
 <ul><li><code>N = 6</code></li><li>stones = <code>[[0, 1], [0, 2], [5, 3], [4, 3]]</code> </li></ul>
 <p>왼쪽 그룹이 행, 오른쪽 그룹이 열이라 보면 된다.</p>
 <p>0행은 1열과 2열이 짝을 맺을 수 있지만 하나만 선택할 수 있음으로 여기서는 1이, 4는 3이 각각 선택되어 최대 간선의 갯수 2개가 정답이된다.</p>
-<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8053-834f-c187daf6e69a.jpeg" alt="" loading="lazy" width="1395" height="1000" /></figure>
+<figure><img src="/assets/notion/1월-4주차-코딩-테스트/18bb12c0-115c-8053-834f-c187daf6e69a-web.webp" alt="" loading="lazy" width="1395" height="1000" /></figure>
 <p>전체 코드는 아래와 같다.</p>
 <pre data-lang="python"><code class="language-python">from collections import defaultdict
 
@@ -363,7 +363,7 @@ def solution(x, y, k):
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

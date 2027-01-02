@@ -121,7 +121,7 @@
 <ul><li>An advantage of ResNets is that the gradient can flow directly through the identity function from later layers to the earlier layers.</li><li>ResNet의 장점은 identity function을 통해 이후의 Layer에서 이전의 Layer로 gradient가 직접적으로 흐를 수 있다는 점이다.</li><li>However, the identity function and the output of \(H_l\) are combined by summation, which may impede the information flow in the network.</li><li> 하지만 identity function과 \(H_l\)의 output이 summation을 통해 결합되면서 네트워크의 information flow를 방해할 수도 있다.</li></ul>
 <h3 id="block-a7dd1a27e01f48beb4d945f1e0079ace">Dense connectivity.</h3>
 <ul><li>To further improve the information flow between layers we propose a different connectivity pattern: we introduce direct connections from any layer to all subsequent layers.</li><li>Layer들 간의 information flow를 향상시키기 위해, 본 논문에서는 다른 connectivity pattern을 제안했다: 모든 Layer를 연결하는 방식이다.</li><li>Figure 1 illustrates the layout of the resulting DenseNet schematically.</li><li>Figure 1은 Densenet의 구조를 보여준다.</li></ul>
-<figure><img src="/assets/notion/densenet-논문리뷰/b707eca9-ed95-4919-9dfb-8a8b757b846f.png" alt="" loading="lazy" width="1027" height="837" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/b707eca9-ed95-4919-9dfb-8a8b757b846f-web.webp" alt="" loading="lazy" width="1027" height="837" /></figure>
 <ul><li>Consequently, the \(l^{th}\) layer receives the feature-maps of all preceding layers, \(x_0, ..., x_{l-1}\) as input:</li><li>결과적으로, \(l\)번째 Layer는 이전의 모든 Layer들의 feature map(\(x_0, ..., x_{l-1}\))을 input으로 받게 된다 :</li></ul>
 <div class="math-block">\[\begin{equation} x_l = H_l([x_0, x_1,..., x_{l-1}]) \end{equation}\]</div>
 <ul><li>where \([x_0, x_1, ... , x_{l-1}]\) refers to the concatenation of the feature-maps produced in layers 0, \(0, ...\;,l-1\). </li><li>위 식에서 \([x_0, x_1, ... , x_{l-1}]\)은 각 Layer에서 만들어진 feature map들의 concatenation이다.</li><li>Because of its dense connectivity we refer to this network architecture as Dense Convolutional Network (DenseNet).</li><li>이러한 dense connectivity 때문에, 이러한 구조를 DenseNet이라 명명했다.</li><li>For ease of implementation, we concatenate the multiple inputs of \(H_l(\cdot)\) in eq. (2) into a single tensor.</li><li>구현의 용의성을 위해, 여러 inputs을 \(H_l(\cdot)\) 통해 단일 tensor로 concatenate 한다.</li></ul>
@@ -130,11 +130,11 @@
 batch normalization (BN) [14], followed by a rectified linear unit (ReLU) [6] and a 3 × 3 convolution (Conv).</li><li>다른 연구에서 영감을 받아, \(H_l(\cdot)\)을 다음 3가지 operation의 합성함수로 정의했다: BN, ReLU, 3 x 3Convolution.</li></ul>
 <h3 id="block-a27616c1c499458381a05a38cab038d2">Pooling layers.</h3>
 <ul><li>The concatenation operation used in Eq. (2) is not viable when the size of feature-maps changes.</li><li>위의 식(2)에서 사용된 concatenation 연산은<strong> </strong>feature map의 사이즈가 바뀌면 사용할 수 없다. </li><li>However, an essential part of convolutional networks is down-sampling layers that change the size of feature-maps.</li><li>하지만, Convolutional network의 down-sampling Layer를 통해 feature map의 사이즈를 바꿀 수 있다.</li><li>To facilitate down-sampling in our architecture we divide the network into multiple densely connected <em>dense blocks</em>; see Figure 2. </li><li>down-sampling을 용이하게 하기 위해, 네트워크를 서로 밀집하게 연결된 여러개의 <em>dense block</em>으로 나누었다. Figure 2를 봐보자.</li><li>We refer to layers between blocks as <em>transition layers</em>, which do convolution and pooling.</li><li>각 Block 사이에서 Convolution과 Pooling을 수행하는 Layer를 <em>Transition Layer</em>라고 한다.</li></ul>
-<figure><img src="/assets/notion/densenet-논문리뷰/0578dc1d-7b2f-49e5-86c8-b8b4fb6c1d30.png" alt="" loading="lazy" width="2027" height="436" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/0578dc1d-7b2f-49e5-86c8-b8b4fb6c1d30-web.webp" data-full="/assets/notion/densenet-논문리뷰/0578dc1d-7b2f-49e5-86c8-b8b4fb6c1d30.png" alt="" loading="lazy" width="2027" height="436" /></figure>
 <ul><li>The transition layers used in our experiments consist of a batch normalization layer and an 1×1 convolutional layer followed by a 2×2 average pooling layer.</li><li>Transition Layer는 Batch Normalization Layer, 1 x 1 Convolutional Layer, 그리고 2 x 2 Pooling Layer로 구성되어있다.</li></ul>
 <h3 id="block-18b68021c82a4fd380d2fbd2ee03a02f">Growth rate.</h3>
 <ul><li>If each function \(H_l\) produces \(k\) featuremaps, it follows that the \(l^{th}\) layer has \(k_0 + k\times(l-1)\) input feature-maps, where \(k_0\) is the number of channels in the input layer.</li><li>만약 각각의 함수 \(H_l\)이 \(k\)개의 feature map을 만든다고 하면, \(l\)번째 Layer의 feature map의 개수는 \(k_0 + k\times(l-1)\) 개가 될 것이다. (\(k_0\)는 Input layer의 채널 수)<ul><li>Input layer인 \(H_1\)에서 \(k_0\)개의 feature map이 생긴다</li><li>\(H_1\)에서 \(k_0\)개와 \(H_2\)에서 \(k\)개의 feature map이 생김으로 총 \(k_0+k\)개가 된다.  </li><li>\(H_3\)에서는 \(k\)개와 \(H_1\)와 \(H_2\)에서 만들어진 \(k_0+k\)개의 feature map이 생김으로 총 \(k_0+2k\)개가 된다.  </li><li>즉,  \(H_l\) 에서는 \(k_0+(l-1)k\)개 feature map을 생성한다.</li></ul></li><li>An important difference between DenseNet and existing network architectures is that DenseNet can have very narrow layers, \(e.g., k=12.\)</li><li>DenseNet과 기존 네트워크 구조들 간의 차이점은, DenseNet이 비교적 좁은 Layer를 가졌다는 것이다. \((k=12)\)</li><li>We refer to the hyperparameter k as the growth rate of the network. </li><li>여기서 이 \(k\)를 네트워크의<strong> </strong><em>Growth Rate</em>라고 한다.<ul><li>Growth Rate: 각 Layer에서 몇 개의 feature map을 생성하는 피처 맵의 수를 의미</li></ul></li><li>We show in Section 4 that a relatively small growth rate is sufficient to obtain state-of-the-art results on the datasets that we tested on.</li><li>비교적 작은 growth rate로 아래 table2는 각 dataset에 대해 SOTA를 달성하기에 충분하다는 것을 보여준다.</li></ul>
-<figure><img src="/assets/notion/densenet-논문리뷰/da451b52-be35-4373-8fee-d1d78019c8b6.png" alt="" loading="lazy" width="1478" height="979" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/da451b52-be35-4373-8fee-d1d78019c8b6-web.webp" alt="" loading="lazy" width="1478" height="979" /></figure>
 <ul><li>One explanation for this is that each layer has access to all the preceding feature-maps in its block and, therefore, to the network’s “collective knowledge”.</li><li>SOTA인 이유에 대해서 설명하면 각 layer들이 이전 block들에 대해 feature-maps에 접근이 가능함으로 이를 네트워크의 “collective knowledge”라고 한다.</li><li>One can view the feature-maps as the global state of the network.</li><li>feature-map을 통해 network가 어떻게 학습되고 있는지를 볼 수 있다.</li><li>Each layer adds k feature-maps of its own to this state.</li><li>각 layer들은 k개의 feature-map들을 현재 state에 추가한다.</li><li>각 레이어가 k(growth rate)만큼의 자체 피처 맵을 현재 상태(이전 레이어들의 출력)에 추가한다는 의미다</li><li>쉽게 말하면 각 레이어가 출력하는 피처 맵이 이전 레이어의 출력과 결합(concatenated)되어 다음 레이어의 입력으로 사용된다는 것을 나타낸다.</li><li>The growth rate regulates how much new information each layer contributes to the global state.</li><li>global state(모든 층에서 공유되는 정보 상태=feature map)에 기여하는 새로운 정보의 양(feature map)은 growth rate가 조절한다.</li><li>The global state, once written, can be accessed from everywhere within the network and, unlike in traditional network architectures, there is no need to replicate it from layer to layer.</li><li>한번 global state에 입력된 정보는 네트워크의 어디에서나 접근이 가능하며, 전통적인 네트워크 구조와 달리 각 층에서 그 정보를 복제할 필요가 없다.</li></ul>
 <h3 id="block-697f774e469640a78a363b057fbc22b7">Bottleneck layers.</h3>
 <ul><li>Although each layer only produces \(k\) output feature-maps, it typically has many more inputs.</li><li>각 Layer들은 k개의 output feature map을 생성하지만, 일반적으로 그에 비해 더 많은 input이 필요하다.</li><li>It has been noted in ResNet, Inception Net that a 1×1 convolution can be introduced as bottleneck layer before each 3×3 convolution to reduce the number of input feature-maps, and thus to improve computational efficiency.</li><li>ResNet, Incepction Net에서 언급했듯이 bottleneck 구조는 1x1convoltion을 통해<strong> </strong>3x3convolution에서의 input을 줄임으로서 computational efficiency를 높일 수 있다.</li><li>We find this design especially effective for DenseNet and we refer to our network with such a bottleneck layer, i.e., to the BN-ReLU-Conv(1×1)-BN-ReLU-Conv(3×3) version of \(H_l\), as DenseNet-B.</li><li>우리는 이러한 설계가 DesNet에서도 효과적인 것을 발견했고 DenseNet에 이러한 Bottleneck 구조를 사용했다.</li><li>In our experiments, we let each 1×1 convolution produce 4\(k\) feature-maps.</li><li>실험에서 우리는 각 1x1convolution에서 4k의 featuremap을 생성한다.</li></ul>
@@ -194,7 +194,7 @@ batch normalization (BN) [14], followed by a rectified linear unit (ReLU) [6] an
 <ul><li>CIFAR, SVHN에 대한 결과는 Table2. 를 참고하자.</li></ul>
 <p>To highlight general trends, we mark all results that outperform the existing state-of-the-art in boldface and the overall best result in blue.</p>
 <ul><li>general trends를 나타내기 위해 기존 기술보다 높은 성능을 보인 결과는 굵은 글씨로 표기하였으며, 전체적으로 최상의 결과를 보인 네트워크는 파란색으로 표기했다.</li></ul>
-<figure><img src="/assets/notion/densenet-논문리뷰/ee99e4bd-c80c-4e17-9bf2-8d98e6d54c07.png" alt="" loading="lazy" width="1877" height="1187" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/ee99e4bd-c80c-4e17-9bf2-8d98e6d54c07-web.webp" data-full="/assets/notion/densenet-논문리뷰/ee99e4bd-c80c-4e17-9bf2-8d98e6d54c07.png" alt="" loading="lazy" width="1877" height="1187" /></figure>
 <h4 id="block-fb781897a65f404d947e1e17d86d9f74">Accuracy.</h4>
 <p>Possibly the most noticeable trend may originate from the bottom row of Table 2, which shows that
 DenseNet-BC with L = 190 and k = 40 outperforms the existing state-of-the-art consistently on all the CIFAR datasets. </p>
@@ -234,7 +234,7 @@ DenseNet-BC with L = 190 and k = 40 outperforms the existing state-of-the-art co
 <ul><li>또한, 1001-Layer의 ResNet 모델과 비교했을때, DenseNet-BC(L=100, k=12)가 90% 정도 적은 parameter를 가졌음에도 비슷한 성능을 보였다.</li></ul>
 <p>Figure 4 (right panel) shows the training loss and test errors of these two networks on C10+.</p>
 <ul><li>Figure 4은 C10+의 2개의 네트워크에 대한 training loss와 test error를 보여준다.</li></ul>
-<figure><img src="/assets/notion/densenet-논문리뷰/b77dffab-bfbc-42fd-8cf8-d98f9eca08a2.png" alt="" loading="lazy" width="1399" height="472" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/b77dffab-bfbc-42fd-8cf8-d98f9eca08a2-web.webp" alt="" loading="lazy" width="1399" height="472" /></figure>
 <p>The 1001-layer deep ResNet converges to a lower training loss value but a similar
 test error. </p>
 <ul><li>1001-Layer의 깊은 ResNet의 training loss값은 낮게 수렴하지만, test error는 비슷하다.</li></ul>
@@ -284,7 +284,7 @@ of parameters produced by increasing k = 12 to k = 24 lead to a modest increase 
 <ul><li>이는 네트워크 전체의 feature 재사용성을 높이고, 보다 compact한 모델이 되도록 한다.</li></ul>
 <p>The left two plots in Figure 4 show the result of an experiment that aims to compare the parameter efficiency of all variants of DenseNets (left) and also a comparable ResNet architecture (middle).</p>
 <p>왼쪽 그래프는 DenseNet의 parameter efficiency를 비교하는 그래프, 가운데 그래프는 ResNet 구조와 DenseNet을 비교하는 그래프이다.</p>
-<figure><img src="/assets/notion/densenet-논문리뷰/3cbf0702-c9ee-4523-bf98-1db62c086cd6.png" alt="" loading="lazy" width="2165" height="732" /></figure>
+<figure><img src="/assets/notion/densenet-논문리뷰/3cbf0702-c9ee-4523-bf98-1db62c086cd6-web.webp" data-full="/assets/notion/densenet-논문리뷰/3cbf0702-c9ee-4523-bf98-1db62c086cd6.png" alt="" loading="lazy" width="2165" height="732" /></figure>
 <p>We train multiple small networks with varying depths on C10+ and plot their test accuracies as a function of network parameters.</p>
 <p>C10+에서 다양한 깊이의 여러 소규모 네트워크들을 train하고, network parameter들의 function으로 test 정확도를 점으로 나타냈다.</p>
 <p>In comparison with other popular network architectures, such as AlexNet [16] or VGG-net [29], ResNets with pre-activation use fewer parameters while typically achieving better results [12].</p>
@@ -396,7 +396,7 @@ hyperparameters and learning rate schedules.</p>
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>

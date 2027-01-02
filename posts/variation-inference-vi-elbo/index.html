@@ -100,10 +100,10 @@
 <h3 id="block-3c7b12c0115c8057b44bd47e7391d663">개요</h3>
 <p>복잡한 데이터를 이해하고싶어서 어떤 요인들이 데이터에 영향을 주는지 알고 싶다. 즉 우리가 보는 데이터가 왜 그렇게 나왔는지 숨은 원인을 알고 싶은 것. (데이터 x가 주어졌을때 숨은 요인 z가 어떻게 나오는지를 알고싶은 것이다. p(z|x))</p>
 <p>그런데 p(z|x)의 실제 정답은 복잡한 다봉분포처럼 생겼다.</p>
-<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-8038-94c8-d6ff4c778e30.png" alt="" loading="lazy" width="2050" height="952" /></figure>
+<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-8038-94c8-d6ff4c778e30-web.webp" data-full="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-8038-94c8-d6ff4c778e30.png" alt="" loading="lazy" width="2050" height="952" /></figure>
 <p>그래서 정확한 분포를 그대로 계산하려면 너무 복잡하다.</p>
 <p>이러한 복잡한 분포중에서 중요한 정보를 대부분 담을 수 있는 단순한 분포를 사용할 수 있다면 어떨까? (예 가우시안 분포) 즉 복잡한 분포를 단순한 정규분포로 근사하자는 아이디어이다.</p>
-<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-802b-bad5-ccd4129a3b9b.png" alt="" loading="lazy" width="2102" height="974" /></figure>
+<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-802b-bad5-ccd4129a3b9b-web.webp" data-full="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-802b-bad5-ccd4129a3b9b.png" alt="" loading="lazy" width="2102" height="974" /></figure>
 <p>이것이 바로 변분추론(Variational inference)이다.</p>
 <p>따라서 핵심은 가능한 가장 좋은 근사분포를 어떻게 찾을 것인가?</p>
 <h3 id="block-390b12c0115c805e8595fc7773843929">이것이 왜 필요한가?</h3>
@@ -192,9 +192,9 @@ D_{KL}(q(z)||p(z|x))
 <p>따라서 ELBO를 최대화 하기 위해서는 첫 번째 항은 크게 하고 두 번째 KL은 작게 만들어야 한다.</p>
 <div class="math-block">\[\underset{q}{\text{minimize }} D_{KL}(q(z) \parallel p(z|x)) = \underset{q}{\text{minimize }} (\log p(x) - \mathcal{L}(q))\]</div>
 <p>따라서 L(q)를 가장 크게 만드는 q를 찾으면(q를 가우시안 분포로 가정하면) 초기에는</p>
-<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fc-9be0-f504600da1cc.png" alt="" loading="lazy" width="2144" height="1164" /></figure>
+<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fc-9be0-f504600da1cc-web.webp" data-full="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fc-9be0-f504600da1cc.png" alt="" loading="lazy" width="2144" height="1164" /></figure>
 <p>에서 KL을 줄여갈 수록</p>
-<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fd-9efd-d84511a214fb.png" alt="" loading="lazy" width="2074" height="1148" /></figure>
+<figure><img src="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fd-9efd-d84511a214fb-web.webp" data-full="/assets/notion/variation-inference-vi-elbo/390b12c0-115c-80fd-9efd-d84511a214fb.png" alt="" loading="lazy" width="2074" height="1148" /></figure>
 <p>가 된다.</p>
 <p>[reference]</p>
 <p><a href="https://www.youtube.com/watch?v=G5xcC5ABVjA&amp;t=148s" target="_blank" rel="noreferrer">https://www.youtube.com/watch?v=G5xcC5ABVjA&amp;t=148s</a></p></div>
@@ -227,7 +227,7 @@ D_{KL}(q(z)||p(z|x))
     </div>
 
     <script src="/assets/js/theme.js?v=1" defer></script>
-    <script src="/assets/js/post.js?v=16" type="module"></script>
+    <script src="/assets/js/post.js?v=17" type="module"></script>
     <script src="/assets/js/palette.js?v=10" defer></script>
   </body>
 </html>
