@@ -1,0 +1,114 @@
+ImageName,class,score,inference_time
+n01630670_common_newt.JPEG, common newt, 0.18750, 19.7ms
+n01773797_garden_spider.JPEG, garden spider, 0.49609, 5.2ms
+n01601694_water_ouzel.JPEG, water ouzel, 0.96875, 5.2ms
+n01689811_alligator_lizard.JPEG, alligator lizard, 0.47266, 5.7ms
+n01614925_bald_eagle.JPEG, bald eagle, 0.85156, 5.4ms
+n01491361_tiger_shark.JPEG, tiger shark, 0.78125, 5.3ms
+n01685808_whiptail.JPEG, whiptail, 0.83594, 5.5ms
+n01798484_prairie_chicken.JPEG, prairie chicken, 0.96484, 5.4ms
+n01443537_goldfish.JPEG, goldfish, 0.89062, 5.4ms
+n01496331_electric_ray.JPEG, electric ray, 0.67969, 5.8ms
+n01744401_rock_python.JPEG, rock python, 0.86719, 5.9ms
+n01498041_stingray.JPEG, electric ray, 0.41016, 5.9ms
+n01631663_eft.JPEG, eft, 0.77344, 5.6ms
+n01755581_diamondback.JPEG, diamondback, 0.72266, 5.4ms
+n01697457_African_crocodile.JPEG, African crocodile, 0.96875, 5.6ms
+n01440764_tench.JPEG, tench, 0.75000, 5.6ms
+n01514668_cock.JPEG, cock, 0.27344, 6.0ms
+n01629819_European_fire_salamander.JPEG, European fire salamander, 0.92578, 5.6ms
+n01843065_jacamar.JPEG, jacamar, 0.64062, 5.3ms
+n10565667_scuba_diver.JPEG, scuba diver, 0.72656, 6.4ms
+n01518878_ostrich.JPEG, ostrich, 0.97656, 5.9ms
+n01728920_ringneck_snake.JPEG, ringneck snake, 0.87500, 6.2ms
+n01739381_vine_snake.JPEG, vine snake, 0.95703, 5.3ms
+n01806567_quail.JPEG, goose, 0.24609, 5.4ms
+n01580077_jay.JPEG, jay, 0.94531, 5.4ms
+n01667114_mud_turtle.JPEG, mud turtle, 0.76172, 5.4ms
+n01729322_hognose_snake.JPEG, hognose snake, 0.77734, 6.5ms
+n01644373_tree_frog.JPEG, tree frog, 0.52344, 7.3ms
+n01742172_boa_constrictor.JPEG, boa constrictor, 0.98047, 5.5ms
+n01688243_frilled_lizard.JPEG, frilled lizard, 0.55859, 5.5ms
+n01664065_loggerhead.JPEG, loggerhead, 0.42969, 6.0ms
+n01796340_ptarmigan.JPEG, ptarmigan, 0.98047, 10.6ms
+n01558993_robin.JPEG, robin, 0.89453, 5.3ms
+n01855032_red-breasted_merganser.JPEG, bustard, 0.26562, 5.4ms
+n01729977_green_snake.JPEG, green mamba, 0.89453, 5.4ms
+n01776313_tick.JPEG, tick, 0.41406, 9.8ms
+n01494475_hammerhead.JPEG, swimming trunks, 0.47656, 10.4ms
+n01768244_trilobite.JPEG, trilobite, 0.48438, 5.3ms
+n01774384_black_widow.JPEG, black widow, 0.87891, 6.1ms
+n01694178_African_chameleon.JPEG, African chameleon, 0.98438, 7.3ms
+n07753113_fig.JPEG, fig, 0.92188, 5.5ms
+n13052670_hen-of-the-woods.JPEG, hen-of-the-woods, 0.94922, 8.0ms
+n01667778_terrapin.JPEG, terrapin, 0.53125, 5.7ms
+n01632458_spotted_salamander.JPEG, spotted salamander, 0.92969, 6.3ms
+n01751748_sea_snake.JPEG, eel, 0.48828, 5.8ms
+n01748264_Indian_cobra.JPEG, Indian cobra, 0.91406, 5.8ms
+n01847000_drake.JPEG, drake, 0.83203, 5.3ms
+n11939491_daisy.JPEG, daisy, 0.93359, 5.2ms
+n01537544_indigo_bunting.JPEG, indigo bunting, 0.94922, 5.1ms
+n01820546_lorikeet.JPEG, lorikeet, 0.95703, 5.9ms
+n07745940_strawberry.JPEG, strawberry, 0.94141, 5.9ms
+n01828970_bee_eater.JPEG, bee eater, 0.97266, 5.7ms
+n01695060_Komodo_dragon.JPEG, Komodo dragon, 0.97266, 5.3ms
+n01819313_sulphur-crested_cockatoo.JPEG, sulphur-crested cockatoo, 0.94141, 5.5ms
+n01531178_goldfinch.JPEG, goldfinch, 0.87500, 6.9ms
+n01665541_leatherback_turtle.JPEG, leatherback turtle, 0.98828, 5.5ms
+n01749939_green_mamba.JPEG, green mamba, 0.54297, 5.2ms
+n01770081_harvestman.JPEG, harvestman, 0.95312, 6.7ms
+n01734418_king_snake.JPEG, water snake, 0.23438, 5.0ms
+n01677366_common_iguana.JPEG, common iguana, 0.89844, 5.3ms
+n01773549_barn_spider.JPEG, black grouse, 0.45703, 5.3ms
+n01728572_thunder_snake.JPEG, thunder snake, 0.54297, 5.1ms
+n01770393_scorpion.JPEG, scorpion, 0.94922, 5.0ms
+n01687978_agama.JPEG, agama, 0.47266, 5.1ms
+n01484850_great_white_shark.JPEG, great white shark, 0.54297, 5.8ms
+n01592084_chickadee.JPEG, chickadee, 0.93359, 5.1ms
+n01817953_African_grey.JPEG, African grey, 0.89062, 5.6ms
+n12998815_agaric.JPEG, agaric, 0.72266, 8.2ms
+n01616318_vulture.JPEG, church, 0.19922, 7.6ms
+n01775062_wolf_spider.JPEG, cliff, 0.51953, 5.2ms
+n01774750_tarantula.JPEG, tarantula, 0.83984, 7.8ms
+n01818515_macaw.JPEG, macaw, 0.97656, 6.7ms
+n01534433_junco.JPEG, three-toed sloth, 0.10547, 9.6ms
+n01753488_horned_viper.JPEG, thunder snake, 0.49609, 5.6ms
+n13054560_bolete.JPEG, bolete, 0.29688, 8.6ms
+n13040303_stinkhorn.JPEG, stinkhorn, 0.99609, 5.8ms
+n15075141_toilet_tissue.JPEG, toilet tissue, 0.99609, 7.4ms
+n01807496_partridge.JPEG, partridge, 0.59766, 6.5ms
+n01608432_kite.JPEG, hip, 0.11719, 5.5ms
+n01829413_hornbill.JPEG, hornbill, 0.92969, 6.5ms
+n01773157_black_and_gold_garden_spider.JPEG, black and gold garden spider, 0.35938, 5.1ms
+n01622779_great_grey_owl.JPEG, great grey owl, 0.92969, 5.8ms
+n01675722_banded_gecko.JPEG, banded gecko, 0.96094, 5.5ms
+n01756291_sidewinder.JPEG, sidewinder, 0.50781, 5.5ms
+n01641577_bullfrog.JPEG, bullfrog, 0.82031, 5.3ms
+n01693334_green_lizard.JPEG, green lizard, 0.30469, 6.0ms
+n12985857_coral_fungus.JPEG, coral fungus, 0.28516, 5.1ms
+n01692333_Gila_monster.JPEG, Gila monster, 0.77344, 5.2ms
+n01833805_hummingbird.JPEG, hummingbird, 0.99219, 5.2ms
+n01737021_water_snake.JPEG, drake, 0.30859, 5.2ms
+n01669191_box_turtle.JPEG, box turtle, 0.66016, 5.2ms
+n01806143_peacock.JPEG, peacock, 0.64062, 6.5ms
+n01532829_house_finch.JPEG, house finch, 0.91016, 5.9ms
+n13133613_ear.JPEG, corn, 0.66797, 5.8ms
+n01843383_toucan.JPEG, toucan, 0.78906, 5.6ms
+n01740131_night_snake.JPEG, thunder snake, 0.51562, 5.7ms
+n01582220_magpie.JPEG, magpie, 0.96484, 6.1ms
+n01824575_coucal.JPEG, coucal, 0.90625, 5.4ms
+n01735189_garter_snake.JPEG, garter snake, 0.79688, 6.0ms
+n01682714_American_chameleon.JPEG, American chameleon, 0.50781, 6.0ms
+n01632777_axolotl.JPEG, common newt, 0.84375, 7.6ms
+n01698640_American_alligator.JPEG, African crocodile, 0.37109, 6.4ms
+n01644900_tailed_frog.JPEG, tailed frog, 0.95312, 5.8ms
+n13044778_earthstar.JPEG, earthstar, 0.96484, 6.0ms
+n01560419_bulbul.JPEG, bulbul, 0.98047, 5.8ms
+n01855672_goose.JPEG, goose, 0.62109, 7.8ms
+n01784675_centipede.JPEG, centipede, 0.91406, 7.8ms
+n01514859_hen.JPEG, cock, 0.62891, 5.3ms
+n01797886_ruffed_grouse.JPEG, ruffed grouse, 0.44141, 6.0ms
+n01795545_black_grouse.JPEG, black grouse, 0.99609, 5.9ms
+n13037406_gyromitra.JPEG, gyromitra, 0.88672, 5.8ms
+n01530575_brambling.JPEG, brambling, 0.87500, 5.8ms
+n01704323_triceratops.JPEG, triceratops, 0.58594, 5.9ms

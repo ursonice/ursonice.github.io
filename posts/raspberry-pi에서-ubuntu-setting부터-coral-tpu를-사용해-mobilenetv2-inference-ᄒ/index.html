@@ -82,7 +82,7 @@
     </nav>
     <h1>Raspberry PI에서 Ubuntu Setting부터 Coral TPU를 사용해 MobileNetV2 Inference 해보기</h1>
     <div class="article-meta">
-      <div class="meta-facts"><span>24분 분량</span><span>작성 2022년 11월 12일</span><span>수정 2025년 7월 20일</span></div>
+      <div class="meta-facts"><span>20분 분량</span><span>작성 2022년 11월 12일</span><span>수정 2025년 7월 20일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -108,7 +108,7 @@ $ sudo snap install rpi-imager</code></pre>
 <p><a href="https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview" target="_blank" rel="noreferrer">https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview</a></p>
 <h3 id="block-1c0eaa5552cf415886fbe076cd33044f">방법2. Server이미지를 받아서 직접 설치</h3>
 <p>아래 링크에서 직접 다운받아 설치도 가능하다. 아래 다운받은것은 Server(CLS)용 64bit Architecture. </p>
-<div class="columns"><div class="column"><p>Server버전을 설치하고 그 다음 명령어로 GUI를 설치할 것이다.</p></div><div class="column"><details class="toggle"><summary><strong>Download</strong></summary><div class="toggle-body"><p><span class="file-note">ubuntu-20.04.5-preinstalled-server-arm64raspi.img <small>내려받을 수 없는 첨부 파일</small></span></p></div></details></div></div>
+<div class="columns"><div class="column"><p>Server버전을 설치하고 그 다음 명령어로 GUI를 설치할 것이다.</p></div><div class="column"><details class="toggle"><summary><strong>Download</strong></summary><div class="toggle-body"><p><span class="file-note">ubuntu-20.04.5-preinstalled-server-arm64+raspi.img <small>용량이 커서(3.3GB) 블로그에서는 내려받을 수 없음</small></span></p></div></details></div></div>
 <p><a href="https://releases.ubuntu.com/20.04.5/?_ga=2.70319312.1797486237.1670478267-1298739506.1669605918" target="_blank" rel="noreferrer">https://releases.ubuntu.com/20.04.5/?_ga=2.70319312.1797486237.1670478267-1298739506.1669605918</a></p>
 <p>해당 이미지를 아래 프로그램을 사용해서 USB에 fetch 한다.</p>
 <p><a href="https://www.balena.io/etcher/" target="_blank" rel="noreferrer">https://www.balena.io/etcher/</a></p>
@@ -174,7 +174,7 @@ $ sudo apt-get upgrade</code></pre>
 <h4 id="block-64377e9613494d40bd86784f644d25e7">Check Python Version</h4>
 <pre data-lang="shell"><code class="language-bash">$ python3 --version</code></pre>
 <h4 id="block-b610d9b340ed4255a3820f69d4c8f714">Install Ananconda </h4>
-<details class="toggle"><summary><strong>Download Anaconda3-2022.10-Linux-aarch64</strong></summary><div class="toggle-body"><p><span class="file-note">Miniforge-pypy3-Linux-aarch64.sh <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download Anaconda3-2022.10-Linux-aarch64</strong></summary><div class="toggle-body"><p><span class="file-note">Miniforge-pypy3-Linux-aarch64.sh <small>용량이 커서(72.2MB) 블로그에서는 내려받을 수 없음</small></span></p></div></details>
 <pre data-lang="shell"><code class="language-bash">$ cd Downloads
 $ bash Anaconda3-2022.10-Linux-aarch64.sh\
 $ source ~/.bashrc</code></pre>
@@ -191,7 +191,7 @@ $ sudo apt install curl</code></pre>
 <h3 id="block-1ff1de2d06c9489ba3b9c3ced199727c">Coral에서 제공하는 MobileNetV2</h3>
 <p>이미 Coral에서 uint8-Quantization과 TPU compiler을 해놔서 추가적인 작업이 필요없다. 토글을 통해 받거나 아래 링크에서 받을 수 있다.</p>
 <p><a href="https://github.com/google-coral/pycoral" target="_blank" rel="noreferrer">https://github.com/google-coral/pycoral</a></p>
-<div class="columns"><div class="column"><details class="toggle"><summary><strong>Download mobilenet_v2_1.0_224_quant.tflite(Not For TPU)</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenet_v2_1.0_224_quant.tflite <small>내려받을 수 없는 첨부 파일</small></span></p></div></details></div><div class="column"><details class="toggle"><summary><strong>Download mobilenet_v2_1.0_224_quant_edgetpu.tflite (For TPU)</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenet_v2_1.0_224_quant_edgetpu.tflite <small>내려받을 수 없는 첨부 파일</small></span></p></div></details></div></div>
+<div class="columns"><div class="column"><details class="toggle"><summary><strong>Download mobilenet_v2_1.0_224_quant.tflite(Not For TPU)</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/4b857c1b-7baf-4608-a830-dbe64509d43c.tflite" download="mobilenet_v2_1.0_224_quant.tflite">mobilenet_v2_1.0_224_quant.tflite</a> <small class="file-size">3.4MB</small></p></div></details></div><div class="column"><details class="toggle"><summary><strong>Download mobilenet_v2_1.0_224_quant_edgetpu.tflite (For TPU)</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/0f9b9f2c-73f9-45ef-a205-c79eee3b6b2f.tflite" download="mobilenet_v2_1.0_224_quant_edgetpu.tflite">mobilenet_v2_1.0_224_quant_edgetpu.tflite</a> <small class="file-size">4.1MB</small></p></div></details></div></div>
 <ul><li>mobilenet_v2_1.0_224_quant.tflite Structure<ul><li>Conv2D 와 Relu6가 합쳐져 있는 것을 볼 수 있는데, 이러한 모델의 경우 TPU에서 사용가능하도록 컴파일이 가능하다.</li></ul></li></ul>
 <figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/c20dcf35-a8f7-4136-8b49-bc4cc1b68db9-web.webp" data-full="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/c20dcf35-a8f7-4136-8b49-bc4cc1b68db9.png" alt="Coral에서 제공하는 MobileNetV2 부분의 그림" loading="lazy" width="2262" height="1211" /></figure>
 <p><a href="https://netron.app/" target="_blank" rel="noreferrer">https://netron.app/</a></p>
@@ -429,10 +429,10 @@ def main() :
 
 if __name__ == '__main__':
     main()</code></pre></div></details>
-<details class="toggle"><summary><strong>Download classify_custom.py, coral_imagenet_labels.txt, 113_data.7z, mobilenet_data.csv</strong></summary><div class="toggle-body"><p><span class="file-note">classify_custom.py <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">coral_imagenet_labels.txt <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">113_data.7z <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">mobilenet_data.csv <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download classify_custom.py, coral_imagenet_labels.txt, 113_data.7z, mobilenet_data.csv</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/a4d07706-ec08-46da-a1a1-69bef45d2711.py" download="classify_custom.py">classify_custom.py</a> <small class="file-size">3KB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/b586ff1f-13ca-4f77-8aa8-893731b56183.txt" download="coral_imagenet_labels.txt">coral_imagenet_labels.txt</a> <small class="file-size">21KB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/ee490682-31d2-43cf-8a8b-8d00e543f170.7z" download="113_data.7z">113_data.7z</a> <small class="file-size">12.2MB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/f4f5e464-95d4-4c04-bdc8-2ab4187ad73d.csv" download="mobilenet_data.csv">mobilenet_data.csv</a> <small class="file-size">8KB</small></p></div></details>
 <hr />
 <h3 id="block-ef728fcf49ec4f9e8b9680034ac2b01d">tf.keras.application에서 제공하는 MobileNetV2</h3>
 <p>mobileNetV2 <em>— convert </em>—<em>&gt; </em>TFLite(uint8)</p>
@@ -468,8 +468,8 @@ tflite_model = converter.convert()
 
 with open('mobilenet_v2_quant_uint8.tflite', 'wb') as f:
   f.write(tflite_model)</code></pre></li></ul>
-<details class="toggle"><summary><strong>Download keras_mobilenet_v2_quant_uint8.tflite</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenet_v2_quant_uint8.tflite <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
-<details class="toggle"><summary><strong>Download ImageNet-1000samples</strong></summary><div class="toggle-body"><p><span class="file-note">ImageNet-1000samples.zip <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download keras_mobilenet_v2_quant_uint8.tflite</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/258b5ca8-0ff7-47bc-a544-c9b639b21b71.tflite" download="keras_mobilenet_v2_quant_uint8.tflite">keras_mobilenet_v2_quant_uint8.tflite</a> <small class="file-size">3.8MB</small></p></div></details>
+<details class="toggle"><summary><strong>Download ImageNet-1000samples</strong></summary><div class="toggle-body"><p><span class="file-note">ImageNet-1000samples.zip <small>용량이 커서(103.9MB) 블로그에서는 내려받을 수 없음</small></span></p></div></details>
 <p>전체 코드</p>
 <details class="toggle"><summary><strong>Code</strong></summary><div class="toggle-body"><pre data-lang="python"><code class="language-python">import tensorflow as tf # 2.10.0
 import numpy as np # 1.23.2
@@ -552,7 +552,7 @@ with open('mobilenet_v2_quant_uint8.tflite', 'wb') as f:
 <p>컴파일에 성공하면 아래처럼 뜨며 컴파일된 모델 구조는 다음과 같이 확인된다.</p>
 <div class="columns"><div class="column"><figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/21ff3759-73f2-42e9-96b0-ed9250e89860-web.webp" alt="TPU Compile 부분의 그림 1" loading="lazy" width="1152" height="887" /></figure></div><div class="column"><figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/7438253b-3e89-4bae-9c12-b46444941f78.png" alt="           &lt; mobilenet_v2_quant_uint8_edgetpu.tflite Structure &gt;" loading="lazy" width="431" height="532" /><figcaption>           &lt; mobilenet_v2_quant_uint8_edgetpu.tflite Structure &gt;</figcaption></figure></div></div>
 <p><a href="https://coral.ai/docs/edgetpu/models-intro/#supported-operations" target="_blank" rel="noreferrer">https://coral.ai/docs/edgetpu/models-intro/#supported-operations</a></p>
-<details class="toggle"><summary><strong>Download keras_mobilenet_v2_quant_uint8_edgetpu.tflite</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenet_v2_quant_uint8_edgetpu.tflite <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download keras_mobilenet_v2_quant_uint8_edgetpu.tflite</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/4bbfc9b9-802d-4e30-bdfc-18c6301aa25d.tflite" download="keras_mobilenet_v2_quant_uint8_edgetpu.tflite">keras_mobilenet_v2_quant_uint8_edgetpu.tflite</a> <small class="file-size">4.1MB</small></p></div></details>
 <h4 id="block-fb2305eaa5874bc8954a65d1e245e09e">Keras MobileNetV2 Inference</h4>
 <pre data-lang="shell"><code class="language-bash">python3 classify_custom.py \
   --model keras_mobilenet_v2_quant_uint8_edgetpu.tflite \
@@ -651,16 +651,16 @@ def main() :
 
 if __name__ == '__main__':
     main()</code></pre></div></details>
-<details class="toggle"><summary><strong>Download classify_custom.py, keras_imagenet_classes.txt, 113_data.7z, keras_mobilenet_data.csv</strong></summary><div class="toggle-body"><p><span class="file-note">classify_custom.py <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">keras_imagenet_classes.txt <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">113_data.7z <small>내려받을 수 없는 첨부 파일</small></span></p>
-<p><span class="file-note">keras_mobilenet_data.csv <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download classify_custom.py, keras_imagenet_classes.txt, 113_data.7z, keras_mobilenet_data.csv</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/6d72522f-8064-4596-bf15-0578f4c0e580.py" download="classify_custom.py">classify_custom.py</a> <small class="file-size">3KB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/6e9b1538-2cba-4ac7-8746-51560ed3acb2.txt" download="keras_imagenet_classes.txt">keras_imagenet_classes.txt</a> <small class="file-size">10KB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/1ef8bb35-1dd3-4c75-8bb1-0c4df7acb59f.7z" download="113_data.7z">113_data.7z</a> <small class="file-size">12.2MB</small></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/9aa780b3-7eda-45ae-92b3-8dc0f08ed018.csv" download="keras_mobilenet_data.csv">keras_mobilenet_data.csv</a> <small class="file-size">6KB</small></p></div></details>
 <hr />
 <h3 id="block-445f0b2b40ab474386ad0f00d26f80e8">ONNX(Model Zoo)에서 제공하는 MobileNetV2</h3>
 <p>mobileNetV2-12.onnx <em>— convert </em>—<em>&gt; </em>TF(saved_model)<em> —convert—&gt; </em>TFLite(uint8)</p>
 <p>mobileNetV2-12.onnx는 아래 링크에서 받을 수 있다.</p>
 <p><a href="https://github.com/onnx/models/tree/main/vision/classification/mobilenet/model" target="_blank" rel="noreferrer">https://github.com/onnx/models/tree/main/vision/classification/mobilenet/model</a></p>
-<details class="toggle"><summary><strong>Download mobileNetV2-12.onnx</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenetv2-12.onnx <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download mobileNetV2-12.onnx</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/d9fb3120-0d72-4ddf-8891-7f2b80e1a626.onnx" download="mobilenetv2-12.onnx">mobilenetv2-12.onnx</a> <small class="file-size">13.3MB</small></p></div></details>
 <p>mobileNetV2-12.onnx 구조를 살펴보면 이전의 모델과는 좀 달리 Relu대신 Clip이라는 layer가 들어와 있는 것을 볼 수 있다.</p>
 <figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/ead44cc2-a90d-49dd-8554-f6b60bcbc977-web.webp" data-full="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/ead44cc2-a90d-49dd-8554-f6b60bcbc977.png" alt="ONNX(Model Zoo)에서 제공하는 MobileNetV2 부분의 그림 1" loading="lazy" width="2664" height="1827" /></figure>
 <ul><li>mobileNetV2-12.onnx → TF(saved_model.pb) 변환<pre data-lang="python"><code class="language-python">import onnx # 1.12.0
@@ -710,7 +710,7 @@ tflite_model = converter.convert()
 
 with open('from_onnx_mobilenet_v2_quant_uint8.tflite', 'wb') as f:
   f.write(tflite_model)</code></pre></li></ul>
-<details class="toggle"><summary><strong>Download from_onnx_mobilenet_v2_quant_uint8.tflite</strong></summary><div class="toggle-body"><p><span class="file-note">from_mobilenet_v2_quant_uint8.tflite <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download from_onnx_mobilenet_v2_quant_uint8.tflite</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/35223c4a-b1bf-4270-85f7-3b8ceda7f4db.tflite" download="from_onnx_mobilenet_v2_quant_uint8.tflite">from_onnx_mobilenet_v2_quant_uint8.tflite</a> <small class="file-size">3.8MB</small></p></div></details>
 <p>전체 코드</p>
 <details class="toggle"><summary><strong>Code</strong></summary><div class="toggle-body"><pre data-lang="python"><code class="language-python">import tensorflow as tf # 2.10.0
 import numpy as np # 1.23.2
@@ -788,7 +788,7 @@ with open('from_onnx_mobilenet_v2_quant_uint8.tflite', 'wb') as f:
 <p>지원 Operator은 위에 링크에서 볼 수 있다.</p>
 <p>Model.ONNX에서 출력부분에서 Coral에서 TPU사용에 지원되지 않는 Operator(Shape, Gather, Unsqueeze, Gemm)가 존재 했기 때문에 당연히 변환된 TF-Lite파일도 지원되지 않는 Operator가 있기 마련이다.</p>
 <p><strong>아래 파일은 Coral(TF-Lite), ONNX(onnx), Keras(TF-Lite)에서 지원하는  MobileNet의 모델을 분석한 결과이다. </strong></p>
-<p><span class="file-note">model_분석.pptx <small>내려받을 수 없는 첨부 파일</small></span></p>
+<p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/bd6dfcc3-5e05-4ae0-ae3f-188b726e412b.pptx" download="model 분석.pptx">model 분석.pptx</a> <small class="file-size">3.3MB</small></p>
 <p>간략히 설명하면 각 모델의 출력부분인데 Coral, Keras는 해당 Operator를 Coral에서 전부 지원하는 반면, Model.ONNX는 지원되지 않는 Operator가 있다.</p>
 <p><strong>(2022년 11월 23일 기준으로는 지원 안 함 → 추후엔 지원해줄 수도 있음)</strong></p>
 <figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/11a4f71d-c73c-462b-9857-7fa9cd5f0ad9-web.webp" data-full="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/11a4f71d-c73c-462b-9857-7fa9cd5f0ad9.png" alt="Compile에 실패하는 이유 부분의 그림" loading="lazy" width="1986" height="1120" /></figure>
@@ -864,7 +864,7 @@ max_idx = np.argmax(output_data[0])
 confidence = softmax(output_data[0])
 
 print(f&quot;{img_path}, {categories[max_idx]}, {confidence[max_idx]*100:.2f}, {inference_time:.4f}ms&quot;)</code></pre></div></details>
-<details class="toggle"><summary><strong>Download uint8_tflite_inference (For mobilenetV2)</strong></summary><div class="toggle-body"><p><span class="file-note">uint8_tflite_inference.py <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download uint8_tflite_inference (For mobilenetV2)</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/56dca820-d388-4ac9-8eb5-cf611ef91498.py" download="uint8_tflite_inference.py">uint8_tflite_inference.py</a> <small class="file-size">2KB</small></p></div></details>
 <p>아래는 Raspiberry에서 구동한 결과이다.</p>
 <figure><img src="/assets/notion/raspberry-pi에서-ubuntu-setting부터-coral-tpu를-사용해-mobilenetv2-inference-ᄒ/bf89c63a-ca85-45ff-9943-131f24278cea.png" alt="TF-Lite Inferece(Without using TPU) 부분의 그림" loading="lazy" width="820" height="399" /></figure>
 <h4 id="block-f5a84f79d9784719bc232429a9829e04">연구 결론</h4>

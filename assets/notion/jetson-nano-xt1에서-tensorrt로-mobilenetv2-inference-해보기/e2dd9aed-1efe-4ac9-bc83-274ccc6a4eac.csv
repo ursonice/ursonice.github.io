@@ -1,0 +1,101 @@
+,imageName,class,score,inference_time
+1,n01698640_American_alligator.JPEG,jigsaw puzzle,0.53641,18.5ms
+2,n01644373_tree_frog.JPEG,tree frog,0.16154,16.8ms
+3,n01494475_hammerhead.JPEG,jigsaw puzzle,0.98154,38.8ms
+4,n01806567_quail.JPEG,water snake,0.48383,26.6ms
+5,n01687978_agama.JPEG,spider web,0.16613,27.5ms
+6,n13037406_gyromitra.JPEG,water snake,0.29733,15.7ms
+7,n01689811_alligator_lizard.JPEG,spider web,0.63031,25.4ms
+8,n07745940_strawberry.JPEG,strawberry,0.81244,14.8ms
+9,n01770393_scorpion.JPEG,nematode,0.23607,20.8ms
+10,n01443537_goldfish.JPEG,starfish,0.46582,15.6ms
+11,n01776313_tick.JPEG,jigsaw puzzle,0.60144,15.3ms
+12,n01669191_box_turtle.JPEG,spider web,0.91519,25.5ms
+13,n01688243_frilled_lizard.JPEG,American alligator,0.47192,21.5ms
+14,n01728920_ringneck_snake.JPEG,water snake,0.88032,20.0ms
+15,n01667778_terrapin.JPEG,envelope,0.14432,26.0ms
+16,n01755581_diamondback.JPEG,Komodo dragon,0.20426,24.1ms
+17,n01824575_coucal.JPEG,walking stick,0.75994,21.7ms
+18,n01740131_night_snake.JPEG,jigsaw puzzle,0.16859,20.6ms
+19,n01629819_European_fire_salamander.JPEG,European fire salamander,0.98601,22.1ms
+20,n01855672_goose.JPEG,crane,0.14721,19.9ms
+21,n01693334_green_lizard.JPEG,tree frog,0.3948,21.1ms
+22,n01744401_rock_python.JPEG,water snake,0.49535,15.0ms
+23,n13044778_earthstar.JPEG,spider web,0.32216,16.7ms
+24,n01828970_bee_eater.JPEG,bee eater,0.97239,22.0ms
+25,n01608432_kite.JPEG,hip,0.28593,20.3ms
+26,n01833805_hummingbird.JPEG,sandal,0.50453,22.6ms
+27,n01632458_spotted_salamander.JPEG,European fire salamander,0.51125,25.3ms
+28,n01756291_sidewinder.JPEG,jigsaw puzzle,0.99915,16.0ms
+29,n12985857_coral_fungus.JPEG,spatula,0.28727,25.5ms
+30,n01735189_garter_snake.JPEG,jigsaw puzzle,0.86949,22.1ms
+31,n01751748_sea_snake.JPEG,nematode,0.53371,18.2ms
+32,n01820546_lorikeet.JPEG,pillow,0.24464,22.5ms
+33,n01614925_bald_eagle.JPEG,limpkin,0.51013,20.9ms
+34,n01806143_peacock.JPEG,peacock,0.98015,25.9ms
+35,n01797886_ruffed_grouse.JPEG,spider web,0.34048,21.4ms
+36,n01697457_African_crocodile.JPEG,water snake,0.64651,20.8ms
+37,n01664065_loggerhead.JPEG,jigsaw puzzle,0.97478,21.0ms
+38,n13040303_stinkhorn.JPEG,jigsaw puzzle,0.82368,21.2ms
+39,n07753113_fig.JPEG,fig,0.73985,21.5ms
+40,n01498041_stingray.JPEG,stingray,0.79442,25.1ms
+41,n01685808_whiptail.JPEG,bubble,0.35153,15.6ms
+42,n01582220_magpie.JPEG,jigsaw puzzle,0.13769,21.5ms
+43,n01537544_indigo_bunting.JPEG,indigo bunting,0.93777,24.7ms
+44,n01855032_red-breasted_merganser.JPEG,dragonfly,0.09642,26.6ms
+45,n11939491_daisy.JPEG,daisy,0.82407,21.5ms
+46,n01560419_bulbul.JPEG,howler monkey,0.56629,32.4ms
+47,n01632777_axolotl.JPEG,water snake,0.36336,22.6ms
+48,n01784675_centipede.JPEG,water snake,0.3634,21.5ms
+49,n01774750_tarantula.JPEG,spider web,0.2754,20.9ms
+50,n01665541_leatherback_turtle.JPEG,spiny lobster,0.36533,16.2ms
+51,n01770081_harvestman.JPEG,harvestman,0.93564,22.4ms
+52,n01531178_goldfinch.JPEG,bittern,0.30251,21.9ms
+53,n01774384_black_widow.JPEG,black and gold garden spider,0.27477,24.1ms
+54,n01843383_toucan.JPEG,jigsaw puzzle,0.37105,25.0ms
+55,n01843065_jacamar.JPEG,jigsaw puzzle,0.09738,24.9ms
+56,n01728572_thunder_snake.JPEG,water snake,0.71985,24.8ms
+57,n01530575_brambling.JPEG,rapeseed,0.1534,26.3ms
+58,n01694178_African_chameleon.JPEG,sea urchin,0.11556,20.1ms
+59,n01682714_American_chameleon.JPEG,African chameleon,0.76123,20.6ms
+60,n01496331_electric_ray.JPEG,electric ray,0.65972,15.9ms
+61,n01742172_boa_constrictor.JPEG,pinwheel,0.28997,24.2ms
+62,n01514668_cock.JPEG,gown,0.16656,22.9ms
+63,n01829413_hornbill.JPEG,paintbrush,0.17027,16.2ms
+64,n01729322_hognose_snake.JPEG,volcano,0.41786,16.0ms
+65,n01749939_green_mamba.JPEG,spider web,0.12262,20.9ms
+66,n01692333_Gila_monster.JPEG,picket fence,0.11468,17.8ms
+67,n01796340_ptarmigan.JPEG,jigsaw puzzle,0.30676,14.5ms
+68,n01695060_Komodo_dragon.JPEG,maze,0.72653,14.8ms
+69,n01798484_prairie_chicken.JPEG,bee eater,0.38746,18.5ms
+70,n01795545_black_grouse.JPEG,envelope,0.23046,26.4ms
+71,n01818515_macaw.JPEG,macaw,0.54953,25.9ms
+72,n01518878_ostrich.JPEG,peacock,0.15804,25.7ms
+73,n01484850_great_white_shark.JPEG,envelope,0.27938,21.1ms
+74,n01580077_jay.JPEG,bib,0.3193,25.4ms
+75,n01748264_Indian_cobra.JPEG,jigsaw puzzle,0.94156,22.0ms
+76,n12998815_agaric.JPEG,agaric,0.61866,16.5ms
+77,n01817953_African_grey.JPEG,macaw,0.30011,25.9ms
+78,n13052670_hen-of-the-woods.JPEG,jigsaw puzzle,0.5636,25.9ms
+79,n01807496_partridge.JPEG,ruffed grouse,0.41593,26.0ms
+80,n01737021_water_snake.JPEG,terrapin,0.42529,26.3ms
+81,n01644900_tailed_frog.JPEG,bubble,0.18636,20.6ms
+82,n01819313_sulphur-crested_cockatoo.JPEG,sulphur-crested cockatoo,0.30708,22.0ms
+83,n10565667_scuba_diver.JPEG,scuba diver,0.72634,21.9ms
+84,n01534433_junco.JPEG,spider web,0.18296,22.3ms
+85,n01440764_tench.JPEG,goldfish,0.1511,21.2ms
+86,n01641577_bullfrog.JPEG,rapeseed,0.3474,21.9ms
+87,n01773549_barn_spider.JPEG,terrapin,0.20823,20.2ms
+88,n01773157_black_and_gold_garden_spider.JPEG,black and gold garden spider,0.49957,25.4ms
+89,n01616318_vulture.JPEG,envelope,0.0792,25.3ms
+90,n01622779_great_grey_owl.JPEG,shower curtain,0.25822,25.2ms
+91,n01592084_chickadee.JPEG,bubble,0.11907,25.2ms
+92,n01734418_king_snake.JPEG,water snake,0.81307,25.5ms
+93,n01667114_mud_turtle.JPEG,jigsaw puzzle,0.37137,25.3ms
+94,n01558993_robin.JPEG,spider web,0.61791,25.4ms
+95,n01677366_common_iguana.JPEG,pillow,0.17221,24.8ms
+96,n01514859_hen.JPEG,envelope,0.0991,25.2ms
+97,n01775062_wolf_spider.JPEG,paintbrush,0.13828,25.0ms
+98,n01729977_green_snake.JPEG,green snake,0.67312,25.0ms
+99,n01768244_trilobite.JPEG,breastplate,0.095,15.2ms
+100,n13133613_ear.JPEG,goldfish,0.55643,21.8ms

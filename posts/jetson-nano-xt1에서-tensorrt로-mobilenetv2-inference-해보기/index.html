@@ -82,7 +82,7 @@
     </nav>
     <h1>Jetson Nano XT1에서 TensorRT로 MobileNetV2 Inference 해보기</h1>
     <div class="article-meta">
-      <div class="meta-facts"><span>13분 분량</span><span>작성 2022년 11월 12일</span><span>수정 2024년 12월 30일</span></div>
+      <div class="meta-facts"><span>11분 분량</span><span>작성 2022년 11월 12일</span><span>수정 2024년 12월 30일</span></div>
       <span class="reading-size" role="group" aria-label="글자 크기">
         <button type="button" data-reading-size="sm" aria-label="작게" title="작게">가</button>
         <button type="button" data-reading-size="md" aria-label="보통" title="보통">가</button>
@@ -167,7 +167,7 @@ jet@jet-desktop:~$ nvcc --version</code></pre>
 <p>위와 같이 잘 나온다면 pycuda를 설치한다.</p>
 <pre data-lang="shell"><code class="language-bash">jet@jet-desktop:~$ python3 -m pip install pycuda</code></pre>
 <p>그래도 에러가 난다면 아래 파일을 다운받고 아래 명령어로 직접 설치하면 설치가 될 것이다.</p>
-<p><span class="file-note">pycuda-2019.1.2.tar.gz <small>내려받을 수 없는 첨부 파일</small></span></p>
+<p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/d65969b9-bd36-4d3b-b047-ed6577941c4e.gz" download="pycuda-2019.1.2.tar.gz">pycuda-2019.1.2.tar.gz</a> <small class="file-size">1.5MB</small></p>
 <pre data-lang="shell"><code class="language-bash">jet@jet-desktop:~$ cd Downloads
 jet@jet-desktop:~$ tar -xvf pycuda-2019.1.2.tar.gz
 jet@jet-desktop:~$ cd pycuda-2019.1.2
@@ -198,7 +198,7 @@ For instance, an operation like Concatenation or Logistic found in MobileNetV1.<
 <p>ONNX, UFF, Caffe Model을 trtexec를 사용해 TRT로 변환이 가능하며 나는 ONNX를 사용했다.</p>
 <p>사용한 모델 : MoibleNetV2-12.ONNX</p>
 <p>Quantization : int8</p>
-<div class="columns"><div class="column"><p>Calibration을 적용했다. 첨부 파일은 Calibration Data다.</p></div><div class="column"><p><span class="file-note">imagenet-sample-images-master.7z <small>내려받을 수 없는 첨부 파일</small></span></p></div></div>
+<div class="columns"><div class="column"><p>Calibration을 적용했다. 첨부 파일은 Calibration Data다.</p></div><div class="column"><p><span class="file-note">imagenet-sample-images-master.7z <small>용량이 커서(103.2MB) 블로그에서는 내려받을 수 없음</small></span></p></div></div>
 <p>PASSED가 뜨면 모든 정상적으로 잘 변환이 됐다는 뜻이다.</p>
 <p>변환할 때 옵션을 참고하자</p>
 <pre data-lang="shell"><code class="language-bash">$ /usr/src/tensorrt/bin/trtexec --saveEngine=/home/(user_name)/Desktop/(folder_name)/mobilenetv2-12_uint8.engine --onnx=/home/(user_name)/Desktop/(folder_name)/model.onnx --int8 --calib=/home/(user_name)/Desktop/(folder_name)/cali/*
@@ -214,7 +214,7 @@ $./trtexec --saveEngine=/home/(user_name)/Desktop/(folder_name)/mobilenetv2-12_u
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/5f1ddf65-6ff5-46e2-a3c9-765651ac5bc7-web.webp" alt="6. Convert to TensorRT 부분의 그림 8" loading="lazy" width="1166" height="995" /></figure>
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/5eaa1c29-7877-4519-aa29-b4278da73563-web.webp" alt="6. Convert to TensorRT 부분의 그림 9" loading="lazy" width="1175" height="961" /></figure>
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/274352bf-b1c4-4c2a-b1f8-bd2ef75925e3-web.webp" alt="6. Convert to TensorRT 부분의 그림 10" loading="lazy" width="1173" height="465" /></figure></div></details>
-<details class="toggle"><summary><strong>Download TensorRT Engine</strong></summary><div class="toggle-body"><p><span class="file-note">mobilenetv2-12_uint8.engine <small>내려받을 수 없는 첨부 파일</small></span></p></div></details>
+<details class="toggle"><summary><strong>Download TensorRT Engine</strong></summary><div class="toggle-body"><p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/41bf11d3-51e8-4434-928f-a64bc18bcf2a.engine" download="mobilenetv2-12_uint8.engine">mobilenetv2-12_uint8.engine</a> <small class="file-size">13.1MB</small></p></div></details>
 <hr />
 <h3 id="block-68f7d04800ab4c89bd0efea030f94faf">7. TensorRT Inference</h3>
 <p>아래 두 코드는 MobileNetV2-12.ONNX →  TRT포멧으로 변경하고 Inference하는 코드다.</p>
@@ -222,7 +222,7 @@ $./trtexec --saveEngine=/home/(user_name)/Desktop/(folder_name)/mobilenetv2-12_u
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/9f3ee7dd-4c89-4a83-a0a2-8ca1e6e96c08.png" alt="7. TensorRT Inference 부분의 그림" loading="lazy" width="1422" height="428" /></figure>
 <p><a href="https://pytorch.org/hub/pytorch_vision_mobilenet_v2/" target="_blank" rel="noreferrer">https://pytorch.org/hub/pytorch_vision_mobilenet_v2/</a></p>
 <p>Image, label, ImageNet Data set 113 class을 다운받자</p>
-<div class="columns"><div class="column"><p><span class="file-note">parrot.jpg <small>내려받을 수 없는 첨부 파일</small></span></p></div><div class="column"><p><span class="file-note">imagenet_classes.txt <small>내려받을 수 없는 첨부 파일</small></span></p></div><div class="column"><p><span class="file-note">113_data.7z <small>내려받을 수 없는 첨부 파일</small></span></p></div></div>
+<div class="columns"><div class="column"><p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/36fda3a6-48b8-40a0-90ee-98f605835539.jpg" download="parrot.jpg">parrot.jpg</a> <small class="file-size">583KB</small></p></div><div class="column"><p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/ef9a6064-c621-437f-a6c3-aebceecf871c.txt" download="imagenet_classes.txt">imagenet_classes.txt</a> <small class="file-size">10KB</small></p></div><div class="column"><p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/fafe6112-71c7-4bb4-87fb-757691fa26ad.7z" download="113_data.7z">113_data.7z</a> <small class="file-size">12.2MB</small></p></div></div>
 <p>아래 블로그를 참조했으며 코드상 몇 가지 오류사항들이 있어서 수정, 보안했다.</p>
 <h4 id="block-0b88bcc4bcc64fbd955e34614accebc3">저장한 TensorRT 파일을 읽어오기</h4>
 <pre data-lang="python"><code class="language-python">import tensorrt as trt
@@ -532,7 +532,7 @@ f.close()</code></pre></div></details></li></ul>
 <p>아래는 다수의 이미지로 Inference한 결과 데이터다. </p>
 <p>처음 Engine이 올라갈 때 시간이 걸리는 부분을 제외하고 100개만 산출했다. (ImageName, Class, Score, Inference_time)</p>
 <p>113개의 Inference에 대한 평균 <strong>22.09ms </strong>확인했다.</p>
-<p><span class="file-note">jetson.csv <small>내려받을 수 없는 첨부 파일</small></span></p>
+<p><a class="file-link" href="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/e2dd9aed-1efe-4ac9-bc83-274ccc6a4eac.csv" download="jetson.csv">jetson.csv</a> <small class="file-size">6KB</small></p>
 <figure><img src="/assets/notion/jetson-nano-xt1에서-tensorrt로-mobilenetv2-inference-해보기/5d7dbe01-a2ec-4bf4-acd5-6a6dd8c2ab33.png" alt="8. Model Evaluate 부분의 그림" loading="lazy" width="1037" height="812" /></figure></div>
     <div class="share-bar" data-share>
       <span class="share-label">공유</span>
