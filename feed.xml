@@ -6,14 +6,14 @@
     <atom:link href="https://ursonice.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>AI, Robotics, Systems 공부 기록</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 02 Jan 2027 01:26:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:59:00 GMT</lastBuildDate>
     <item>
-      <title>Test</title>
-      <link>https://ursonice.github.io/posts/test/</link>
-      <guid isPermaLink="false">449b12c0-115c-8059-871e-fde975421f94</guid>
-      <pubDate>Sat, 02 Jan 2027 01:26:00 GMT</pubDate>
+      <title>Casual Transformer</title>
+      <link>https://ursonice.github.io/posts/casual-transformer/</link>
+      <guid isPermaLink="false">448b12c0-115c-8021-aba9-d811bbdac567</guid>
+      <pubDate>Fri, 01 Jan 2027 13:27:00 GMT</pubDate>
       <category>AI/ Deep Learning</category>
-      <description>test</description>
+      <description>Causal Transformer의 학습 원리 LLM Pretraining 단계에서는 별도의 사람이 라벨을 붙이지 않고 텍스트 데이터 자체로부터 다음 단어를 예측하도록 학습한다. 입력 데이터 자체에서 정답(다음 토큰)을 추출해 학습한다는 점에서 자기지도 학습(Self-Supervised Learning)</description>
     </item>
     <item>
       <title>Lepard: Learning partial point cloud matching in rigid and deformable scenes 논문리뷰</title>
