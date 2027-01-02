@@ -101,10 +101,93 @@ const formatDate = (value) => {
 const escapeHtml = (value = "") =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+// Many posts open with a contents list typed by hand under a "목차" heading.
+const isOwnToc = (heading) => /^(목차|차례)$/.test(heading.textContent.trim());
+
+// Letters and digits only, without a leading "1.", "2-1." or "Part 3:".
+const tocKey = (text) =>
+  text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/^\s*(?:part\s*)?\d+(?:[-.]\d+)*(?:\s*[.:)]\s*|\s+)/, "")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+
+// Share of letter pairs two keys have in common, 0–1.
+const likeness = (a, b) => {
+  if (a.length < 2 || b.length < 2) return 0;
+  const pairs = new Map();
+  for (let i = 0; i < a.length - 1; i += 1) pairs.set(a.slice(i, i + 2), (pairs.get(a.slice(i, i + 2)) || 0) + 1);
+  let shared = 0;
+  for (let i = 0; i < b.length - 1; i += 1) {
+    const left = pairs.get(b.slice(i, i + 2)) || 0;
+    if (left > 0) {
+      shared += 1;
+      pairs.set(b.slice(i, i + 2), left - 1);
+    }
+  }
+  return (2 * shared) / (a.length + b.length - 2);
+};
+
+// The heading a contents item names: the same text (the next one, when several sections
+// share a name), else a clearly closest one, else the only one containing it or contained
+// in it. No link is better than a wrong one.
+const headingFor = (text, headings, used) => {
+  const key = tocKey(text);
+  if (!key) return null;
+  const keyed = headings.map((heading) => ({ heading, key: tocKey(heading.textContent) }));
+  const same = keyed.filter((h) => h.key === key);
+  if (same.length) return (same.find((h) => !used.has(h.heading)) || same[0]).heading;
+  const [best, next] = keyed.map((h) => ({ ...h, score: likeness(key, h.key) })).sort((a, b) => b.score - a.score);
+  if (best && best.score >= 0.7 && best.score - (next?.score || 0) >= 0.1) return best.heading;
+  const long = (k) => k.length >= (/[가-힣]/.test(k) ? 3 : 4);
+  const within = keyed.filter((h) => (long(key) && h.key.includes(key)) || (long(h.key) && key.includes(h.key)));
+  return within.length === 1 ? within[0].heading : null;
+};
+
+// Link the items of a hand-written contents list that are plain text or point nowhere.
+const linkOwnToc = (headings) => {
+  const at = headings.findIndex(isOwnToc);
+  if (at < 0) return;
+  const after = headings.slice(at + 1);
+  const used = new Set();
+  for (let el = headings[at].nextElementSibling; el && !after.includes(el); el = el.nextElementSibling) {
+    el.querySelectorAll("li").forEach((li) => {
+      const own = [...li.childNodes].filter((node) => !/^(UL|OL)$/.test(node.nodeName));
+      const old = own.map((node) => (node.nodeName === "A" ? node : node.querySelector?.("a"))).find(Boolean);
+      const hash = old?.getAttribute("href") || "";
+      const works = hash.startsWith("#") ? document.getElementById(hash.slice(1)) : old;
+      if (works) {
+        used.add(works);
+        return;
+      }
+      const target = headingFor(own.map((node) => node.textContent).join(""), after, used);
+      if (target) used.add(target);
+      if (old && target) old.setAttribute("href", `#${target.id}`);
+      else if (old) old.replaceWith(...old.childNodes); // its section was deleted in Notion
+      if (old || !target) return;
+      const link = document.createElement("a");
+      link.href = `#${target.id}`;
+      own[0].before(link);
+      link.append(...own);
+    });
+  }
+};
+
+// Inside a closed toggle. Browsers still report a position for such a heading, a wrong one.
+const isFolded = (el) => (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length);
+
+// A heading inside a closed toggle can't be scrolled to until the toggle is open.
+const openTogglesAround = (el) => {
+  for (let box = el?.closest("details"); box; box = box.parentElement?.closest("details")) box.open = true;
+};
+
 const buildToc = () => {
-  const headings = Array.from(
+  const all = Array.from(
     document.querySelectorAll(".article-content h2, .article-content h3, .article-content h4, .article-content h5"),
   );
+  all.forEach((heading, index) => (heading.id = heading.id || `section-${index + 1}`));
+  linkOwnToc(all);
+  const headings = all.filter((heading) => !isOwnToc(heading)); // a contents list isn't a section
   if (headings.length < 2) return;
 
   const side = $("[data-article-side]");
@@ -149,9 +232,8 @@ const buildToc = () => {
   });
 
   const links = [];
-  headings.forEach((heading, index) => {
-    const id = heading.id || `section-${index + 1}`;
-    heading.id = id;
+  headings.forEach((heading) => {
+    const { id } = heading;
     const link = document.createElement("a");
     link.href = `#${id}`;
     link.textContent = heading.textContent;
@@ -206,22 +288,47 @@ const buildToc = () => {
     side.scrollTo({ top: side.scrollTop + delta, behavior: "smooth" });
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach(({ id, link, mlink }) => {
-          const active = id === entry.target.id;
-          link.classList.toggle("is-active", active);
-          mlink?.classList.toggle("is-active", active);
-          if (active) keepInView(link);
-        });
-      });
-    },
-    { rootMargin: "-80px 0px -70% 0px" },
-  );
-  headings.forEach((heading) => observer.observe(heading));
-  if (commentsEl) observer.observe(commentsEl);
+  // The section being read is the last one whose heading has passed this line, a little
+  // below where a clicked heading lands (scroll-margin-top: 90px). Asking this on every
+  // scroll, rather than waiting for a heading to come by, is right in both directions.
+  const READING_LINE = 130;
+  const spots = links.map(({ id, link, mlink }) => ({ el: document.getElementById(id), link, mlink }));
+  let current = null;
+  const mark = () => {
+    let now = null;
+    // At the very bottom the last entries can't reach the line, so the last one counts.
+    const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    for (const spot of spots) {
+      if (isFolded(spot.el)) continue;
+      if (!atEnd && spot.el.getBoundingClientRect().top > READING_LINE) break;
+      now = spot;
+    }
+    if (now === current) return;
+    for (const spot of [current, now]) {
+      spot?.link.classList.toggle("is-active", spot === now);
+      spot?.mlink?.classList.toggle("is-active", spot === now);
+    }
+    current = now;
+    if (now) keepInView(now.link);
+  };
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      mark();
+    });
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue, { passive: true });
+  new ResizeObserver(queue).observe($(".article-content")); // images, formulas and toggles move headings
+  mark();
+
+  document.addEventListener("click", (e) => {
+    const hash = e.target.closest?.('a[href^="#"]')?.getAttribute("href");
+    if (hash?.length > 1) openTogglesAround(document.getElementById(decodeURIComponent(hash.slice(1))));
+  });
 };
 
 // Floating "jump to comments" button: appears once you scroll down, hides when comments are in view.

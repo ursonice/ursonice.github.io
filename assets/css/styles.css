@@ -1691,7 +1691,6 @@ p {
   font-weight: 500;
   font-size: 1.6em; /* em → scales with the reading font-size control */
   color: var(--ink);
-  scroll-margin-top: 90px;
 }
 
 .article-content h3 {
@@ -1699,7 +1698,6 @@ p {
   font-size: 1.2em; /* em → scales with the reading font-size control */
   font-weight: 650;
   color: var(--ink);
-  scroll-margin-top: 90px;
 }
 
 /* Notion heading_3 → h4 (and a deeper h5 if ever present); smaller sub-levels. */
@@ -1708,7 +1706,6 @@ p {
   font-size: 1.05em;
   font-weight: 650;
   color: var(--ink);
-  scroll-margin-top: 90px;
 }
 
 .article-content h5 {
@@ -1716,7 +1713,6 @@ p {
   font-size: 0.95em;
   font-weight: 650;
   color: var(--ink-soft);
-  scroll-margin-top: 90px;
 }
 
 .article-content p,
